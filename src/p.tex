@@ -1,0 +1,2337 @@
+% !TeX root =./x2.tex
+% !TeX program = pdfpLaTeX
+\chapter{注意など}
+\section{注意}
+このメモは随時追記, 修正する.
+必ずしも末尾に追記するとは限らない.
+
+講義で解説する順番と必ずしも一致しない.
+また, 講義で解説する内容をすべてここにまとめるわけでもなく,
+ここでまとめた内容をすべて講義で解説するわけでもない.
+
+忙しくなった場合には,
+このメモは,
+更新しない予定である.
+
+
+\section{Webworkについて}
+%% \url{https://webwork.sci.hokudai.ac.jp/webwork2/2026_Hokudai1_LA1_24_21/}
+%% の各ホームワークのキーワードは以下の通り:
+%% \begin{enumerate}
+%% \item
+%%   LAintro set01 matrices and vectors
+%%   \begin{itemize}
+%%   \item 行列に関する用語の定義(型, 成分, 行, 列, $=$)
+%%     (\cpageref{def:mat:type},\cpageref{def:mat:content,def:matrix:eq})
+%%   \item クロネッカー$\delta$ (\cpageref{def:ksdelta})
+%%   \item 単位行列 (\cpageref{def:mat:unit})
+%%   \item 零行列 (\cpageref{def:mat:zero})
+%%   \item 上半三角行列 (\cpageref{def:triangular})
+%%   \item 下半三角行列 (\cpageref{def:triangular})
+%%   \item 対角行列 (\cpageref{def:triangular})
+%%   \item スカラー行列 (\cpageref{def:mat:scalar})
+%%   \item 対称行列 (\cpageref{def:symmat})
+%%   \item 交代行列 (\cpageref{def:altmat})
+%%   \item 行列の転置 (\cpageref{def:op:transpose})
+%%   \end{itemize}
+%% \item
+%%   LAintro set02 sums and products
+%%   \begin{itemize}
+%%   \item 行列の和 (\cpageref{def:op:sum})
+%%   \item 行列の積 (\cpageref{def:op:prod})
+%%   \item 行列のスカラー倍 (\cpageref{def:op:scalar})
+%%   \item 正方行列の冪 (\cpageref{def:op:pow})
+%%   \item 対角行列の冪 (\cpageref{eg:diag:power})
+%%   \item 2次のケーリー--ハミルトンの定理 (\cpageref{thm:cht:2dim})
+%%   \end{itemize}
+%% \item
+%%   LAintro set03 determinants and inverse matrices of dimension 2
+%%   \begin{itemize}
+%%   \item (2次)行列式 (\cpageref{def:det:2})
+%%   \item 正則行列 (\cpageref{def:mat:reg})
+%%   \item 逆行列 (\cpageref{def:mat:reg})
+%%   \item 行列式と三角形の面積 (\cpageref{thm:det:geommeaning})
+%%   \item 逆行列を用いた連立方程式の解法 (\cpageref{ex:sle:regcase})
+%%   \item 逆行列と正則行列 (\cpageref{thm:det:reg})
+%%   \item 行列式が積を保存すること (\cpageref{thm:det:hom})
+%%   \end{itemize}
+%% \item
+%%   LAintro set04 systems of linear equations of dimension 2
+%%   \begin{itemize}
+%%   \item 行基本変形 (\cpageref{def:mat:fundtransformation})
+%%   \item 簡約行階段行列 (\cpageref{def:redechelonmat})
+%%   \item 階数 (\cpageref{def:rank})
+%%   \item 拡大係数行列 (\cpageref{def:eq:extededcoef})
+%%   \item 行基本変形と逆行列 (\cpageref{thm:fund:inverse})
+%%   \end{itemize}
+%% \item\label{item:webwork:3d-1}
+%%   LAintro set05 determinants and inverse matrices of dimension 3
+%%   \begin{itemize}
+%%   \item 3次の行列式. (\cpageref{def:det:generic})
+%%   \end{itemize}
+%% \item\label{item:webwork:3d-2}
+%%   LAintro set06 systems of linear equations of dimension 3
+%%   \begin{itemize}
+%%   \item 3元連立方程式のクラメールの公式による解法. (\cpageref{thm:cramer})
+%%   \end{itemize}  
+%% \item
+%%   LAintro set07 basis and inner products
+%%   \begin{itemize}
+%%   \item 一次独立 (\cpageref{def:linindep})
+%%   \item 基底 (\cpageref{def:basis})
+%%   \item 一次独立であることの言い換え (\cpageref{thm:linindep:det})
+%%   \item 内積 (\cpageref{def:innnerprod})
+%%   \item ベクトルのなす角と内積 (\cpageref{thm:innerprod:polar})
+%%   \item ノルム (\cpageref{def:norm})
+%%   \end{itemize}
+%% \item
+%%   LAintro set08 normality and orthogonality
+%%   \begin{itemize}
+%%   \item 正規直交基底 (\cpageref{def:orthonormal})
+%%   \item 直交射影と垂直成分 (\cpageref{def:projection})
+%%   \item (直線の表し方) (\cpageref{def:line})
+%%   \item 点から直線におろした垂線の長さ, 点と直線の距離 (\cpageref{prop:distance:point:line})
+%%   \item グラムシュミット直交化法 (\cpageref{thm:gramschmidt})
+%%   \end{itemize}
+%% \item
+%%   LAintro set09 linear transformations
+%%   \begin{itemize}
+%%   \item 斉次一次式 (\cpageref{def:homogepolynomial})
+%%   \item 一次変換 (\cpageref{def:lintransform})
+%%   \item 行列とベクトルの積(表現行列) (\cpageref{def:repmat})
+%%   \item 合成と積 (\cpageref{rem:comp:prod})
+%%   \item 鏡映 (\cpageref{ex:refl})
+%%   \item 回転 (\cpageref{ex:rotation})
+%%   \item 像, 核 (\cpageref{def:img,def:ker})
+%%   \item 全射, 単射 (\cpageref{def:suj,def:inj})
+%%   \end{itemize}
+%% \item
+%%   LAintro set10 characteristic polynomials and eigenvalues
+%%   \begin{itemize}
+%%   \item 特性多項式 (\cpageref{def:charpoly})
+%%   \item 固有値 (\cpageref{def:eigen})
+%%   \item 行列多項式 (\cpageref{def:mat:polynomial})
+%%   \end{itemize}
+%% \item
+%%   LAintro set11 diagonalizations
+%%   \begin{itemize}
+%%   \item 対角化可能性 (\cpageref{thm:diagonizablity})
+%%   \item 固有ベクトル (\cpageref{def:eigen,ex:diagonalization})
+%%   \item 対角化 (\cpageref{ex:diagonalization})
+%%   \item 冪 (\cpageref{ex:diagonalization})
+%%   \item 三項間漸化式への応用 (\cpageref{ex:diagonalization})
+%%   \end{itemize}
+%% \item
+%%   LAintro set12 diagonalizations of symmetric matrices
+%%   \begin{itemize}
+%%   \item 直交行列 (\cpageref{def:orthogonalmat})
+%%   \item 実対称行列の固有値, 固有ベクトル. (\cpageref{thm:symmat:eigen})
+%%   \item 実対称行列の直交行列による対角化. (\cpageref{thm:symmat:diag})
+%%   \end{itemize}
+%% \end{enumerate}
+
+
+
+
+
+\section{シラバス}
+シラバスでは, この講義は,
+線形代数学 I の科目内容に続いて，
+ベクトル空間と線形写像について基礎理論を講義する.
+行列と連立１次方程式の理論を，
+ベクトル空間の概念を基礎とした線形写像を用いて記述する.
+正方行列の固有値，固有ベクトルについて講義する.
+特に対称行列を対角化する理論および計算法を述べる.
+線形写像の表現行列について述べ，
+
+%% 特に線形変換が表現行列の固有値，固有ベクトルを通じて理解されることを述べる.
+%% 到達目標 : ベクトル空間や線形写像の概念や基本的事項を理解する. 行列とベクトルによる線形写像の具体的な取扱いに習熟する. 連立１方程式の解空間を上記の立場かoら理解する. 行列 (３次，４次程度) の固有値，固有ベクトルについて具体的に計算できる.
+%% 授業計画 :
+
+\begin{enumerate}
+\item ベクトル空間：
+\begin{enumerate}
+\item 定義と例，部分空間
+\item 線形独立と線形従属，ベクトル空間の次元と基底
+\end{enumerate}
+\item 線形写像：
+\begin{enumerate}
+\item 基底と表現行列，基底の変換
+\item 線形写像の核と像と階数，次元定理
+\item 行列および線形変換の固有値と固有べクトル
+\end{enumerate}
+\item 内積空間：
+\begin{enumerate}
+\item 定義と例，ノルム，シュワルツの不等式，３角不等式
+\item 部分空間と直交補空間，グラム・シュミットの直交化
+\item 対称行列の対角化と２次形式
+\end{enumerate}
+\item 線形代数学の応用
+\end{enumerate}
+
+キーワード : ベクトル空間，線形写像，線形独立，基底，固有値，固有ベクトル，対角化
+
+\section{参考書}
+このノートの末尾に挙げた参考文献のうち,
+\cite{978-4-7806-0772-7}
+はシラバスに教科書として挙げたものである.
+\cite{978-4-7806-0164-0,978-4-535-78682-0}
+はシラバスに参考書として挙げたものである.
+
+\cite{978-4-535-78682-0}は大学の数学に関する講義全般について解説している本である.
+講義を受ける上での注意や,
+講義の前提となる集合や論理の知識についても解説がしてある.
+本講義とは直接関係はないが,
+図書館で借りるなどして一度最初の数章を読んでみることを勧める.
+
+\tableofcontents
+
+\chapter{線形代数以前の話}
+\section{集合や論理について}
+集合や論理についての基本的なことについては,
+既知とします.
+もしそれらについて不安な人は,
+高校の教科書の該当箇所や,
+\cite{978-4-535-78682-0}
+を参考に復習をすること.
+
+
+以下の記号を用いる:
+\begin{itemize}
+\item 複素数全体のなす集合を$\CC$とおく.
+\item 実数全体のなす集合を$\RR$とおく.
+\item 有理数全体のなす集合を$\QQ$とおく.
+\item 整数全体のなす集合を$\ZZ$とおく.
+\item 非負整数全体のなす集合を$\NN$とおく.
+\end{itemize}
+つまり,
+`$x\in\CC$'は
+`$x$は複素数である'
+ということを意味する.
+
+\section{体}
+$K$を集合とする.
+$K$に四則演算(加減乗除)が定まっているとき,
+$K$は
+\defit{体}\footnote{タイと読む.}
+\Defit{field}
+であるという.
+ただし,
+``四則演算が定まっている''
+とは, 次を満たしていることとする:
+\begin{enumerate}
+\item
+  $s,t\in K$に対し$s+t$という$K$の元が定まる.
+  (この演算を加法と呼ぶ.)
+  さらに, $0$という(特別な)元がある.
+
+  $a,b,c\in K$なら, 次が成り立つ:
+  \begin{enumerate}
+  \item
+    $(a+b)+c=a+(b+c)$.
+  \item
+    $a+b=b+a$.
+  \item
+    $0+a=a$.
+  \item
+    次の条件を満たす$x\in K$が存在する:
+    \begin{align*}
+      a+x=0.
+    \end{align*}
+  \end{enumerate}
+\item
+  このとき, $a+x=0$を満たす$x$は,
+  $a$が定まればただ一つに定まるので,
+  これを$-a$と書く.
+
+  $b+(-a)$を$b-a$と略記する。
+  (この演算を減法と呼ぶ.)
+
+\item
+  $s,t\in K$に対し$st$という$K$の元が定まる.
+  (この演算を乗法と呼ぶ.)
+  さらに, $1$という(特別な)元がある.
+
+  $a,b,c\in K$なら, 次が成り立つ:
+  \begin{enumerate}
+  \item
+    $(ab)c=a(bc)$.
+  \item
+    $ab=ba$.
+  \item
+    $1a=a$.
+  \item
+    $a\neq 0$とする.
+    このとき,
+    次の条件を満たす$x\in K$が存在する.
+    \begin{align*}
+      ax=1.
+    \end{align*}
+  \end{enumerate}
+
+\item
+  $a\neq 0$とする.
+  このとき, $ax=1$のを満たす元は,
+  $a$が定まればただ一つに定まるので,
+  これを$a^{-1}$とか$\frac{1}{a}$と書く.
+
+  $b(\frac{1}{a})$を$\frac{b}{a}$と略記する。
+  (この演算を除法と呼ぶ.)
+
+\item
+  $a,b,c\in K$なら, 以下が成り立つ:
+  \begin{enumerate}
+  \item $a(b+c)=ab+ac$.
+  \item $0\neq 1$.
+  \end{enumerate}
+\end{enumerate}
+
+\begin{remark}
+  つまり体とは,
+  結合則, 分配則, 可換則などが成り立つ
+  四則演算が備わった数の集合のことである.
+\end{remark}
+
+
+\begin{example}
+  $\CC$は体である.
+\end{example}
+\begin{example}
+  $\RR$は体である.
+\end{example}
+\begin{example}
+  $\QQ$は体である.
+\end{example}
+\begin{remark}
+  証明は省略する.
+  以後これらは事実として使う.
+\end{remark}
+\begin{remark}
+  掛け算は$ab$または$a\cdot b$のように書き表す.
+  ($\times$は本原稿では別の意味で使うので,
+  掛け算の意味では用いない)
+\end{remark}
+
+
+\begin{example}
+  $2\in\ZZ$ではあるが$\frac{1}{2}\not\in \ZZ$である.
+  したがって$2x=1$を満たす$x\in\ZZ$は存在しない.
+  $2\neq 0$であるが$2x=1$を満たす$x\in \ZZ$が存在しないので
+  $\ZZ$は体ではない.
+\end{example}
+
+本講義では,
+体$K$の元のことを数と呼ぶ.
+つまり,
+数に対しては四則演算ができる.
+特に断らない限り,
+体としては何を考えても構わない.
+この講義の前半 (ベクトル空間と線形写像に関する理論) では,
+体であるときに成り立つ理論,
+つまり, 四則演算ができるだけで成り立つ理論,
+を構築する.
+
+%% \sectionX{章末問題}
+%% \begin{quiz}
+%%   \solvelater{quiz:0:1}
+%%   $a$を実数とする.
+%%   $\sqrt{a^2}=a$は成り立つか答えよ.
+%% \end{quiz}
+
+
+%% \begin{quiz}
+%%     \solvelater{quiz:0:2}
+%% $|2-\sqrt{5}|$
+%% を絶対値を表す記号を使わずに書くとどうなるか答えよ.
+%% \end{quiz}
+
+%% \begin{quiz}
+%%     \solvelater{quiz:0:3}
+%%     $s,u$を実数とする.
+%%     $x$に関する方程式
+%%     $x^2-(s+u)x+su=0$
+%%     が実数解を持つことを示せ
+%% \end{quiz}
+
+\section{行列に関する復習}
+行列に関する定義や事実などを復習しておく.
+\cite{978-4-7806-0772-7}であれば,
+第2章が関連する.
+また, 1.1, 1.2, 1.3も参考になるかもしれない.
+\cite{978-4-7806-0164-0}であれば,
+1.3, 1.4が関連する.
+
+\begin{definition}
+  \label{def:mat}
+  縦に$m$個ずつ, 横に$n$個ずつ, 全部で$mn$個の数を表のように長方形に並べた
+  次のものを
+  \defit{$(m,n)$-行列}
+  \Defit{$(m,n)$-matrix}
+  \Defit{$m$ by $n$ matrix}
+  \addindex{行列!$(m,n)$-@$(m,n)$---}%
+  \addindex{matrix!$(m,n)$-@$(m,n)$---}%
+  \addindex{matrix!$m$ by $n$@$m$ by $n$ ---}%
+  と呼ぶ:
+  \begin{align*}
+    \begin{pmatrix}
+      a_{1,1}&a_{1,2}&\cdots &a_{1,n}\\
+      a_{2,1}&a_{2,2}&\cdots &a_{2,n}\\
+      \vdots&\vdots&&\vdots\\
+      a_{m,1}&a_{m,2}&\cdots &a_{m,n}\\
+    \end{pmatrix}
+  \end{align*}
+  この行列を$A$とするとき,
+  $a_{i,j}$を
+  \defit{$A$の$(i,j)$-成分}
+  \Defit{$(i,j)$-entry of $A$}
+  \Defit{$(i,j)$-element of $A$}
+  \addindex{成分!行列の$(i,j)$---}%
+  \addindex{成分!行列の---}%
+  \addindex{$(i,j)$-成分!行列の---}%
+  \addindex{行列の!---$(i,j)$-成分}%
+  \addindex{行列の!---成分}%
+  \addindex{entry!$(i,j)$--- of a matrix}%
+  \addindex{entry!--- of a matrix}%
+  \addindex{$(i,j)$-entry!--- of a matrix}%
+  \addindex{of matrix!$(i,j)$-entry ---}%
+  \addindex{of matrix!entry ---}%
+  \addindex{element!$(i,j)$--- of a matrix}%
+  \addindex{element!--- of a matrix}%
+  \addindex{$(i,j)$-element!--- of a matrix}%
+  \addindex{of matrix!$(i,j)$-element ---}%
+  \addindex{of matrix!element ---}%
+  \addindex{entry!$(i,j)$--- of a matrix}%
+  \addindex{entry!--- of a matrix}%
+  \addindex{$(i,j)$-entry!--- of a matrix}%
+  \addindex{of matrix!$(i,j)$-entry ---}%
+  \addindex{of matrix!entry ---}%
+  \addindex{element!$(i,j)$--- of a matrix}%
+  \addindex{element!--- of a matrix}%
+  \addindex{$(i,j)$-element!--- of a matrix}%
+  \addindex{of matrix!$(i,j)$-element ---}%
+  \addindex{of matrix!element ---}%
+  と呼ぶ.
+  また,
+  \defit{$A$のサイズ}
+  \Defit{size of $A$}
+  \addindex{サイズ!行列の---}%
+  \addindex{行列の!---サイズ}%
+  \addindex{size!--- of a matrix}%
+  \addindex{of matrix!size ---}%
+  は$(m,n)$であるといったり,
+  \defit{$A$の型}
+  \Defit{type of $A$}
+  \addindex{型!行列の---}%
+  \addindex{行列の!---型}%
+  \addindex{type!--- of a matrix}%
+  \addindex{of matrix!type ---}%
+  は$(m,n)$であるという.
+  \begin{align*}
+    \begin{pmatrix}
+      a_{i,1}&a_{i,2}&\cdots &a_{i,n}
+    \end{pmatrix}
+  \end{align*}
+  という横のならびを,
+  \defit{$A$の$i$-行目}
+  \Defit{$i$-th row of $A$}
+  \addindex{$i$-行目!行列の---}%
+  \addindex{行!行列の---}%
+  \addindex{行!行列の$i$---目}%
+  \addindex{行列の!$i$-行目}%
+  \addindex{行列の!行}%
+  \addindex{row!$i$-th --- of a matrix}%
+  \addindex{row!--- of a matrix}%
+  \addindex{row!--- of a matrix}%
+  \addindex{of matrix!$i$-th row ---}%
+  \addindex{of matrix!row ---}%
+  と呼ぶ.
+  \begin{align*}
+    \begin{pmatrix}
+      a_{1,j}\\
+      a_{2,j}\\
+      \vdots\\
+      a_{m,j}
+    \end{pmatrix}
+  \end{align*}
+  という縦のならびを,
+  \defit{$A$の$j$-列目}
+  \Defit{$j$-th column of $A$}
+  \addindex{列!行列の$j$---目}%
+  \addindex{列!行列の---}%
+  \addindex{行列の!---$j$列目}%
+  \addindex{行列の!---列}%
+  \addindex{column!$j$-th --- of a matrix}%
+  \addindex{column!--- of a matrix}%
+  \addindex{$j$-th column!--- of a matrix}%
+  \addindex{of matrix!$j$-th column --- }%
+  \addindex{of matrix!column --- }%
+  と呼ぶ.
+\end{definition}
+\begin{remark}
+  数として複素数を考えているときは,
+  行列を複素行列と呼ぶ.
+\end{remark}
+\begin{remark}
+  数として実数を考えているときは,
+  行列を実行列と呼ぶ.
+\end{remark}
+
+\begin{definition}
+  \label{def:matrix:eq}
+  $A,B$を行列とする.
+  次の条件を満たすとき,
+  \defit{$A$と$B$は等しい}
+  \Defit{$A$ is equal to $B$}
+  \Defit{$A$ equals $B$}
+  \addindex{等しい!行列が---}%
+  \addindex{$=$!行列の---}%
+  \addindex{$A=B$}%
+  \addindex{行列が!---等しい}%
+  \addindex{行列の!---相等}%
+  \addindex{equal!two matrices are ---}%
+  といい, $A=B$とかく:
+  \begin{enumerate}
+  \item $A$と$B$の型が等しい.
+  \item $A$と$B$の対応する成分がそれぞれ等しい.
+  \end{enumerate}
+\end{definition}
+
+\begin{definition}
+  $(i,j)$-成分が$a_{i,j}$である$(m,n)$-行列を,
+  \begin{align*}
+    (a_{i,j})_{\substack{i=1,\ldots,m\\j=1,\ldots,n}}
+  \end{align*}
+  で表すこともある.
+\end{definition}
+
+\begin{definition}
+  すべての成分が$0$である$(m,n)$-行列を,
+  $O_{m,n}$で表し,
+  零行列と呼ぶ.
+  つまり,
+  \begin{align*}
+   O_{m,n}= (0)_{\substack{i=1,\ldots,m\\j=1,\ldots,n}}
+  \end{align*}
+  である.
+  文脈からサイズが明らかなときには,
+  $O$と略記することもある.
+\end{definition}
+
+\begin{definition}
+  \label{def:numerical:vec}
+  $(m,1)$-行列を,
+  \defit{$m$項数ベクトル}
+  \Defit{numerical vector}
+  とか
+  \defit{$m$項列ベクトル}
+  \Defit{column vector},
+  \defit{$m$項縦ベクトル}  
+  \addindex{ベクトル!$m$こうたて---@$m$項縦---}%%
+  \addindex{ベクトル!たて---@縦---}%%
+  \addindex{たてべくとる@縦ベクトル!$m$項---}%%
+  \addindex{ベクトル!$m$こうすう---@$m$項数---}%%
+  \addindex{ベクトル!すう---@数---}%%
+  \addindex{すうべくとる@数ベクトル!$m$項---}%%
+  \addindex{ベクトル!$m$項列---}%%
+  \addindex{ベクトル!列---}%%
+  \addindex{列ベクトル!$m$項---}%%
+  %\index{vector!numerical --- of size $m$|see {$m$項数ベクトル}}
+  \addindex{vector!numerical ---}%%
+  \addindex{numerical!--- vector}%%
+  %\index{numerical vector!--- of size $m$|see {$m$項数ベクトル}}
+  %\index{vector!column --- of size $m$|see {$m$項数ベクトル}}
+  \addindex{vector!column ---}%%
+  \addindex{column!--- vector}%%
+  %\index{column vector!--- of size $m$|see {$m$項数ベクトル}}
+  と呼ぶことがある.
+  %ベクトルについては, \zcref{chap:lintrans}で扱う.
+\end{definition}
+
+\begin{definition}
+  $(m,1)$-行列を,
+  \defit{$m$項行ベクトル}
+  \Defit{row vector}
+  とか
+  \defit{$m$項横ベクトル}
+  \Defit{row vector}
+  \addindex{ベクトル!$m$こうよこ---@$m$項横---}%%
+  \addindex{ベクトル!よこ---@横---}%%
+  \addindex{よこべくとる@横ベクトル!$m$項---}%%
+  \addindex{ベクトル!$m$項行---}%%
+  \addindex{ベクトル!行---}%%
+  \addindex{行ベクトル!$m$項---}%%
+  \addindex{vector!row ---}%%
+  \addindex{row!--- vector}%%
+  と呼ぶことがある.
+  %ベクトルについては, \zcref{chap:lintrans}で扱う.
+\end{definition}
+
+\begin{definition}  
+  $(n,n)$-行列を
+  \defit{$n$次正方行列}
+  \Defit{square matrix of order $n$}
+  \addindex{行列!正方---}%
+  \addindex{行列!$n$次正方---}%
+  \addindex{正方行列!$n$次---}%
+  \addindex{matrix!square ---}%
+  \addindex{matrix!square --- of order $n$}%
+  \addindex{square matrix!--- of order $n$}%
+  と呼ぶ.
+\end{definition}
+%% \begin{definition}
+%%   \label{def:mat:content}
+%%     $A$を
+%%   \begin{align*}
+%%     \begin{pmatrix}
+%%       a_{1,1}&a_{1,2}&\cdots &a_{1,n}\\
+%%       a_{2,1}&a_{2,2}&\cdots &a_{2,n}\\
+%%       \vdots&\vdots&&\vdots\\
+%%       a_{m,1}&a_{m,2}&\cdots &a_{m,n}\\
+%%     \end{pmatrix}
+%%   \end{align*}
+%%   とする.
+%%   また, $A$の$(i,i)$-成分を
+%%   \defit{$A$の第$i$対角成分}
+%%   \Defit{$i$-th diagonal entry of $A$}
+%%   \Defit{$i$-th main diagonal entry of $A$}
+%%   \Defit{$i$-th diagonal element of $A$}
+%%   \Defit{$i$-th main diagonal element of $A$}
+%%   \addindex{成分!行列の第$i$対角---}%
+%%   \addindex{成分!行列の対角---}%
+%%   \addindex{成分!第$i$対角---}%
+%%   \addindex{成分!対角---}%
+%%   \addindex{対角!行列の第$i$---成分}%
+%%   \addindex{対角!第$i$---成分}%
+%%   \addindex{対角!行列の---成分}%
+%%   \addindex{対角成分!行列の第$i$---}%
+%%   \addindex{対角成分!第$i$---}%
+%%   \addindex{対角成分!行列の---}%
+%%   \addindex{行列の!---第$i$対角成分}%
+%%   \addindex{行列の!---対角成分}%
+%%   \addindex{element!$i$-th diagonal --- of a matrix}%
+%%   \addindex{element!diagonal --- of a matrix}%
+%%   \addindex{diagonal element!$i$-th --- of a matrix}%
+%%   \addindex{diagonal element!--- of a matrix}%
+%%   \addindex{diagonal element!$i$-th ---}%
+%%   \addindex{element!$i$-th diagonal ---}%
+%%   \addindex{element!diagonal ---}%
+%%   \addindex{of matrix!$i$-th diagonal element ---}%
+%%   \addindex{of matrix!diagonal element ---}%
+%%   \addindex{element!$i$-th main diagonal --- of a matrix}%
+%%   \addindex{element!main diagonal --- of a matrix}%
+%%   \addindex{diagonal element!$i$-th main --- of a matrix}%
+%%   \addindex{diagonal element!main --- of a matrix}%
+%%   \addindex{diagonal element!main ---}%
+%%   \addindex{element!$i$-th diagonal main ---}%
+%%   \addindex{element!diagonal main ---}%
+%%   \addindex{diagonal element!$i$-th main ---}%
+%%   \addindex{diagonal element!main ---}%
+%%   \addindex{main diagonal element!$i$-th ---}%
+%%   \addindex{of matrix!$i$-th main diagonal element ---}%
+%%   \addindex{of matrix!main diagonal element ---}%
+%%   \addindex{entry!$i$-th diagonal --- of a matrix}%
+%%   \addindex{entry!diagonal --- of a matrix}%
+%%   \addindex{diagonal entry!$i$-th --- of a matrix}%
+%%   \addindex{diagonal entry!--- of a matrix}%
+%%   \addindex{entry!$i$-th diagonal ---}%
+%%   \addindex{entry!diagonal ---}%
+%%   \addindex{diagonal entry!$i$-th ---}%
+%%   \addindex{of matrix!$i$-th diagonal entry ---}%
+%%   \addindex{of matrix!diagonal entry ---}%
+%%   \addindex{entry!$i$-th main diagonal --- of a matrix}%
+%%   \addindex{entry!main diagonal --- of a matrix}%
+%%   \addindex{diagonal entry!$i$-th main --- of a matrix}%
+%%   \addindex{diagonal entry!main --- of a matrix}%
+%%   \addindex{diagonal entry!main ---}%
+%%   \addindex{entry!$i$-th diagonal main ---}%
+%%   \addindex{entry!diagonal main ---}%
+%%   \addindex{diagonal entry!$i$-th main ---}%
+%%   \addindex{diagonal entry!main ---}%
+%%   \addindex{main diagonal entry!$i$-th ---}%
+%%   \addindex{of matrix!$i$-th main diagonal entry ---}%
+%%   \addindex{of matrix!main diagonal entry ---}%
+%%   \addindex{diagonal!$i$-th --- element of a matrix}%
+%%   \addindex{diagonal!---  element of a matrix}%
+%%   \addindex{diagonal!---  element}%
+%%   \addindex{diagonal!$i$-th ---  element}%
+%%   \addindex{diagonal!$i$-th --- entry of a matrix}%
+%%   \addindex{diagonal!$i$-th --- entry}%
+%%   \addindex{diagonal!---  entry of a matrix}%
+%%   \addindex{diagonal!$i$-th ---  entry}%
+%%   と呼ぶ.
+%% \end{definition}
+
+%% \begin{definition}
+%%   \label{def:triangular}
+%%   $A$を, $a_{i,j}$が$(i,j)$-成分である$n$次正方行列とする.
+%%   \begin{enumerate}
+%%   \item
+%%     次の条件を満たすとき$A$は
+%%     \defit{上半三角行列}
+%%     \Defit{upper triangular matrix}
+%%     \addindex{行列!上半三角---}%
+%%     \addindex{三角行列!上半---}%
+%%     \addindex{matrix!upper triangular ---}%
+%%     \addindex{triangular matrix!upper ---}%
+%%     であるという:
+%%     \begin{align*}
+%%       i>j\implies a_{i,j}=0
+%%     \end{align*}
+%%   \item
+%%     次の条件を満たすとき$A$は
+%%     \defit{下半三角行列}
+%%     \Defit{lower triangular matrix}
+%%     \addindex{行列!下半三角---}%
+%%     \addindex{三角行列!下半---}%
+%%     \addindex{matrix!lower triangular ---}%
+%%     \addindex{triangular matrix!lower ---}%
+%%     であるという:
+%%     \begin{align*}
+%%       i<j\implies a_{i,j}=0
+%%     \end{align*}
+%%   \item
+%%     次の条件を満たすとき$A$は
+%%     \defit{対角行列}
+%%     \Defit{diagonal matrix}
+%%     \addindex{行列!対角---}%
+%%     \addindex{対角!---行列}%
+%%     \addindex{diagonal!--- matrix}%
+%%     \addindex{matrix!--- diagonal}%
+%%     であるという:
+%%     \begin{align*}
+%%       i\neq j\implies a_{i,j}=0
+%%     \end{align*}
+%%   \end{enumerate}
+%% \end{definition}
+
+%% \begin{example}
+%%   次の行列は上半三角行列である:
+%%   \begin{align*}
+%%     \begin{pmatrix}
+%%       1&2\\
+%%       0&4
+%%     \end{pmatrix}
+%%   \end{align*}
+%% \end{example}
+%% \begin{example}
+%%   次の行列は下半三角行列である:
+%%   \begin{align*}
+%%     \begin{pmatrix}
+%%       1&0\\
+%%       3&4
+%%     \end{pmatrix}
+%%   \end{align*}
+%% \end{example}
+%% \begin{example}
+%%   次の行列は対角行列である:
+%%   \begin{align*}
+%%     \begin{pmatrix}
+%%       1&0\\
+%%       0&4
+%%     \end{pmatrix}
+%%   \end{align*}
+%% \end{example}
+
+%% \begin{definition}
+%%   \label{def:mat:scalar}
+%%   対角成分がすべて等しい値である対角行列を
+%%   \defit{スカラー行列}
+%%   \Defit{scalar matrix}
+%%   \addindex{スカラー!---行列}%
+%%   \addindex{行列!スカラー---}%
+%%   \addindex{scalar!--- matrix}%
+%%   \addindex{matrix!scalar ---}%
+%%   と呼ぶ.
+%% \end{definition}
+
+
+\begin{definition}
+  \label{def:ksdelta}
+  \begin{align*}
+    \delta_{i,j}=
+    \begin{cases}
+      1&(i=j)\\
+      0&(i\neq j)
+    \end{cases}
+  \end{align*}
+  とおく.  この関数$\delta$は
+  \defit{クロネッカのデルタ}
+  \Defit{Kronecker delta}
+  \addindex{デルタ!クロネッカの---}%
+  \addindex{delta!Kronecker ---}%
+  と呼ばれる.
+\end{definition}
+
+\begin{definition}
+  \label{def:mat:unit}
+  $(i,j)$-成分が$\delta_{i,j}$である
+  $n$次正方行列を
+  $E_{n}$とかき,
+  \defit{$n$次単位行列}
+  \Defit{$n$-th identity matrix}
+  \Defit{Einheitsmatrix}
+  \addindex{行列!$n$次単位---}%
+  \addindex{行列!単位---}%
+  \addindex{単位行列!$n$次---}%
+  \addindex{単位!$n$次---行列}%
+  \addindex{単位!---行列}%
+  \addindex{matrix!$n$-th identity ---}%
+  \addindex{matrix!identity ---}%
+  \addindex{identity matrix!$n$-th ---}%
+  \addindex{identity!$n$-th --- matrix}%
+  \addindex{identity!--- matrix}%
+  \addindex{$E_n$}%
+  と呼ぶ.
+  文脈から型が明らかなときには,
+  $E$と略記する.
+\end{definition}
+
+%% \begin{example}
+%%   $E_n$は対角成分がすべて$1$である対角行列である.
+%%   例えば,
+%%   \begin{align*}
+%%     E_2=
+%%     \begin{pmatrix}
+%%       1&0\\
+%%       0&1
+%%     \end{pmatrix}
+%%   \end{align*}
+%%   である.
+%% \end{example}
+
+%% \section{行列の演算}
+%% ここでは,
+%% 行列に対する演算を定義し, その性質について紹介する.
+%% $2$次正方行列の場合について紹介したあと,
+%% 一般の場合について定義するという形式で話を進める.
+
+%% \subsection{和}
+%% ここでは, 行列の和と呼ばれる演算について考える.
+%% サイズが同じもの同士ならば和が定義できる.
+%% より一般には次のように定義される.
+\begin{definition}
+  \label{def:op:sum}
+  $A$は, $(i,j)$-成分が$a_{i,j}$である$(m,n)$-行列とする.
+  $B$は, $(i,j)$-成分が$b_{i,j}$である$(m,n)$-行列とする.
+  このとき,
+  $(i,j)$-成分が$a_{i,j}+b_{i,j}$である$(m,n)$-行列を$A+B$とかき,
+  \defit{$A$と$B$の和}
+  \Defit{sum of $A$ and $B$}
+  \addindex{和!行列の---}%
+  \addindex{行列の!---和}%
+  \addindex{sum!--- of matrices}%
+  \addindex{of matrices!sum ---}%
+  と呼ぶ.  
+\end{definition}
+%% \begin{example}
+%%   \begin{align*}
+%%   \begin{pmatrix}
+%%     1&2\\3&4
+%%   \end{pmatrix}+
+%%   \begin{pmatrix}
+%%     5&6\\7&8
+%%   \end{pmatrix}
+%%  =
+%%   \begin{pmatrix}
+%%     1+5&2+6\\3+7&4+8
+%%   \end{pmatrix}
+%%  =
+%%   \begin{pmatrix}
+%%     6&8\\10&12
+%%   \end{pmatrix}.
+%%   \end{align*}  
+%% \end{example}
+%% \begin{example}
+%%   \begin{align*}
+%%   \begin{pmatrix}
+%%     1\\3
+%%   \end{pmatrix}+
+%%   \begin{pmatrix}
+%%     5\\7
+%%   \end{pmatrix}
+%%  =
+%%   \begin{pmatrix}
+%%     1+5\\3+7
+%%   \end{pmatrix}
+%%  =
+%%   \begin{pmatrix}
+%%     6\\10
+%%   \end{pmatrix}.
+%%   \end{align*}  
+%% \end{example}
+%% \begin{remark}
+%%   和によって行列のサイズは変化しない.
+%% \end{remark}
+
+
+
+%% \subsection{スカラー倍}
+%% ここでは, 行列のスカラー倍と呼ばれる演算について考える.
+\begin{definition}
+  \label{def:op:scalar}
+  $A$を$(i,j)$-成分が$a_{i,j}$である$(m,n)$-行列とする.
+  $\alpha$を数とする.
+  このとき,
+  $(i,j)$-成分が$\alpha a_{i,j}$である$(m,n)$-行列を,
+  $\alpha A$とかき,
+  \defit{$\alpha$による$A$のスカラー倍}
+  \Defit{scalar product of $\alpha$ and $A$}
+  \addindex{スカラー倍!行列の---}%
+  \addindex{行列の!---スカラー倍}%
+  \addindex{scalar product!--- of matrix}%
+  \addindex{of matrix!scalar product ---}%
+  と呼ぶ.
+\end{definition}
+%% \begin{example}
+%%   \begin{align*}
+%%   5
+%%   \begin{pmatrix}
+%%     1&2\\
+%%     3&4\\
+%%   \end{pmatrix}
+%%   =
+%%   \begin{pmatrix}
+%%     5\cdot 1&5\cdot 2\\
+%%     5\cdot 3&5\cdot 4\\
+%%   \end{pmatrix}
+%%   =
+%%   \begin{pmatrix}
+%%     5&10\\
+%%     15&20\\
+%%   \end{pmatrix}
+%%   \end{align*}
+%% \end{example}
+
+%% \begin{example}
+%%   \begin{align*}
+%%   5
+%%   \begin{pmatrix}
+%%     1\\
+%%     3\\
+%%   \end{pmatrix}
+%%   =
+%%   \begin{pmatrix}
+%%     5\cdot 1\\
+%%     5\cdot 3
+%%   \end{pmatrix}
+%%   =
+%%   \begin{pmatrix}
+%%     5\\
+%%     15
+%%   \end{pmatrix}
+%%   \end{align*}
+%% \end{example}
+%% \begin{remark}
+%%   スカラー倍によって行列のサイズは変化しない.
+%% \end{remark}
+\begin{definition}
+  $-1A$を$-A$と略記する.
+\end{definition}
+
+\begin{definition}
+  $A+(-B)$を$A-B$と略記する.
+\end{definition}
+
+%% \begin{remark}
+%%   対角成分が$\alpha$であるスカラー行列は, $\alpha E_n$と表せる.
+%% \end{remark}
+
+%% 和とスカラー倍で書けるものを一次結合と呼ぶ.
+\begin{definition}
+  $k$個の
+  $(m,n)$-行列$A_1,\ldots,A_k$
+  と数$\alpha_1,\ldots,\alpha_k$
+  に対し, スカラー倍と和を使って
+  $(m,n)$-行列
+  \begin{align*}
+    \alpha_1A_1 + \cdots \alpha_kA_k
+  \end{align*}
+  を与えることができる.
+  これを
+  \defit{$\alpha_1,\ldots,\alpha_k$を係数とする$A_1,\ldots,A_k$の線型結合}
+  \defit{$\alpha_1,\ldots,\alpha_k$を係数とする$A_1,\ldots,A_k$の一次結合}
+  \Defit{linear combination of $A_1,\ldots,A_k$ with coeficients $\alpha_1,\ldots,\alpha_k$}
+  \addindex{線型結合!行列の---}%
+  \addindex{線型!行列の---結合}%
+  \addindex{線型!---結合}%
+  \addindex{結合!線型---}%
+  \addindex{結合!行列の線型---}%
+  \addindex{linear combination!--- of matrices}%
+  \addindex{combination!linear --- of matrices}%
+  \addindex{combination!linear ---}%
+  \addindex{linear!--- combination of matrices}%
+  \addindex{linear!--- combination}%
+  \addindex{一次結合!行列の---}%
+  \addindex{一次!行列の---結合}%
+  \addindex{一次!---結合}%
+  \addindex{結合!一次---}%
+  \addindex{結合!行列の一次---}%
+ と呼ぶことがある.
+\end{definition}
+%% \begin{example}
+%%   例えば,
+%%   \begin{align*}
+%%     E&=\begin{pmatrix}1&0\\0&1\end{pmatrix},\\
+%%     J&=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+%%   \end{align*}
+%%   とし,
+%%   \begin{align*}
+%%     A&=\begin{pmatrix}2&1\\1&2\end{pmatrix}
+%%   \end{align*}
+%%   とすると,
+%%   \begin{align*}
+%%     A=2E+J
+%%   \end{align*}
+%%   である.
+%%   このことを,
+%%   $A$は$E$と$J$の線型結合として表せると言い表す.
+%% \end{example}
+
+%% \begin{definition}
+%%   $A_1,\ldots, A_n$を行列とする.
+%%   $\alpha_1A_1+\cdots+\alpha_n A_n$が零行列となるような
+%%   $(\alpha_1,\ldots,\alpha_n)\neq (0,\ldots,0)$
+%%   を満たす数
+%%   $\alpha_1,\ldots,\alpha_n$があるとき,
+%%   $(A_1,\ldots,A_n)$は
+%%   \defit{一次従属}
+%%   \Defit{linearly dependent}
+%%   \addindex{従属!一次---}%
+%%   \addindex{一次!---従属}%
+%%   \addindex{dependent!linearly ---}%
+%%   \addindex{linearly!--- dependent}%
+%%   \addindex{linear!---ly dependent}%
+%%   一次従属であるという.
+%%   また,
+%%   $(A_1,\ldots,A_n)$は一次従属でないとき,
+%%   $(A_1,\ldots,A_n)$は
+%%   \defit{一次独立}
+%%   \Defit{linearly independent}
+%%   \addindex{独立!一次---}%
+%%   \addindex{一次!---独立}%
+%%   \addindex{independent!linearly ---}%
+%%   \addindex{linearly!--- independent}%
+%%   \addindex{linear!---ly independent}%
+%%   であるという.
+%% \end{definition}
+
+
+%% \begin{remark}
+%%   一次独立性については,
+%%   一般の行列よりも, ベクトルに対して考えることが多い.
+%% \end{remark}
+
+
+
+%% \subsection{積}
+%% ここでは, 行列の積と呼ばれる演算について考える.
+%% 定義が複雑なので,
+%% 慣れないうちは注意してほしい.
+
+
+$A$の列数と$B$の行数が等しいときに,
+$A$と$B$の積を定義できる.
+\begin{definition}
+  \label{def:op:prod}
+  $A$は, $(i,j)$-成分が$a_{i,j}$である$(m,k)$-行列とする.
+  $B$は, $(i,j)$-成分が$b_{i,j}$である$(k,n)$-行列とする.
+  このとき,
+  $(i,j)$-成分が$\sum_{t=1}^{k}a_{i,t}b_{t,j}$である$(m,n)$-行列を$AB$とかき,
+  \defit{$A$と$B$の積}
+  \Defit{product of $A$ and $B$}
+  \addindex{積!行列の---}%
+  \addindex{行列の!---積}%
+  \addindex{product!--- of matrices}%
+  \addindex{of matrices!product ---}%
+  と呼ぶ. 
+\end{definition}
+\begin{remark}
+  $AB$の$(i,j)$成分は$A$の$i$行目と$B$の$j$列目から計算できる.
+\end{remark}
+\begin{remark}
+  $AB$の行数は$A$の行数.
+\end{remark}
+\begin{remark}
+  $AB$の列数は$B$の列数.
+\end{remark}
+
+
+
+%% \begin{example}
+%% $2$次正方行列のときについて考える.
+%%   \begin{align*}
+%%   A&=
+%%   \begin{pmatrix}
+%%     a&b\\c&d
+%%   \end{pmatrix}\\
+%%   A'&=
+%%   \begin{pmatrix}
+%%     a'&b'\\c'&d'
+%%   \end{pmatrix}
+%% \end{align*}
+%% とする.
+%% このとき,
+%% \begin{align*}
+%%   AA'=
+%%   \begin{pmatrix}
+%%     aa'+bc'&ab'+bd'\\ca'+dc'&db'+dd'
+%%   \end{pmatrix}.
+%% \end{align*}
+%% 積の各成分がどのように計算されているかは,
+%% 次のような表を考えるとわかりやすいかもしれない:
+%% \begin{align*}
+%%   \begin{array}{cc|c:c}
+%%    && a'&b'\\
+%%     && c'&d'\\\hline
+%%     a&b&aa'+bc'&ab'+bd'\\\hdashline
+%%     c&d&ca'+dc'&db'+dd'
+%%   \end{array}
+%% \end{align*}
+%% \end{example}
+
+
+
+%% \begin{example}
+%%   \begin{align*}
+%%     A&=\begin{pmatrix}1&2\\3&4\end{pmatrix}\\
+%%     B&=\begin{pmatrix}5&6\\7&8\end{pmatrix}
+%%   \end{align*}
+%%   とすると
+%%   \begin{align*}
+%%     AB&=\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}5&6\\7&8\end{pmatrix}\\
+%%       &=\begin{pmatrix}1\cdot 5+2\cdot 7&1\cdot 6+2\cdot 8\\
+%%       3\cdot 5+4\cdot 7&3\cdot 6+4\cdot 8\end{pmatrix}\\
+%%       &=\begin{pmatrix}19&22\\43&50\end{pmatrix}
+%%   \end{align*}
+%%   一方
+%%   \begin{align*}
+%%     BA&=\begin{pmatrix}5&6\\7&8\end{pmatrix}\begin{pmatrix}1&2\\3&4\end{pmatrix}\\
+%%       &=\begin{pmatrix}
+%%       5\cdot 1+6\cdot 2&5\cdot 3+6\cdot 4\\
+%%       7\cdot 1+8\cdot 2&7\cdot 3+8\cdot 4
+%%       \end{pmatrix}\\
+%%       &=\begin{pmatrix}23&34\\31&46\end{pmatrix}
+%%   \end{align*}
+%%   である. $AB\neq BA$である.
+%% \end{example}
+%% \begin{remark}
+%%    $AB\neq BA$となることがある.
+%% \end{remark}
+
+%% \begin{example}
+%%   \begin{align*}
+%%     A&=\begin{pmatrix}1&2\\3&4\end{pmatrix}\\
+%%     B&=\begin{pmatrix}5\\7\end{pmatrix}
+%%   \end{align*}
+%%   とすると
+%%   \begin{align*}
+%%     AB&=\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}5\\7\end{pmatrix}\\
+%%       &=\begin{pmatrix}1\cdot 5+2\cdot 7\\
+%%       3\cdot 5+4\cdot 7\end{pmatrix}\\
+%%       &=\begin{pmatrix}19\\43\end{pmatrix}.
+%%   \end{align*}
+%% \end{example}
+
+%% \subsection{冪}
+%% ここでは, 行列の冪と呼ばれる演算について考える.
+
+正方行列に対し次のように定義する.
+\begin{definition}
+  \label{def:op:pow}
+  $A$を$n$次正方行列とする.
+  このとき, 正整数$k$に対し, $A^k$を次で定義する:
+  \begin{align*}
+    A^k=
+    \begin{cases}
+      AA^{k-1} &(k>1)\\
+      A&(k=1)
+    \end{cases}
+  \end{align*}
+\end{definition}
+
+%% \begin{definition}
+%%   \label{def:mat:polynomial}
+%%  $A$を$n$次正方行列とする.
+%%   変数(不定元) $t$に関する多項式
+%%   \begin{align*}
+%%     f(t)=a_0+a_1t+a_2t^2+\cdots +a_dt^d
+%%   \end{align*}
+%%   の$t$を$A$に置き換えたもの(ただし, $1=t^0$は$E_n$に置き換える),
+%%   つまり,
+%%   \begin{align*}
+%%     a_0E_n+a_1A+a_2A^2+\cdots +a_dA^d
+%%   \end{align*}
+%%   を$f(A)$とかく. このような式を
+%%   \defit{行列多項式}
+%%   \Defit{matrix polynomial}
+%%   \addindex{多項式!行列---}%
+%%   \addindex{行列!---多項式}%
+%%   \addindex{polynomial!matrix ---}%
+%%   \addindex{matrix!--- polynomial}%
+%%   と呼ぶことがある.
+%% \end{definition}
+
+
+
+%% \begin{example}
+%%   \begin{align*}
+%%     A=\begin{pmatrix}1&2\\3&0\end{pmatrix}
+%%   \end{align*}
+%%   とすると,
+%%   \begin{align*}
+%%     A^2&=\begin{pmatrix}1+6&2+0\\3+0&6+0\end{pmatrix}
+%%     =\begin{pmatrix}7&2\\3&6\end{pmatrix}\\
+%%     A^3&=\begin{pmatrix}7+6&2+12\\21+0&6+0\end{pmatrix}
+%%     =\begin{pmatrix}13&14\\21&6\end{pmatrix}
+%%   \end{align*}
+%%   である.
+%% \end{example}
+
+%% 正方行列の冪は一般には複雑になるが,
+%% 対角行列であれば簡単に書ける.
+%% \begin{example}
+%%   \label{eg:diag:power}
+%%   \begin{align*}
+%%     A=\begin{pmatrix}a&0\\0&b\end{pmatrix}
+%%   \end{align*}
+%%   とする. このとき, 正の整数$k$に対し,
+%%   \begin{align*}
+%%     A^k=\begin{pmatrix}a^k&0\\0&b^k\end{pmatrix}
+%%   \end{align*}
+%%   である.
+%%   実際, この等式は$k=1$のときには成り立つ.
+%%   また
+%%   \begin{align*}
+%%     A^l=\begin{pmatrix}a^{l}&0\\0&b^{l} \end{pmatrix}
+%%   \end{align*}
+%%   であるとすると
+%%   \begin{align*}
+%%     A^{l+1}
+%%     &=
+%%     \begin{pmatrix}a&0\\0&b\end{pmatrix}
+%%       \begin{pmatrix}a^{l}&0\\0&b^{l} \end{pmatrix}
+%% \\
+%%       &=
+%% \begin{pmatrix}aa^{l}+0\cdot 0&a\cdot 0+0\cdot b^l\\
+%%   0a^{l}+b\cdot 0&0\cdot 0+b\cdot b^l
+%% \end{pmatrix}    
+%% \\
+%% &=\begin{pmatrix}a^{l+1}&0\\0&b^{l+1} \end{pmatrix}
+%% \end{align*}
+%% \end{example}
+
+
+%% \subsection{転置}
+%% ここでは, 行列の転置と呼ばれる演算について考える.
+\begin{definition}
+  \label{def:op:transpose}
+  $A$は$(i,j)$-成分が$a_{i,j}$である$(m,n)$-行列であるとする.
+  $(i,j)$-成分が$a_{j,i}$である$(n,m)$-行列を
+  \defit{$A$の転置}
+  \Defit{transposed matrix of $A$}
+  \addindex{転置!行列の---}%
+  \addindex{行列の!---転置}%
+  \addindex{transpose!---d matix}%
+  \addindex{transposed!--- matix}%
+ \addindex{matrix!transposed ---}%
+ \addindex{$\transposed{A}$}%
+  とよび,
+  $\transposed{A}$で表す.
+\end{definition}
+\begin{example}
+  \begin{align*}
+    A=
+    \begin{pmatrix}
+      1&2&3\\
+      4&5&6\\
+    \end{pmatrix}
+  \end{align*}
+  とすると,
+  \begin{align*}
+    A=
+    \begin{pmatrix}
+      1&4\\
+      2&5\\
+      3&6\\
+    \end{pmatrix}
+  \end{align*}
+  である.
+\end{example}
+\begin{remark}
+  転置によって$(m,n)$-行列は$(n,m)$-行列になる.
+\end{remark}
+%% \begin{remark}
+%%   $A$の$i$行目から$\transposed{A}$の$i$列目が作られる.
+%%   また,
+%%   $A$の$j$列目から$\transposed{A}$の$j$行目が作られる.
+%% \end{remark}
+
+
+\begin{definition}
+  \label{def:symmat}
+  $A$を行列とする.
+  次の条件を満たすとき,
+  $A$は,
+  \defit{対称行列}
+  \Defit{symmetric matrix}
+  \addindex{行列!対称---}%
+  \addindex{対称!---行列}%
+  \addindex{symmetric!--- matrix}%
+  \addindex{matrix!symmetric ---}%
+  であるという:
+  \begin{align*}
+    A=\transposed{A}
+  \end{align*}
+\end{definition}
+
+\begin{definition}
+  \label{def:altmat}
+  $A$を行列とする.
+  次の条件を満たすとき,
+  $A$は
+  \defit{交代行列}
+  \defit{歪対称行列}
+  \Defit{skew-symmetric matrix}
+  \Defit{alternative matrix}
+  \addindex{行列!交代---}%
+  \addindex{交代!---行列}%
+  \addindex{行列!歪対称---}%
+  \addindex{歪対称!---行列}%
+  \addindex{対称!歪---行列}%
+  \addindex{対称!歪---}%
+  \addindex{matrix!skew-symmetric ---}%
+  \addindex{skew-symmetric!--- matrix}%
+  \addindex{matrix!alternative ---}%
+  \addindex{alternative!--- matrix}%
+  であるという:
+  \begin{align*}
+    -A=\transposed{A}.
+  \end{align*}
+\end{definition}
+
+%% \begin{example}
+%%   \begin{align*}
+%%     A=
+%%     \begin{pmatrix}
+%%       1&2\\
+%%       2&3\\
+%%     \end{pmatrix}
+%%   \end{align*}
+%%   とすると, これは対称行列である.
+%% \end{example}
+
+%% \begin{example}
+%%   \begin{align*}
+%%     A=
+%%     \begin{pmatrix}
+%%       0&-2\\
+%%       2&0\\
+%%     \end{pmatrix}
+%%   \end{align*}
+%%   とすると, これは交代行列である.
+%% \end{example}
+
+%% \begin{prop}
+%%   $1+1\neq 0$とする.
+%%   $A$が対称行列でありまた交代行列でもあるならば,
+%%   $A$は零行列である.
+%% \end{prop}
+%% \begin{prop}
+%%   $1+1\neq 0$とする.
+%%   $A$を正方行列とする.
+%%   \begin{align*}
+%%     A'&=\frac{1}{2}(A+\transposed{A}),&
+%%     A''&=\frac{1}{2}(A-\transposed{A})
+%%   \end{align*}
+%%   とすると, 次が成り立つ:
+%%   \begin{enumerate}
+%%   \item $A=A'+A''$.
+%%   \item $A'$は対称行列.
+%%   \item $A''$は交代行列.
+%%   \end{enumerate}
+%% \end{prop}
+
+%% \subsection{連結}
+%% 行列を並べて得られる行列について考える.
+
+\begin{definition}
+  $A$は, $(i,j)$-成分が$a_{i,j}$である$(m,k)$-行列とする.
+  $B$は, $(i,j)$-成分が$b_{i,j}$である$(m,n)$-行列とする.  
+  このとき,
+  \begin{align*}
+    c_{i,j}=
+    \begin{cases}
+      a_{i,j} &(j=1,2,\ldots,k)\\
+      b_{i,j-k}&(j=1+k,2+k,\ldots,n+k)
+    \end{cases}
+  \end{align*}
+  とする.
+  $(i,j)$-成分が$c_{i,j}$である$(m,k+n)$-行列を$\hconcat{A}{B}$と書く.
+  表の形式で書くと
+  \begin{align*}
+    \hconcat{A}{B}
+    &=
+    \begin{pmatrix}
+      a_{1,1}&a_{1,2}&\cdots&a_{1,k}&b_{1,1}&b_{1,2}&\cdots&b_{1,n}\\
+      a_{2,1}&a_{2,2}&\cdots&a_{2,k}&b_{2,1}&b_{2,2}&\cdots&b_{2,n}\\
+      \vdots&\vdots&&\vdots&\vdots&\vdots&&\vdots\\
+      a_{m,1}&a_{m,2}&\cdots&a_{m,k}&b_{m,1}&b_{m,2}&\cdots&b_{m,n}
+    \end{pmatrix}
+  \end{align*}
+  となるので,
+  $\hconcat{A}{B}$を,
+  \defit{$A$と$B$を横に並べた行列}
+  \Defit{$A$と$B$を横に連結した行列}
+  \Defit{horizontal concatination of $A$ and $B$}
+  \addindex{連結!行列の---}%
+  \addindex{行列の!---連結}%
+  \addindex{行列を!---並べる}%
+  \addindex{行列を!---横に並べる}%
+  \addindex{横に!---行列を並べる}% 
+  \addindex{並べる!行列を横に---}% 
+  \addindex{concatination!--- of matrices}%
+  \addindex{concatination!horizontal --- of matrices}%
+  \addindex{of matrices!concatination ---}%
+  \addindex{horizontal concatination!--- of matrices}%
+  \addindex{of matrices!horizontal concatination ---}%
+  \addindex{horizontal!--- concatination of matrices}%
+  と呼ぶ. 
+\end{definition}
+
+%% \begin{example}
+%%   \begin{align*}
+%%     A=\begin{pmatrix}1&2\\3&4\end{pmatrix},
+%%     B=\begin{pmatrix}5&6\\7&8\end{pmatrix}
+%%   \end{align*}
+%%   に対し,
+%%   \begin{align*}
+%%     \hconcat{A}{B}=
+%%     \begin{pmatrix}1&2&5&6\\3&4&7&8\end{pmatrix}.
+%%   \end{align*}
+%% \end{example}
+
+
+%% \begin{definition}
+%%   $A$は, $(i,j)$-成分が$a_{i,j}$である$(k,n)$-行列とする.
+%%   $B$は, $(i,j)$-成分が$b_{i,j}$である$(m,n)$-行列とする.  
+%%   このとき,
+%%   \begin{align*}
+%%     c_{i,j}=
+%%     \begin{cases}
+%%       a_{i,j} &(i=1,2,\ldots,k)\\
+%%       b_{i-k,j}&(i=1+k,2+k,\ldots,m+k)
+%%     \end{cases}
+%%   \end{align*}
+%%   とする.
+%%   $(i,j)$-成分が$c_{i,j}$である$(k+m,n)$-行列を$\vconcat{A}{B}$と書く.
+%%   表の形式で書くと
+%%   \begin{align*}
+%%     \vconcat{A}{B}
+%%     &=
+%%     \begin{pmatrix}
+%%       a_{1,1}&a_{1,2}&\cdots&a_{1,k}\\
+%%       a_{2,1}&a_{2,2}&\cdots&a_{2,k}\\
+%%       \vdots&\vdots&&\vdots\\
+%%       a_{m,1}&a_{m,2}&\cdots&a_{m,k}\\
+%%       b_{1,1}&b_{1,2}&\cdots&b_{1,n}\\
+%%       b_{2,1}&b_{2,2}&\cdots&b_{2,n}\\
+%%       \vdots&\vdots&&\vdots\\
+%%       b_{m,1}&b_{m,2}&\cdots&b_{m,n}
+%%     \end{pmatrix}
+%%   \end{align*}
+%%   となるので,
+%%   $\vconcat{A}{B}$を,
+%%   \defit{$A$と$B$を縦に並べた行列}
+%%   \Defit{$A$と$B$を縦に連結した行列}
+%%   \Defit{vertical concatination of $A$ and $B$}
+%%   \addindex{連結!行列の---}%
+%%   \addindex{行列の!---連結}%
+%%   \addindex{行列を!---並べる}%
+%%   \addindex{行列を!---縦に並べる}%
+%%   \addindex{縦に!---行列を並べる}% 
+%%   \addindex{並べる!行列を縦に---}% 
+%%   \addindex{concatination!--- of matrices}%
+%%   \addindex{concatination!vertical --- of matrices}%
+%%   \addindex{of matrices!concatination ---}%
+%%   \addindex{vertical concatination!--- of matrices}%
+%%   \addindex{of matrices!vertical concatination ---}%
+%%   \addindex{vertical!--- concatination of matrices}%
+%%   と呼ぶ. 
+%% \end{definition}
+
+
+%% \begin{example}
+%%   \begin{align*}
+%%     A=\begin{pmatrix}1&2\\3&4\end{pmatrix},
+%%     B=\begin{pmatrix}5&6\\7&8\end{pmatrix}
+%%   \end{align*}
+%%   に対し,
+%%   \begin{align*}
+%%     \vconcat{A}{B}=
+%%     \begin{pmatrix}1&2\\3&4\\5&6\\7&8
+%% \end{pmatrix}.
+%%   \end{align*}
+%% \end{example}
+
+
+%% \begin{remark}
+%%   $A$は, $(i,j)$-成分が$a_{i,j}$である$(m,n)$-行列とする.
+%%   このとき,
+%%   \begin{align*}
+%%     \aaa_j=\begin{pmatrix}a_{1,j}\\a_{2,j}\\\vdots\\a_{m,j}\end{pmatrix}
+%%   \end{align*}
+%%   という$m$項列ベクトル%
+%%   \footnote{\zcref{def:numerical:vec}で定義したように,
+%%   $m$項列ベクトルとは, $(m,1)$-行列のことであった.}
+%%   を考える.
+%%   行列$A$は列ベクトル$\aaa_{1},\aaa_2,\ldots,\aaa_{n}$
+%%   が横に並んだものであると思うことができる.
+%%   つまり
+%%   \begin{align*}
+%%     A=\left(\begin{array}{c|c|c|c}\aaa_{1}&\aaa_2&\cdots&\aaa_{n}\end{array}\right)
+%%   \end{align*}
+%%   である.
+%%   これを
+%%   \defit{$A$の列ベクトルによる表示}
+%%   %\Defit{}
+%%   と呼ぶ.
+%% \end{remark}
+
+%% \begin{remark}
+%%   $A$は, $(i,j)$-成分が$a_{i,j}$である$(m,n)$-行列とする.
+%%   このとき,
+%%   \begin{align*}
+%%     \aaa'_i=\begin{pmatrix}a_{i,1}&a_{i,2}&\cdots&a_{i,n}\end{pmatrix}
+%%   \end{align*}
+%%   という$m$項行ベクトルを考える.
+%%   行列$A$は行ベクトル$\aaa'_{1},\aaa'_2,\ldots,\aaa'_{n}$
+%%   が縦に並んだものであると思うことができる.
+%%   つまり
+%%   \begin{align*}
+%%     A=\left(\begin{array}{c}\aaa'_{1}\\\hline\aaa'_2\\\hline\vdots\\\hline\aaa'_{n}\end{array}\right)
+%%   \end{align*}
+%%   である.
+%%   これを
+%%   \defit{$A$の行ベクトルによる表示}
+%%   %\Defit{}
+%%    と呼ぶ.
+%% \end{remark}
+%% %\endinput
+
+
+
+%% \subsection{演算の性質}
+%% ここでは,
+今まで見てきた演算の性質について紹介する.
+
+
+まずに, 和とスカラー倍の性質について紹介する.
+\begin{prop}
+  \provelater**{matspace_is_vectorspace}
+  $A$, $B$, $C$はサイズの等しい行列とする.
+  $O$はそれらとサイズの等しい零行列とする.
+  $\alpha,\beta$は数とする.
+  このとき, 次が成り立つ:
+  \begin{enumerate}
+  \item 和に関するもの
+  \begin{enumerate}
+  \item \provelater*{ass}
+    \label{item:sum:c}
+    $(A+B)+C=A+(B+C)$
+  \item \provelater*{zero}
+    $O+A=A$
+  \item \provelater*{minus}
+    $A+(-A)=O$
+  \item \provelater*{com}
+    $A+B=B+A$
+  \end{enumerate}
+  \item スカラー倍に関するもの
+  \begin{enumerate}
+  \item \provelater*{action:ass}
+    \label{item:sc:c}
+    $(\alpha\beta)A=\alpha(\beta A)$
+  \item \provelater*{action:iden}
+    $1A=A$
+  \end{enumerate}  
+  \item 和とスカラー倍に関するもの
+  \begin{enumerate}
+  \item \provelater*{disttoscalarsum}
+    $(\alpha+\beta)A=\alpha A+\beta A$
+  \item \provelater*{disttomatsum}
+    $\alpha (A+B)=\alpha A+\alpha B$
+  \end{enumerate}  
+  \end{enumerate}
+\end{prop}
+%% \begin{remark}
+%%   \zcref{item:sum:c}
+%%   ($(A+B)+C=A+(B+C)$)があるので,
+%%   $A+B+C$を$(A+B)+C$と思っても$A+(B+C)$
+%%   と思っても等しいので差し支えない.
+%%   $(A+B)+C$を$A+B+C$と略記する.
+%% \end{remark}
+%% \begin{remark}
+%%   \zcref{item:sc:c}
+%%   ($(\alpha\beta)A=\alpha(\beta A)$)があるので,
+%%   $\alpha\beta A$を$(\alpha\beta)A$と思っても$\alpha(\beta A)$
+%%   と思っても等しいので差し支えない.
+%%   $\alpha(\beta A)$を$\alpha\beta A$と略記する.
+%% \end{remark}
+
+次に, 積の性質について紹介する.
+\begin{prop}
+  \provelater**{matspace_is_algebra}
+  $A,A'$を$(m,n)$-行列,
+  $B,B'$を$(n,k)$-行列,
+  $C$を$(k,l)$-行列,
+  $\alpha$を数とする.
+  このとき, 次が成り立つ:
+  \begin{enumerate}
+  \item 積に関するもの
+    \begin{enumerate}
+    \item \provelater*{ass}
+      \label{item:prod:c}
+      $(AB)C=A(BC)$
+    \item \provelater*{rightidentity}
+      $AE_n=A$
+    \item \provelater*{leftidentity}
+      $E_m A=A$
+    \end{enumerate}
+  \item 積と和に関するもの
+    \begin{enumerate}      
+    \item \provelater*{rightdist}
+      $(A+A')B=AB+A'B$
+    \item \provelater*{leftdist}
+      $A(B+B')=AB+AB'$
+    \end{enumerate}
+  \item 積とスカラー倍に関するもの
+    \begin{enumerate}      
+    \item
+      \provelater*{scalar:ass}
+      \label{item:act:c}
+      $(\alpha A)B=\alpha(AB)$
+    \item
+      \provelater*{scalar:center}
+      $\alpha (AB)=A(\alpha B)$
+    \end{enumerate}
+  \end{enumerate}
+\end{prop}
+
+%% \begin{remark}
+%%   \zcref{item:prod:c}があるので,
+%%   $ABC$を$A(BC)$と思っても$(AB)C$と思っても差し障りない.
+%%   $A(BC)$を$ABC$と略記する.
+%% \end{remark}
+%% \begin{remark}
+%%   \zcref{item:act:c}があるので,
+%%   $\alpha \beta A$を$(\alpha \beta) A$と思っても$\alpha (\beta A)$と思っても差し障りない.
+%%   $(\alpha \beta) A$を$\alpha \beta A$と略記する.
+%% \end{remark}
+
+%% \begin{remark}
+%%   $A$を$(m,n)$行列,
+%%   $B$を$(n,k)$行列,
+%%   $r$を数とする.
+%%   このとき,
+%%   $rB=(rE_n)B$である.
+%%   しがって,
+%%   \begin{align*}
+%%     AB+rB = (A+rE_n)B
+%%   \end{align*}
+%%   となる.
+%%   行列と数の和
+%%   $A+r$は定義されておらず,
+%%   右辺は, $(A+r)B$ではないことに注意すること.
+
+%%   同様に,
+%%   $rA=A(rE_n)$である.
+%%   しがって,
+%%   \begin{align*}
+%%     AB+rA = A(B+rE_n)
+%%   \end{align*}
+%%   となる.  
+%% \end{remark}
+
+%% 零行列との積や$0$によるスカラー倍は次のようになる.
+%% \begin{prop}
+%%   \provelater{mat:zeroprod}
+%%   $A$を$(m,n)$-行列とする.
+%%   \begin{align*}
+%%     0A&=O_{m,n}\\
+%%     A O_{n,k}&=O_{m,k}\\
+%%     O_{k,m} A&=O_{k,n}.
+%%   \end{align*}
+%% \end{prop}
+
+冪に関しては
+指数法則が成り立つ.
+\begin{prop}
+  \provelater**{mat:posipower}
+  \label{thm:mat:posipower}
+  $A$を正方行列, $k$, $k'$を正の整数とする.
+  このとき,
+  \begin{enumerate}
+  \item \provelater*{prod}
+    $A^kA^{k'}=A^{k+k'}$
+  \item \provelater*{power}
+    $(A^k)^{k'}=A^{kk'}$
+  \end{enumerate}
+\end{prop}
+
+%% \begin{prop}
+%%   \provelater{mat:posipower:scalar}
+%%   $A$を正方行列, $\alpha$を数, $k$を正の整数とする.
+%%   このとき,
+%%   \begin{align*}
+%%     (\alpha A)^k&=\alpha^k A^{k}
+%%   \end{align*}
+%% \end{prop}
+
+%% \begin{remark}
+%% 正方行列
+%% $A$, $B$によっては,
+%% \begin{align*}
+%%   AB\neq BA
+%% \end{align*}
+%% となることが起こる.  この場合には,
+%% \begin{align*}
+%%   (AB)^k \neq A^kB^k
+%% \end{align*}
+%% である.
+%% \end{remark}
+
+次に転置の性質について紹介する.
+\begin{prop}
+  \provelater**{transpose}
+  $A$, $A'$を$(m,n)$-行列
+  $B$を$(n,k)$-行列,
+  $\alpha$を数とする.
+  このとき次が成り立つ:
+  \begin{enumerate}
+  \item \provelater*{involutive}
+    $\transposed{(\transposed{A})}=A$
+  \item \provelater*{sum}
+    $\transposed{(A+A')}=\transposed{A}+\transposed{A'}$
+  \item \provelater*{scalar}
+    $\transposed{(\alpha A)}=\alpha(\transposed{A})$
+  \item \provelater*{prod}
+    $\transposed{(AB)}=\transposed{B}\transposed{A}$
+  \end{enumerate}
+\end{prop}
+
+%% \begin{remark}
+%%   積の順序が入れ替わることに注意する.
+%% \end{remark}
+
+
+最後に連結と積の性質について紹介する.
+\begin{prop}
+  $A$を$(m,n)$行列,
+  $B$を$(n,k)$行列,
+  $B'$を$(n,k')$行列とする.
+  このとき,
+  \begin{align*}
+    A\hconcat{B}{B'}
+    =\hconcat{AB}{AB'}.
+  \end{align*}  
+\end{prop}
+\begin{prop}
+  $A$を$(m,n)$行列,
+  $A'$を$(m',n)$行列,
+  $B$を$(n,k)$行列
+  とする.
+  このとき,
+  \begin{align*}
+    \vconcat{A}{A'}B
+    =\vconcat{AB}{A'B}.
+  \end{align*}  
+\end{prop}
+
+
+%% \sectionX{章末問題}
+%% \begin{quiz}
+%%   \solvelater{quiz:1:1}
+%%   行列 
+%%   \begin{align*}
+%%     A=
+%%     \begin{pmatrix}
+%%       1&2&3\\6&7&8
+%%     \end{pmatrix}
+%%   \end{align*}
+%%   について, 次は何か:
+%%   \begin{enumerate}
+%%   \item $A$のサイズ.
+%%   \item $A$の$(1,2)$-成分.
+%%   \item $A$の$2$-行目.
+%%   \item $A$の$2$-列目.
+%%   \item $A$の転置$\transposed{A}$.
+%%   \end{enumerate}
+%% \end{quiz}
+
+%% \begin{quiz} 
+%%   \solvelater{quiz:1:2}
+%%   以下の行列をそれぞれ具体的に書け.
+%%   ただし, $\delta$をKroneckerのデルタとする. 
+%%   \begin{enumerate}
+%%   \item $(i,j)$-成分が$5i+j-5$である$(2,2)$-行列$A$.
+%%   \item このとき
+%%     $(i,j)$-成分が$2^i\delta_{i,j}$である$(2,2)$-行列$A$.
+%%   \item
+%%     $(i,j)$-成分が$\delta_{i,2}\delta_{j,1}$である$(2,2)$-行列$A$.
+%%   \end{enumerate}
+%% \end{quiz}
+
+%% \begin{quiz}
+%%   \solvelater{quiz:1:3}
+%%   次の条件を満たす$a$, $b$, $c$, $d$を求めよ:
+%%   \begin{align*}
+%%     \begin{pmatrix}
+%%       a+1& 3\\
+%%       4+c &5d-10
+%%     \end{pmatrix}
+%%     =
+%%     \begin{pmatrix}
+%%       7& 2b+5\\
+%%       6 &-4d+8
+%%     \end{pmatrix}
+%%   \end{align*}
+%% \end{quiz}
+
+
+%% \begin{quiz}
+%%   \solvelater{quiz:1:4}
+%%   次の行列が対称行列となるような$a$を求めよ.
+%%   \begin{align*}
+%%     \begin{pmatrix}
+%%       1& 3\\
+%%       4+a &5
+%%     \end{pmatrix}
+%%   \end{align*}
+%% \end{quiz}
+
+%% \begin{quiz}
+%%   \solvelater{quiz:1:5}
+%%   次の行列が交代行列となるような$a$, $b$を求めよ.
+%%   \begin{align*}
+%%     \begin{pmatrix}
+%%       1-a& 3+b\\
+%%       4  &0
+%%     \end{pmatrix}
+%%   \end{align*}
+%% \end{quiz}
+
+%% \begin{quiz}
+%%   \solvelater{quiz:1:6}
+%%   次を求めよ:
+%%   \begin{enumerate}
+%%   \item
+%%     $\begin{pmatrix}10\\4\end{pmatrix}+\begin{pmatrix}-2\\-3\end{pmatrix}+\begin{pmatrix}-3\\6\end{pmatrix}$
+%%   \item
+%%     $\begin{pmatrix}6&0\\0&4\end{pmatrix}+\begin{pmatrix}0&3\\-7&0\end{pmatrix}$
+%%   \item
+%%     $\begin{pmatrix}-9&2\\3&7\end{pmatrix}\begin{pmatrix}1&0\\-5&4\end{pmatrix}$
+%%     \item
+%%     $\begin{pmatrix}-9&2\\3&7\end{pmatrix}\begin{pmatrix}1\\-5\end{pmatrix}$
+%%     \item
+%%       $\begin{pmatrix}-9&2\end{pmatrix}\begin{pmatrix}1\\-5\end{pmatrix}$
+%%       \item
+%%         $\begin{pmatrix}1\\-5\end{pmatrix}\begin{pmatrix}-9&2\end{pmatrix}$
+%%         \item
+%%           $\begin{pmatrix}1&-3\\2&5\end{pmatrix}^2$
+%%   \end{enumerate}
+%% \end{quiz}
+
+
+
+%% \begin{quiz}
+%%   \solvelater{quiz:1:7}
+%%   次を求めよ:
+%%   \begin{align*}
+%%     \begin{pmatrix}
+%%       9&0\\0&5
+%%     \end{pmatrix}^n
+%%   \end{align*}
+%% \end{quiz}
+
+%% \begin{quiz}
+%%   \solvelater{quiz:1:8}
+%%   次を求めよ:
+%%   \begin{align*}
+%%     \begin{pmatrix}
+%%       1&2\\0&3
+%%     \end{pmatrix}^n
+%%   \end{align*}
+%% \end{quiz}
+
+
+%% %% \begin{quiz}
+%% %%   \solvelater{quiz:1:9}
+%% %%   $A$を次の行列とするとき, $A^3+A^2+A$を求めよ:
+%% %%   \begin{align*}
+%% %%     A=
+%% %%     \begin{pmatrix}
+%% %%       1&-3\\2&5
+%% %%     \end{pmatrix}
+%% %%   \end{align*}
+%% %% \end{quiz}
+
+%% \begin{quiz}
+%%   \solvelater{quiz:1:10}
+%%   次を満たす$a,b$を求めよ:
+%%   \begin{align*}
+%%     \begin{pmatrix}
+%%       -3\\1
+%%     \end{pmatrix}
+%%     =
+%%     a\begin{pmatrix}
+%%       1\\1
+%%     \end{pmatrix}
+%%     +b\begin{pmatrix}
+%%       -1\\0
+%%     \end{pmatrix}
+%%   \end{align*}
+%% \end{quiz}
+
+
+
+%% \chapter{正則行列と行基本変形}
+%% ここでは正則行列に関連する事項について説明をする.
+
+%% \section{正則行列}
+%ここでは,
+正則行列やその逆行列について説明する.
+以下のように定義する:
+
+\begin{definition}
+  \label{def:mat:reg}
+  $A$を正方行列とする.
+  $AB=BA=E$となる$B$が存在するとき,
+  $A$は
+  \defit{正則}
+  \Defit{非退化}
+  \Defit{非特異}
+  \Defit{可逆}
+  \Defit{invertible}
+  \Defit{nondegenerate}
+  \Defit{nonsingular}
+  \Defit{regular}
+  \addindex{行列!正則---}%
+  \addindex{行列!非退化---}%
+  \addindex{行列!非特異---}%
+  \addindex{行列!可逆---}%
+  \addindex{matrix!invertible ---}%
+  \addindex{matrix!nondegenerate ---}%
+  \addindex{matrix!nonsingular ---}%
+  \addindex{matrix!regular ---}%
+  であるといい,
+  $B$を
+  \defit{$A$の逆行列}
+  \Defit{inverse matrix of $A$}
+  \addindex{逆行列!行列の---}%
+  \addindex{行列の!---逆行列}%
+  \addindex{inverse matrix!--- of matrix}%
+  \addindex{inverse!--- matrix of matrix}%
+  \addindex{of matrix!inverse matrix ---}%
+  \addindex{$A^{-1}$}%
+  \addindex{${\square}^{-1}$}%
+  と呼ぶ.
+  %び$A^{-1}$で表す.
+  正則な$n$次正方行列を,
+  \defit{$n$次正則行列}
+  \Defit{$n$-th invertible matrix}
+  \addindex{行列!$n$次正則---}%
+  と呼ぶ.
+\end{definition}
+\begin{definition}
+  $A$を正方行列とする.
+  $AB=BA=E$となる$B$が存在しないとき,
+  $A$は
+  \defit{非正則}
+  \Defit{degenerate}
+  \Defit{singular}
+  \addindex{行列!非正則---}%
+  \addindex{matrix!degenerate ---}%
+  \addindex{matrix!singular ---}%
+  であるという.
+\end{definition}
+\begin{definition}
+  $A$を正方行列とする.
+  $AB=BA=E$となる$B$が存在しないとき,
+  $A$は
+  \defit{非正則}
+  \Defit{degenerate}
+  \Defit{singular}
+  \addindex{行列!非正則---}%
+  \addindex{matrix!degenerate ---}%
+  \addindex{matrix!singular ---}%
+  であるという.
+\end{definition}
+
+\begin{prop}
+  \provelater{porp:inverse:unique}
+  $A$を$n$次正則行列とする.
+  このとき, $A$の逆行列は唯一つ存在する.
+  つまり,
+  $B$と$C$が,
+  \begin{align*}
+    AB&=BA=E_n,\\
+    AC&=CA=E_n\\    
+  \end{align*}
+  を満たすなら, $B=C$.
+\end{prop}
+
+
+\begin{remark}
+  正則行列$A$に対し,
+  逆行列は唯一つに定まるので,
+  この行列を$A^{-1}$と書く.
+  \index{$A$の逆行列}
+\end{remark}
+
+
+%% \begin{example}
+%%   \begin{align*}
+%%     A=\begin{pmatrix}1&1\\0&1\end{pmatrix}
+%%   \end{align*}
+%%   は正則であり,
+%%   \begin{align*}
+%%     A^{-1}&=\begin{pmatrix}1&-1\\0&1\end{pmatrix}
+%%   \end{align*}
+%%   である.
+%% \end{example}
+%% \begin{proof}
+%%   \begin{align*}
+%%     A&=\begin{pmatrix}1&1\\0&1\end{pmatrix}\\
+%%     B&=\begin{pmatrix}1&-1\\0&1\end{pmatrix}
+%%   \end{align*}
+%%   とすれば,
+%%   \begin{align*}
+%%     AB&=\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}1&-1\\0&1\end{pmatrix}
+%%       =\begin{pmatrix}1\cdot 1+1\cdot 0&1\cdot(-1)+1\cdot 1\\0\cdot 1+1\cdot 0&0\cdot(-1)+1\cdot 1\end{pmatrix}
+%%       =\begin{pmatrix}1&0\\0&1\end{pmatrix},\\
+%%       BA&=\begin{pmatrix}1&-1\\0&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}
+%%         =\begin{pmatrix}1\cdot 1+(-1)\cdot 0&1\cdot 1+(-1)\cdot 1\\0\cdot 1+1\cdot 0&0\cdot 1+1\cdot 1\end{pmatrix}
+%%         =\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+%%   \end{align*}
+%% \end{proof}
+%% \begin{example}
+%%   単位行列$E_n$は
+%%   正則であり,
+%%   $E_n^{-1}=E_n$.
+%% \end{example}
+%% \begin{proof}
+%%   $A=E_n$, $B=E_n$とすれば,
+%%   $AB=E_nE_n=E_n$, $BA=E_nE_n=E_n$.
+%% \end{proof}
+
+%% \begin{example}
+%%   零行列$O_{n,n}$は
+%%   非正則.
+%% \end{example}
+%% \begin{proof}
+%%   どんな正方行列$B$に対しても,
+%%   $O_{n,n}B=O_{n,n}\neq E_n$.
+%% \end{proof}
+
+
+
+つぎに,
+逆行列に関する性質を紹介する.
+\begin{proposition}
+  \provelater**{inverse}
+  \label{thm:inverse:operation}
+  $X$, $Y$を$n$次正則行列とする.
+  %$r\neq 0$とする.
+  $r$を逆数を持つ数(つまり $r\neq 0$)とする.
+  $l$を正の整数とする.
+  このとき次が成り立つ:
+  \begin{enumerate}
+  \item\provelater*{inverse}
+    $X^{-1}$も正則. $(X^{-1})^{-1}=X$.
+  \item\provelater*{trans}
+    \label{prop:item:iverse-transpose}
+    $\transposed X$も正則. $(\transposed X)^{-1}=\transposed {(X^{-1})}$.
+  \item\provelater*{scalar}
+    $rX$も正則. $(rX)^{-1}=\frac{1}{r}X^{-1}$.
+  \item\provelater*{prod}
+    $XY$も正則. $(XY)^{-1}=Y^{-1}X^{-1}$.
+  \item\provelater*{power}
+    $X^l$も正則. $(X^l)^{-1}=(X^{-1})^l$.
+  \end{enumerate}
+\end{proposition}
+
+%% \begin{remark}
+%% \zcref{prop:item:iverse-transpose}
+%% があるので,
+%% $(\transposed X)^{-1}$
+%% を
+%% $\transposed X^{-1}$
+%% と略記する.
+%% \end{remark}
+
+正則行列に対しては,
+冪を整数全体に拡張する.
+\begin{definition}
+  $n$次正則行列$A$と$l>0$に対し,
+  $A^{-l}$で$(A^{-1})^l$を表す.
+  また$A^{0}=E_n$とする.
+\end{definition}
+このように拡張された冪に対しても,
+指数法則が成り立つ.
+\begin{prop}
+  \provelater**{negpower}
+  正則行列$A$と整数$l,k$に対し,
+  \begin{enumerate}
+  \item\provelater*{prod}
+    $A^{l+k}=A^lA^k$
+  \item\provelater*{power}
+    $A^{lk}=(A^l)^k$
+  \end{enumerate}
+が成り立つ.
+\end{prop}
+
+
+%% \begin{prop}
+%%   \provelater**{zerodivisor}
+%%   \label{prop:zerodiv}
+%%   $A$を$n$次正方行列とする.
+%%   $X$を零行列ではない$(n,m)$行列とする.
+%%   $Y$を零行列ではない$(m,n)$行列とする.
+%%   このとき, 以下が成り立つ:
+%%   \begin{enumerate}
+%%   \item\provelater*{left}
+%%     \label{prop:zerodiv:left}
+%%     $AX=O_{n,m}$ならば, $A$は正則ではない.
+%%   \item\provelater*{right}
+%%     \label{prop:zerodiv:right}
+%%     $YA=O_{m,n}$ならば, $A$は正則ではない.
+%%   \end{enumerate}
+%% \end{prop}
+
+%% \zcref{prop:zerodiv}から, 以下がすぐわかる.
+%% \begin{cor}
+%%   \provelater{prop:zerodivsquare}
+%%   零行列ではない$n$次正方行列$A$, $B$が
+%%   $AB=O_{n,n}$を満たすならば,
+%%   $A$も$B$も正則ではない.
+%% \end{cor}
+
+%% \begin{cor}
+%%   \provelater{prop:matwithzerovec}
+%%   $a_{i,j}$を$(i,j)$-成分とする
+%%   $n$次正方行列$A$が
+%%   $a_{n,1}=a_{n,2}=\cdots=a_{n,n}=0$を満たすならば,
+%%   $A$は非正則である.
+%% \end{cor}
+
+
+
+\chapter{ベクトル空間とその部分空間}
+\section{復習}
+
+$K$を体とする.
+$K^n$を
+\begin{align*}
+  K^n&=\Set{\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix}|a_i\in K}
+\end{align*}
+とする.
+$\aaa\in K^n$を$n$工数ベクトルと呼ぶ.
+\begin{align*}
+  \aaa&=\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix}\in K^n&
+  \bbb&=\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix}\in K^n
+\end{align*}
+に対し,
+\begin{align*}
+  \aaa+\bbb&=\begin{pmatrix}a_1+b_1\\\vdots\\a_n+b_n\end{pmatrix}
+\end{align*}
+と定めると,
+$\aaa+\bbb\in K^n$である.
+これを, $\aaa$と$\bbb$の和と呼ぶ.
+\begin{align*}
+  \alpha&\in K,&
+  \aaa&=\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix}\in K^n
+\end{align*}
+に対し,
+\begin{align*}
+  \alpha\aaa&=\begin{pmatrix}\alpha a_1\\\vdots\\\alpha a_n\end{pmatrix}
+\end{align*}
+と定めると,
+$\alpha\aaa\in K^n$である.
+これを,
+$\alpha$による, $\aaa$のスカラー倍と呼ぶ.
+\begin{align*}
+  \zzero&=\begin{pmatrix}0\\\vdots\\0\end{pmatrix}\in K^n
+\end{align*}
+とおき, $n$項零ベクトルと呼ぶ.
+これらは以下を満たしている.
+\begin{enumerate}
+\item $\aaa,\bbb,\ccc\in K^n \implies (\aaa+\bbb)+\ccc=\aaa+(\bbb+\ccc)$.
+\item $\aaa,\bbb\in K^n\implies \aaa+\bbb=\bbb+\aaa$.
+\item $\aaa\in K^n\implies \aaa+\zzero=\aaa$.
+\item $\aaa\in K^n\implies \aaa+(-\aaa)=\zzero$.
+\item $\alpha,\beta\in K, \aaa\in K^n \implies (\alpha\beta)\aaa=\alpha(\beta\aaa)$.
+\item $\aaa\in K^n\implies 1\aaa=\aaa$.
+\item $\alpha,\beta\in K, \aaa\in K^n \implies (\alpha+\beta)\aaa=\alpha\aaa+\beta\aaa$. 
+\item $\alpha\in K, \aaa,\bbb\in K^n \implies \alpha(\aaa+\bbb)=\alpha\aaa+\alpha\bbb$. 
+\end{enumerate}
+\begin{remark}
+  これらの計算規則は,
+  定義に従い各辺を成分で記述すると,
+  体の計算規則を使って証明することができる.
+  つまり,
+  $K$が体であれば ($K=\CC$であろうが, $K=\RR$であろうが),
+  これらの計算規則が成り立つ.
+\end{remark}
+\begin{remark}
+これらの計算規則を満たす演算を持った集合を
+ベクトル空間と呼び,
+この計算規則(だけ)から導くことができる性質を調べ
+理論を構築することが前半の目標である.
+\end{remark}
+
+
+\section{ベクトル空間}
+\begin{definition}
+  以下の条件を満たすとき,
+  集合$V$は,
+  和$+$とスカラー倍$\cdot$で
+  $0_V$をゼロベクトルとする
+  $K$上のベクトル空間 ($K$-ベクトル空間)であるという:
+  \begin{enumerate}
+  \item $\aaa,\bbb\in V$に対し,
+    $\aaa+\bbb$という$V$元が定まる.
+  \item $\alpha\in K$, $\aaa\in V$に対し,
+    $\alpha\cdot \aaa$という$V$元が定まる.
+  \item $0_V$という$V$の元がある.
+  \end{enumerate}
+  これらが以下を満たす:
+  \begin{enumerate}
+\item $\aaa,\bbb,\ccc\in V \implies (\aaa+\bbb)+\ccc=\aaa+(\bbb+\ccc)$.
+\item $\aaa,\bbb\in V\implies \aaa+\bbb=\bbb+\aaa$.
+\item $\aaa\in V\implies \aaa+\zzero=\aaa$.
+\item $\aaa\in V\implies \aaa+((-1)\aaa)=\zzero$.
+\item $\alpha,\beta\in K, \aaa\in V \implies (\alpha\beta)\aaa=\alpha(\beta\aaa)$.
+\item $\aaa\in V\implies 1\aaa=\aaa$.
+\item $\alpha,\beta\in K, \aaa\in V \implies (\alpha+\beta)\aaa=\alpha\aaa+\beta\aaa$. 
+\item $\alpha\in K, \aaa,\bbb\in V \implies \alpha(\aaa+\bbb)=\alpha\aaa+\alpha\bbb$,
+  \end{enumerate}
+ただし, $\alpha\cdot\aaa$を$\alpha\aaa$と略記している.
+\end{definition}
+
+\begin{remark}
+  $\aaa+\bbb+\ccc\in V$に対し,
+  $ (\aaa+\bbb)+\ccc=\aaa+(\bbb+\ccc)$
+  である.
+  したがって,
+  $\aaa+\bbb+\ccc$を
+  $ (\aaa+\bbb)+\ccc$
+  と解釈しても,
+  $\aaa+(\bbb+\ccc)$
+  と解釈しても
+  等しいものとなる.
+  そこで,
+  文脈上問題がない場合には,
+  これらを,  
+  $\aaa+\bbb+\ccc$と略記する.
+
+  同様に,
+  $(\alpha\beta)\aaa$や
+  $\alpha(\beta\aaa)$を
+  $\alpha\beta\aaa$と略記する.
+\end{remark}
+\begin{remark}
+  $(-1)\aaa$を$-\aaa$と略記する.
+  また$\bbb+(-\aaa)$を$\bbb-\aaa$と略記する.
+\end{remark}
+\begin{example}
+  $K^n$は$\zzero$を零ベクトルとする
+  $K$-ベクトル空間である.
+\end{example}
+\begin{example}
+  $\CC$は通常の和と積で$0$を零ベクトルとする
+  $\RR$-ベクトル空間である.
+  実際,
+  $a,b\in\CC$とすると,
+  $a+b\in\CC$.
+  $\alpha\in\RR$,
+  $a\in\CC$とすると,
+  $\alpha a\in\CC$であり,
+  結合律や分配律などを満たしている.
+\end{example}
+\begin{example}
+  $V=\Set{f\colon \RR\to\RR | \text{多項式関数}}$
+  とすると,
+  $V$は,
+  \begin{align*}
+    \underline{0}\colon \RR&\to\RR
+    x&\mapsto 0
+  \end{align*}
+  を零ベクトルとする$\RR$-ベクトル空間である.
+\end{example}
+\begin{example}
+  $(a_i)_{i=0,1,\ldots}$
+  で一般項が$a_i$である数列を表すことにする.
+  $V=\Set{(a_i)_{i=0,1,\ldots}|\text{すべての$i$に対し, $a_i\in \RR$}}$
+  とする.
+  このとき,
+  $(a_i)_{i=0,1,\ldots},(b_i)_{i=0,1,\ldots}\in V$
+  と$\alpha\in \RR$に対し,
+  \begin{align*}
+    (a_i)_{i=0,1,\ldots}+(b_i)_{i=0,1,\ldots}
+    &=(a_i+b_i)_{i=0,1,\ldots}\\
+    \alpha (a_i)_{i=0,1,\ldots}
+    &=(\alpha a_i)_{i=0,1,\ldots}\\
+  \end{align*}
+  と定めると,
+  $V$は$(0)_{i=0,1,\ldots}$を零ベクトルする$\RR$-ベクトル空間である.
+\end{example}
+
+ベクトル空間の計算規則からすぐわかることをいくつか紹介する:
+\begin{prop}
+  $O\in V$が次を満たすとする:
+  \begin{align*}
+    \aaa\in V\implies \aaa+O=\aaa.
+  \end{align*}
+  このとき,
+  $O=0_V$
+\end{prop}
+\begin{proof}
+  $\aaa$を$0_V$とし,
+  $O$が満たす条件を考えると,
+  $0_V+O=0_V$が成り立っていることがわかる.
+  一方,
+  $\aaa$を$O$とし.
+  $0_V$が満たす条件を考えると,
+  $O+0_V=O$が成り立っていることがわかる.
+  $O+0_VO+0_V=0_V+O$であるので,
+  $0_V=O$である.
+\end{proof}
+\begin{remark}
+  零ベクトル$0_V$は,
+  \begin{align*}
+    \aaa\in V\implies \aaa+0_V=\aaa
+  \end{align*}
+  を満たしている.
+  一方, 同じ条件
+  \begin{align*}
+    \aaa\in V\implies \aaa+O=\aaa
+  \end{align*}
+  をみたす
+  $O$は, 必ず零ベクトル$0_V$と一致する.
+  このことを.
+  零ベクトル$0_V$は,
+  \begin{align*}
+    \aaa\in V\implies \aaa+0_V=\aaa.
+  \end{align*}
+  で特徴づけられるということがある.
+\end{remark}
+
+\begin{prop}
+  $v\in V$とする.
+このとき, $0v=0_V$.  
+\end{prop}
+\begin{proof}
+  $(1+(-1))v=1v+(-1)v=v+(-v)=0_V$.
+  一方,
+  $(1+(-1))v=0v$.
+  よって, $0v=0_V$.
+\end{proof}
