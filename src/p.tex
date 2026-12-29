@@ -2123,6 +2123,61 @@ $A$と$B$の積を定義できる.
 %%   $A$は非正則である.
 %% \end{cor}
 
+\section{あまり強調されていなかったかもしれないこと}
+\begin{prop}
+  $(m,n)$-行列  $A$に対し以下は同値:
+  \begin{enumerate}
+  \item
+    $\ccc\in K^m \implies{}$
+    `$\xxx$に関する方程式$A\xx=\ccc$は解を持つ'.
+  \item
+    $\rank(A)=m$
+  \end{enumerate}
+\end{prop}
+\begin{proof}
+  $A$のサイズが$(m,n)$であるので, $\rank(A)\leq m$である.
+  
+  $\rank(A)= m$のときについて考える.
+  $\ccc\in K^m$とし,
+  $\tilde A=(A|\ccc)$
+  とおく.
+  このとき, $\rank(A)\leq \rank(\tilde A)$である.
+  したがって, $m=\rank(A)\leq \rank(\tilde A)\leq m$
+  であるので,
+  $m=\rank(A)=\rank(\tilde A)$
+  である.
+  したがって, $A\xxx=\ccc$は解をもつ. 
+
+  次に$\rank(A)<n$のときについて考える.
+  このとき,
+  $PA$の$n$行目の成分がすべて$0$となるような, 正則行列$P$が取れる.
+  $n$行目のみ$1$で他の成分が$0$であるベクトル$\eee_n\in K^n$を考えると,
+  $\rank(PA|\eee_n)=\rank(PA)+1$である.
+  したがって$PA\xx=\eee_n$は解を持たない.
+  よって, $\ccc=P^{-1}\eee_n$と置けば, $A\xxx=\ccc$は解を持たない.
+\end{proof}
+
+\begin{prop}
+  $(m,n)$行列$A$に対し,
+  以下は同値:
+  \begin{enumerate}
+  \item $A\xxx=\zzero$が自明な解しか持たない.
+  \item $A\xxx=\zzero$が非自明な解を持たない.
+  \item $A\xxx=\zzero$の解の自由度が$0$.
+  \item $\rank(A)=n$.
+  \end{enumerate}
+\end{prop}
+
+\begin{prop}
+  $(m,n)$行列$A$に対し,
+  以下は同値:
+  \begin{enumerate}
+  \item $A\xxx=\zzero$が非自明な解を持つ.
+  \item $A\xxx=\zzero$が自明な解以外にも解を持つ.
+  \item $A\xxx=\zzero$の解の自由度が$1$以上.
+  \item $\rank(A)<n$.
+  \end{enumerate}
+\end{prop}
 
 
 \chapter{ベクトル空間とその部分空間}
@@ -2134,7 +2189,7 @@ $K^n$を
   K^n&=\Set{\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix}|a_i\in K}
 \end{align*}
 とする.
-$\aaa\in K^n$を$n$工数ベクトルと呼ぶ.
+$\aaa\in K^n$を$n$項数ベクトルと呼ぶ.
 \begin{align*}
   \aaa&=\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix}\in K^n&
   \bbb&=\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix}\in K^n
@@ -2191,28 +2246,51 @@ $\alpha$による, $\aaa$のスカラー倍と呼ぶ.
 
 \section{ベクトル空間}
 \begin{definition}
+  \label{def:vecsp}
   以下の条件を満たすとき,
   集合$V$は,
   和$+$とスカラー倍$\cdot$で
-  $0_V$をゼロベクトルとする
+  $\zzero_V$をゼロベクトルとする
   $K$上のベクトル空間 ($K$-ベクトル空間)であるという:
   \begin{enumerate}
-  \item $\aaa,\bbb\in V$に対し,
+  \item
+    \label{def:vecsp:cond:i}
+    $\aaa,\bbb\in V$に対し,
     $\aaa+\bbb$という$V$元が定まる.
-  \item $\alpha\in K$, $\aaa\in V$に対し,
+  \item
+    \label{def:vecsp:cond:ii}
+    $\alpha\in K$, $\aaa\in V$に対し,
     $\alpha\cdot \aaa$という$V$元が定まる.
-  \item $0_V$という$V$の元がある.
+  \item
+    \label{def:vecsp:cond:iii}
+    $\zzero_V$という$V$の元がある.
   \end{enumerate}
   これらが以下を満たす:
   \begin{enumerate}
-\item $\aaa,\bbb,\ccc\in V \implies (\aaa+\bbb)+\ccc=\aaa+(\bbb+\ccc)$.
-\item $\aaa,\bbb\in V\implies \aaa+\bbb=\bbb+\aaa$.
-\item $\aaa\in V\implies \aaa+\zzero=\aaa$.
-\item $\aaa\in V\implies \aaa+((-1)\aaa)=\zzero$.
-\item $\alpha,\beta\in K, \aaa\in V \implies (\alpha\beta)\aaa=\alpha(\beta\aaa)$.
-\item $\aaa\in V\implies 1\aaa=\aaa$.
-\item $\alpha,\beta\in K, \aaa\in V \implies (\alpha+\beta)\aaa=\alpha\aaa+\beta\aaa$. 
-\item $\alpha\in K, \aaa,\bbb\in V \implies \alpha(\aaa+\bbb)=\alpha\aaa+\alpha\bbb$,
+  \item
+    \label{def:vecsp:cond:1}
+    $\aaa,\bbb,\ccc\in V \implies (\aaa+\bbb)+\ccc=\aaa+(\bbb+\ccc)$.
+  \item
+    \label{def:vecsp:cond:2}
+    $\aaa,\bbb\in V\implies \aaa+\bbb=\bbb+\aaa$.
+  \item
+    \label{def:vecsp:cond:3}
+    $\aaa\in V\implies \aaa+\zzero=\aaa$.
+  \item
+    \label{def:vecsp:cond:4}
+    $\aaa\in V\implies \aaa+((-1)\aaa)=\zzero$.
+  \item
+    \label{def:vecsp:cond:5}
+    $\alpha,\beta\in K, \aaa\in V \implies (\alpha\beta)\aaa=\alpha(\beta\aaa)$.
+  \item
+    \label{def:vecsp:cond:6}
+    $\aaa\in V\implies 1\aaa=\aaa$.
+  \item
+    \label{def:vecsp:cond:7}
+    $\alpha,\beta\in K, \aaa\in V \implies (\alpha+\beta)\aaa=\alpha\aaa+\beta\aaa$. 
+  \item
+    \label{def:vecsp:cond:8}
+    $\alpha\in K, \aaa,\bbb\in V \implies \alpha(\aaa+\bbb)=\alpha\aaa+\alpha\bbb$,
   \end{enumerate}
 ただし, $\alpha\cdot\aaa$を$\alpha\aaa$と略記している.
 \end{definition}
@@ -2262,7 +2340,7 @@ $\alpha$による, $\aaa$のスカラー倍と呼ぶ.
   とすると,
   $V$は,
   \begin{align*}
-    \underline{0}\colon \RR&\to\RR
+    \underline{0}\colon \RR&\to\RR\\
     x&\mapsto 0
   \end{align*}
   を零ベクトルとする$\RR$-ベクトル空間である.
@@ -2292,23 +2370,23 @@ $\alpha$による, $\aaa$のスカラー倍と呼ぶ.
     \aaa\in V\implies \aaa+O=\aaa.
   \end{align*}
   このとき,
-  $O=0_V$
+  $O=\zzero_V$
 \end{prop}
 \begin{proof}
-  $\aaa$を$0_V$とし,
+  $\aaa$を$\zzero_V$とし,
   $O$が満たす条件を考えると,
-  $0_V+O=0_V$が成り立っていることがわかる.
+  $\zzero_V+O=\zzero_V$が成り立っていることがわかる.
   一方,
   $\aaa$を$O$とし.
-  $0_V$が満たす条件を考えると,
-  $O+0_V=O$が成り立っていることがわかる.
-  $O+0_VO+0_V=0_V+O$であるので,
-  $0_V=O$である.
+  $\zzero_V$が満たす条件を考えると,
+  $O+\zzero_V=O$が成り立っていることがわかる.
+  $O+\zzero_VO+\zzero_V=\zzero_V+O$であるので,
+  $\zzero_V=O$である.
 \end{proof}
 \begin{remark}
-  零ベクトル$0_V$は,
+  零ベクトル$\zzero_V$は,
   \begin{align*}
-    \aaa\in V\implies \aaa+0_V=\aaa
+    \aaa\in V\implies \aaa+\zzero_V=\aaa
   \end{align*}
   を満たしている.
   一方, 同じ条件
@@ -2316,22 +2394,738 @@ $\alpha$による, $\aaa$のスカラー倍と呼ぶ.
     \aaa\in V\implies \aaa+O=\aaa
   \end{align*}
   をみたす
-  $O$は, 必ず零ベクトル$0_V$と一致する.
+  $O$は, 必ず零ベクトル$\zzero_V$と一致する.
   このことを.
-  零ベクトル$0_V$は,
+  零ベクトル$\zzero_V$は,
   \begin{align*}
-    \aaa\in V\implies \aaa+0_V=\aaa.
+    \aaa\in V\implies \aaa+\zzero_V=\aaa.
   \end{align*}
   で特徴づけられるということがある.
 \end{remark}
 
 \begin{prop}
   $v\in V$とする.
-このとき, $0v=0_V$.  
+このとき, $0v=\zzero_V$.  
 \end{prop}
 \begin{proof}
-  $(1+(-1))v=1v+(-1)v=v+(-v)=0_V$.
+  $(1+(-1))v=1v+(-1)v=v+(-v)=\zzero_V$.
   一方,
   $(1+(-1))v=0v$.
-  よって, $0v=0_V$.
+  よって, $0v=\zzero_V$.
 \end{proof}
+
+\subsection{部分空間}
+\begin{align*}
+  V&=\Set{\begin{pmatrix}a\\b\end{pmatrix}\in\RR^2|a+2b=0}
+\end{align*}
+は$\RR^2$と同じ和とスカラー倍で$\RR$上のベクトル空間である.
+実際,
+\begin{align*}
+  \aaa=\begin{pmatrix}a\\a'\end{pmatrix},
+  \bbb=\begin{pmatrix}b\\b'\end{pmatrix}
+      \in V
+\end{align*}
+とすると,
+\begin{align*}
+ a+2a'&=0, &b+2b'&=0
+\end{align*}
+である.  このとき,
+\begin{align*}
+  \aaa+\bbb=\begin{pmatrix}a+b\\a'+b'\end{pmatrix}
+\end{align*}
+であるが,
+\begin{align*}
+  (a+a')+2(a'+b')=(a+2a')+(b+2b')=0
+\end{align*}
+であるので,
+$\aaa+\bbb\in V$.
+また,
+\begin{align*}
+  \aaa=\begin{pmatrix}a\\a'\end{pmatrix}
+  \in V,
+  \alpha\in K
+\end{align*}
+とすると,
+\begin{align*}
+ a+2a'&=0
+\end{align*}
+である.
+\begin{align*}
+  \alpha\aaa=\begin{pmatrix}\alpha a\\\alpha a'\end{pmatrix}
+\end{align*}
+であるが,
+\begin{align*}
+  \alpha a+2\alpha a'=\alpha (a+2a')=0
+\end{align*}
+であるので,
+$\alpha \aaa\in V$.
+分配律などの他の条件も
+\begin{align*}
+  \aaa\in V \implies \aaa\in \RR^2
+\end{align*}
+であることから,
+$\RR^2$が
+分配律などの条件を満たすことにより
+すぐわかる.
+
+
+\begin{definition}
+  $V$を$K$-ベクトル空間であるとする.
+  $W$が次の条件を満たすとき,
+  $W$を$V$の部分空間と呼ぶ:
+  \begin{enumerate}
+  \item $W\subset V$
+  \item $W$は$V$と同じ演算で$K$-ベクトル空間である.
+  \end{enumerate}
+\end{definition}
+\begin{remark}
+  $W\subset V$であるとき,
+  $w\in W$とすると$w\in V$なので,
+  \zcref{def:vecsp}の
+  \zcref{def:vecsp:cond:1,def:vecsp:cond:2,def:vecsp:cond:3,def:vecsp:cond:4,def:vecsp:cond:5,def:vecsp:cond:6,def:vecsp:cond:7,def:vecsp:cond:8}
+  は自動的に成り立つ.
+  明らかではないのは,
+  \zcref{def:vecsp:cond:a,def:vecsp:cond:b,def:vecsp:cond:c}.
+  つまり, $V$の部分集合$W$が$V$の部分空間であることを調べるには以下の$3$つを調べる:
+  \begin{itemize}
+  \item $\aaa,\bbb\in W\implies \aaa+\bbb\in W$.
+  \item $c\in K, \aaa\in W\implies c\aaa\in W$.
+  \item $\zzero_V\in W$.
+  \end{itemize}
+\end{remark}
+
+
+\begin{example}
+  $\Set{\begin{pmatrix}a\\b\end{pmatrix}\in \RR^2|a+b=0}$は,
+  $\RR^2$の部分空間である.
+\end{example}
+
+\begin{example}
+  $\Set{\begin{pmatrix}a\\1\end{pmatrix}|a\in\RR}$は,
+  $\RR^2$の部分空間でない.
+\end{example}
+
+\begin{example}
+  $\Set{\begin{pmatrix}a\\b\end{pmatrix}\in \RR^2|b>0}$は,
+  $\RR^2$の部分空間でない.
+\end{example}
+
+\begin{example}
+  $\Set{\begin{pmatrix}a\\b\end{pmatrix}\in \RR^2|a=0\text{または} b=0}$は,
+  $\RR^2$の部分空間でない.
+\end{example}
+
+\begin{example}
+  $n$を正の整数とする.
+  $V=\Set{f\colon \RR\to\RR: 多項式関数}$とし,
+  $W=\Set{f\in V| \deg(f)\leq n} \cup \Set{0}$とする.
+  このとき,
+  $V$は$\RR$ベクトル空間であり,
+  $W$は$V$の部分空間である.
+\end{example}
+
+\begin{example}
+  $V=\Set{f\colon \RR\to\RR: 多項式関数}$とし,
+  $W=\Set{f\in V|f(0)=0}=\Set{f\in V|\text{定数項は0}}$とする.
+  このとき,
+  $W$は$V$の部分空間である.
+\end{example}
+
+\begin{example}
+  $V$を$\zzero_V$を零ベクトルとする$K$ベクトル空間とする.
+  このとき, $V$は$V$の部分空間である.
+  また, $\Set{\zzero_V}$も$V$の部分空間である.
+  これらを, $V$の自明な部分空間と呼ぶ.
+  
+\end{example}
+
+\begin{prop}
+  $W$, $W'$を$V$の部分空間とする.
+  このとき, 以下が成り立つ:
+  \begin{enumerate}
+  \item $W\cap W'$は$V$の部分空間である.
+  \item $W\cap W'$は$W$の部分空間である.
+  \item $W\cap W'$は$W'$の部分空間である.
+  \end{enumerate}
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{prop}
+  $W$, $W'$を$V$の部分空間とする.
+  このとき,
+  \begin{align*}
+    V'=\Set{\aaa+\aaa'|\aaa\in W, \aaa'\in W'}
+  \end{align*}
+  とおく.
+  このとき, 以下が成り立つ:
+  \begin{enumerate}
+  \item $V'$は$V$の部分空間である.
+  \item $W$は$V'$の部分空間である.
+  \item $W'$は$V'$の部分空間である.
+  \end{enumerate}
+\end{prop}
+\begin{proof}\end{proof}
+
+\chapter{基底}
+
+\section{生成系}
+$V$を$K$ベクトル空間とする.
+$\aaa^{(1)},\ldots,\aaa^{(n)}\in V$とする.
+\begin{align*}
+  \Braket{\aaa^{(1)},\ldots, \aaa^{(n)}}_K
+  =\Set{\alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)}|\alpha_i\in K}
+\end{align*}
+とおく.
+\begin{prop}
+  $\Braket{\aaa^{(1)},\ldots, \aaa^{(n)}}_K$は,
+  $V$の部分空間.
+\end{prop}
+\begin{proof}\end{proof}
+$\aaa^{(1)},\ldots,\aaa^{(n)}$を並べた列
+$(\aaa^{(1)},\ldots,\aaa^{(n)})$のことを,
+$\Braket{\aaa^{(1)},\ldots, \aaa^{(n)}}_K$の生成系と呼び,
+$\Braket{\aaa^{(1)},\ldots, \aaa^{(n)}}_K$を
+$(\aaa^{(1)},\ldots,\aaa^{(n)})$で生成される$V$の部分空間と呼ぶ.
+\begin{remark}
+  $V=\Braket{\aaa^{(1)},\ldots, \aaa^{(n)}}_K$となるとき,
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$を$V$の生成系と呼ぶ.
+  $V\supset\Braket{\aaa^{(1)},\ldots, \aaa^{(n)}}_K$は常に成り立つので,
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$を$V$の生成系であるかを調べるには,
+  $V\subset\Braket{\aaa^{(1)},\ldots, \aaa^{(n)}}_K$を調べれば良い.
+  つまり, 次を調べるだけでよい:
+  \begin{itemize}
+  \item $\aaa\in V\implies$ `$\aaa=\alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)}$を満たす$\alpha_1,\ldots,\alpha_n\in K$が存在する'.
+  \end{itemize}
+\end{remark}
+\begin{example}
+  $\eee_1=\begin{pmatrix}1\\0\end{pmatrix}$, 
+  $\eee_2=\begin{pmatrix}0\\1\end{pmatrix}$とおく.
+  $(\eee_1,\eee_2)$は$\RR^2$の生成系である.
+\end{example}
+
+\begin{example}
+  $\aaa=\begin{pmatrix}1\\0\end{pmatrix}$, 
+  $\bbb=\begin{pmatrix}1\\1\end{pmatrix}$とおく.
+  $(\aaa,\bbb)$は$\RR^2$の生成系である.
+\end{example}
+\begin{proof}
+  $\xxx=\begin{pmatrix}x_1\\x_2\end{pmatrix}\in \RR^2$とする.
+  このとき, $\xxx=\alpha\aaa+\beta\bbb$となる$\alpha$, $\beta\in \RR$
+  が存在することを示す.
+  $\alpha=x_1-x_2$, $\beta=x_2$とおけば,
+  \begin{align*}
+    \alpha\aaa+\beta\bbb
+    &=(x_1-x_2)\aaa+x_3\bbb\\
+    &=(x_1-x_2)\begin{pmatrix}1\\0\end{pmatrix}
+      +(x_2)\begin{pmatrix}1\\1\end{pmatrix}\\ 
+    &=\begin{pmatrix}(x_1-x_2)+x_2\\0+x_2\end{pmatrix}\\
+        &=\begin{pmatrix}x_1\\x_2\end{pmatrix}\\
+        &=\xx
+ \end{align*}
+\end{proof}
+
+\begin{example}
+  $\aaa=\begin{pmatrix}1\\0\end{pmatrix}$とおく.
+  $(\aaa)$は$\RR^2$の生成系でない.
+\end{example}
+\begin{proof}
+たとえば, $\xxx=\begin{pmatrix}0\\1\end{pmatrix}$について考えると,
+$\xxx$は第2成分が$0$ではない.
+一方$\alpha\aaa=\begin{pmatrix}\alpha\\0\end{pmatrix}$の第2成分は$0$であるため,
+$\xxx\in\RR^2$ではあるが, $\xxx=\alpha\aaa$となる$\alpha\in\RR$が存在しない..
+\end{proof}
+
+\begin{example}
+  $\aaa=\begin{pmatrix}1\\0\end{pmatrix}$, 
+  $\bbb=\begin{pmatrix}0\\1\end{pmatrix}$,
+  $\ccc=\begin{pmatrix}1\\1\end{pmatrix}$,
+  とおく.
+  $(\aaa,\bbb,\ccc)$は$\RR^2$の生成系である.
+\end{example}
+
+
+\begin{prop}
+  $\sigma\in S_n$とする.
+  つまり$(\sigma(1),\ldots,\sigma(n))$は
+  $(1,\ldots,n)$を並び替えたものとする
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$が$V$の生成系であるとき,
+  $(\aaa^{(\sigma(1))},\ldots,\aaa^{(\sigma(n))})$も$V$の生成系である. 
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{prop}
+  $\aaa^{(1)},\ldots,\aaa^{(n)},\bbb^{(1)},\ldots,\bbb^{(m)}\in V$とする.
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$が$V$の生成系であるとき,
+  $(\aaa^{(1)},\ldots,\aaa^{(n)},\bbb^{(1)},\ldots,\bbb^{(m)})$も$V$の生成系である. 
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{prop}
+  $W'$, $W''$を$V$の部分空間とし,
+  $W=\Set{\aaa+\bbb|\aaa\in W',\bbb\in W''}$とする.
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$が$W'$の生成系,
+  $(\bbb^{(1)},\ldots,\bbb^{(m)})$が$W''$の生成系であるとき,
+  $(\aaa^{(1)},\ldots,\aaa^{(n)},\bbb^{(1)},\ldots,\bbb^{(m)})$は$W$の生成系である. 
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{example}
+  $\aaa^{(1)},\ldots,\aaa^{(m)}\in K^n$とする.
+  これらを並べてできる$(n,m)$-行列を$A=(\aaa^{(1)}|\cdots|\aaa^{(m)})$とおく.
+  $x_1,\ldots,x_m\in K$に対し,
+  \begin{align*}
+    \xx=\begin{pmatrix}x_1\\\vdots\\x_m\end{pmatrix}
+  \end{align*}
+  とおけば,
+  \begin{align*}
+    x_1\aaa^{(1)}+\cdots+x_m\aaa^{(m)}
+    =(\aaa^{(1)}|\cdots|\aaa^{(m)})\begin{pmatrix}x_1\\\vdots\\x_m\end{pmatrix}
+      =A\xx
+  \end{align*}
+  となる.
+  したがって,
+  \begin{align*}
+    \Braket{\aaa^{(1)},\ldots,\aaa^{(m)}}_K
+    =\Set{A\xx|\xx\in K^m}
+  \end{align*}
+  である.
+  また,
+  $(\aaa^{(1)},\ldots,\aaa^{(m)})$が$K^n$の生成系である
+  ということは,
+  \begin{align*}
+    \ccc\in K^n \implies \ccc\in \Braket{\aaa^{(1)},\ldots,\aaa^{(m)}}_K
+  \end{align*}
+  ということと同値であるが, これは次のように言い換えられる:
+  \begin{align*}
+    \ccc\in K^n \implies \ccc\in \Set{A\xx|\xx\in K^m}.
+  \end{align*}
+  これはさらに, 次のように言い換えることができる:
+  \begin{align*}
+    \ccc\in K^n \implies
+    \text{`$\xxx$に関する方程式$A\xx=\ccc$は解を持つ'}.
+  \end{align*}
+  したがって, 以下は同値である:
+  \begin{enumerate}
+  \item $(\aaa^{(1)},\ldots,\aaa^{(m)})$が$K^n$の生成系である.
+  \item $\rank(A)=n$.
+  \end{enumerate}
+  ($A$のサイズが$(n,m)$であるので, $\rank(A)\leq n$である.
+  もし$\rank(A)= n$ならば,
+  どの$\ccc\in K^n$に対しても,
+  $\rank((A|\ccc))$は$n$であり$\rank(A)$と等しいので解をもつ. 
+  もし$\rank(A)<n$ならば,
+  $PA$の$n$行目の成分がすべて$0$となるような, 正則行列$P$が取れる.
+  このとき$n$行目のみ$1$で他の成分が$0$であるベクトル$\eee_n\in K^n$を考えると,
+  $\rank(PA|\eee_n)>\rank(PA)$である.
+  したがって$PA\xx=\eee_n$は解を持たない.
+  よって, $\ccc=P^{-1}\eee_n$と置けば, $A\xxx=\ccc$は解を持たない.)
+\end{example}
+
+\section{一次独立系}
+\begin{definition}
+  $\aaa^{(1)},\ldots,\aaa^{(n)}\in V$とする.
+  次の条件を満たすとき,
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$を一次独立系と呼ぶ:
+  \begin{enumerate}
+  \item 
+    $\alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)}=\zzero_V\implies \alpha+1=\cdots=\alpha_n=0$.
+  \end{enumerate}
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$が一次独立系であるとき,
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$は一次独立であるという.
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$が一次独立でないとき,
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$は一次従属であるという.
+\end{definition}
+
+
+
+
+\begin{example}
+  $\eee_1=\begin{pmatrix}1\\0\end{pmatrix}$, 
+  $\eee_2=\begin{pmatrix}0\\1\end{pmatrix}$とおく.
+  $(\eee_1,\eee_2)$は一次独立系である.
+\end{example}
+
+\begin{example}
+  $\aaa=\begin{pmatrix}1\\0\end{pmatrix}$, 
+  $\bbb=\begin{pmatrix}1\\1\end{pmatrix}$とおく.
+  $(\aaa,\bbb)$は一次独立系である.
+\end{example}
+\begin{proof}
+  \begin{align*}
+    \alpha\begin{pmatrix}1\\0\end{pmatrix}
+    +
+    \beta\begin{pmatrix}1\\1\end{pmatrix}
+    =\begin{pmatrix}0\\0\end{pmatrix}
+  \end{align*}
+  とおく.
+  このとき,
+  \begin{align*}
+    \beta\begin{pmatrix}\alpha+\beta\\\beta\end{pmatrix}
+    =\begin{pmatrix}0\\0\end{pmatrix}
+  \end{align*}
+  である.
+  つまり,
+  \begin{align*}
+    \begin{pmatrix}1&1\\0&1\end{pmatrix}
+    \beta\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+    =\begin{pmatrix}0\\0\end{pmatrix}
+  \end{align*}
+  であるが, 行基本変形により,
+  \begin{align*}
+    \begin{pmatrix}1&0\\0&1\end{pmatrix}
+    \beta\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+    =\begin{pmatrix}0\\0\end{pmatrix}
+  \end{align*}
+  とできるので, $\alpha=\beta=0$.
+\end{proof}
+
+\begin{example}
+  $\aaa=\begin{pmatrix}1\\0\end{pmatrix}$とおく.
+  $(\aaa)$は一次独立系である.
+\end{example}
+\begin{proof}
+  $\alpha\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}$
+  とすると
+  $\begin{pmatrix}\alpha\\0\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}$.
+  よって$\alpha=0$.
+\end{proof}
+
+\begin{example}
+  $\aaa=\begin{pmatrix}1\\0\end{pmatrix}$, 
+  $\bbb=\begin{pmatrix}0\\1\end{pmatrix}$,
+  $\ccc=\begin{pmatrix}1\\1\end{pmatrix}$,
+  とおく.
+  $(\aaa,\bbb,\ccc)$は一次従属である, つまり, 一次独立ではない.
+\end{example}
+\begin{proof}
+  例えば, $\alpha=1$, $\beta=1$, $\gamma=-1$とおくと
+  \begin{align*}
+    \alpha\aaa+\beta\bbb+\gamma\ccc
+    =
+    \begin{pmatrix}1\\0\end{pmatrix}
+      +\begin{pmatrix}0\\1\end{pmatrix}
+      -\begin{pmatrix}1\\1\end{pmatrix}\\
+   &=\begin{pmatrix}1+0-1\\0+1-1\end{pmatrix}\\
+   &=\begin{pmatrix}0\\0\end{pmatrix}.
+  \end{align*}
+\end{proof}
+
+\begin{example}
+  $\aaa=\begin{pmatrix}1\\0\end{pmatrix}$, 
+  とおく.
+  $(\aaa,\aaa)$は一次従属である, つまり, 一次独立ではない.
+\end{example}
+\begin{proof}
+  例えば, $\alpha=1$, $\beta=-1$とおくと
+  \begin{align*}
+    \alpha\aaa+\beta\bbb+\gamma\ccc
+    =\aaa-\aaa
+   &=\begin{pmatrix}0\\0\end{pmatrix}.
+  \end{align*}
+\end{proof}
+
+\begin{example}
+  $(\zzero_V)$は一次従属である, つまり, 一次独立ではない.
+\end{example}
+\begin{proof}
+  例えば, $\alpha=1$とすると
+  \begin{align*}
+    \alpha\zzero_V
+    =\zzero_V,
+  \end{align*}
+\end{proof}
+
+\begin{prop}
+  $\sigma\in S_n$とする.
+  つまり$(\sigma(1),\ldots,\sigma(n))$は
+  $(1,\ldots,n)$を並び替えたものとする
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$が$V$の一次独立系であるとき,
+  $(\aaa^{(\sigma(1))},\ldots,\aaa^{(\sigma(n))})$も$V$の一次独立系である. 
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{prop}
+  $\aaa^{(1)},\ldots,\aaa^{(n)},\bbb^{(1)},\ldots,\bbb^{(m)}\in V$とする.
+  $(\aaa^{(1)},\ldots,\aaa^{(n)},\bbb^{(1)},\ldots,\bbb^{(m)})$が一次独立系であるとき
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$も一次独立系である.
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{prop}
+  $\aaa^{(1)},\ldots,\aaa^{(n)}\in V$とする.
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$が一次独立系であるする.
+  $\alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)}=\beta_1\aaa^{(1)}+\cdots+\beta_n\aaa^{(n)}$
+ならば, $\alpha_1=\beta_1$,\ldots,$\alpha_n=\beta_n$.   
+\end{prop}
+
+\begin{proof}
+  $\alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)}=\beta_1\aaa^{(1)}+\cdots+\beta_n\aaa^{(n)}$とすると,
+  \begin{align*}
+(\alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)})-(\beta_1\aaa^{(1)}+\cdots+\beta_n\aaa^{(n)})&=\zzero_V.
+(\alpha_1-\beta_1)\aaa^{(1)}+\cdots+(\alpha_n-\beta_n)\aaa^{(n)}&=\zzero_V.
+  \end{align*}
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$が一次独立系なら,
+  $\alpha_1-\beta_1=\cdots=\alpha_n-\beta_n=0$.
+\end{proof}
+
+
+\begin{example}
+  $\aaa^{(1)},\ldots,\aaa^{(m)}\in K^n$とする.
+  これらを並べてできる$(n,m)$-行列を$A=(\aaa^{(1)}|\cdots|\aaa^{(m)})$とおく.
+  $x_1,\ldots,x_m\in K$に対し,
+  \begin{align*}
+    \xx=\begin{pmatrix}x_1\\\vdots\\x_m\end{pmatrix}
+  \end{align*}
+  とおけば,
+  \begin{align*}
+    x_1\aaa^{(1)}+\cdots+x_m\aaa^{(m)}=A\xx
+  \end{align*}
+  となる.
+  $(\aaa^{(1)},\ldots,\aaa^{(m)})$が一次独立系である
+  ということは,
+  \begin{align*}
+    x_1\aaa^{(1)}+\cdots+x_m\aaa^{(m)}=\zzero_n
+    \implies x_1=\cdots=x_m=0
+  \end{align*}
+  ということであったが, これは次のように言い換えられる:
+  \begin{align*}
+    A\xx=\zzero_n \implies \xx=\zzero_m.
+  \end{align*}
+  つまり,
+  $(\aaa^{(1)},\ldots,\aaa^{(m)})$が一次独立系であるということと,
+  $\xx$に関する斉次連立一次方程式$A\xxx=\zzero_n$が
+  自明な解しか持たないということと同値である.
+  したがって, 以下は同値である:
+  \begin{enumerate}
+  \item   $(\aaa^{(1)},\ldots,\aaa^{(m)})$が一次独立である.
+  \item $\rank(A)=m$.
+  \end{enumerate}
+  また, $(\aaa^{(1)},\ldots,\aaa^{(m)})$が一次従属であることは,
+  $\xx$に関する斉次連立一次方程式$A\xxx=\zzero_n$が
+  非自明な解も持つということと同値であり,
+  以下は同値である:
+  \begin{enumerate}
+  \item $(\aaa^{(1)},\ldots,\aaa^{(m)})$が一次独立である.
+  \item $\rank(A)<m$.
+  \end{enumerate}
+\end{example}
+
+
+\section{基底}
+
+\begin{definition}
+  $\aaa^{(1)},\ldots,\aaa^{(n)}\in V$とする.
+  次の条件を満たすとき,
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$を$V$の基底と呼ぶ:
+  \begin{enumerate}
+  \item $(\aaa^{(1)},\ldots,\aaa^{(n)})$は$V$の生成系である.
+  \item $(\aaa^{(1)},\ldots,\aaa^{(n)})$は一次独立系である.
+  \end{enumerate}
+\end{definition}
+
+\begin{example}
+  $\eee_1=\begin{pmatrix}1\\0\end{pmatrix}$, 
+  $\eee_2=\begin{pmatrix}0\\1\end{pmatrix}$とおく.
+  $(\eee_1,\eee_2)$は$\RR^2$の基底である.
+\end{example}
+
+\begin{example}
+  $\aaa=\begin{pmatrix}1\\0\end{pmatrix}$, 
+  $\bbb=\begin{pmatrix}1\\1\end{pmatrix}$とおく.
+  $(\aaa,\bbb)$は$\RR^2$基底である.
+\end{example}
+
+\begin{example}
+  $\aaa=\begin{pmatrix}1\\0\end{pmatrix}$とおく.
+  $(\aaa)$は$\RR^2$の基底でない.
+\end{example}
+
+\begin{example}
+  $\aaa=\begin{pmatrix}1\\0\end{pmatrix}$, 
+  $\bbb=\begin{pmatrix}0\\1\end{pmatrix}$,
+  $\ccc=\begin{pmatrix}1\\1\end{pmatrix}$,
+  とおく.
+  $(\aaa,\bbb,\ccc)$は$\RR^2$の基底でない.
+\end{example}
+
+
+\begin{prop}
+  $\sigma\in S_n$とする.
+  つまり$(\sigma(1),\ldots,\sigma(n))$は
+  $(1,\ldots,n)$を並び替えたものとする
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$が$V$の基底であるとき,
+  $(\aaa^{(\sigma(1))},\ldots,\aaa^{(\sigma(n))})$も$V$の基底である. 
+\end{prop}
+\begin{proof}\end{proof}
+
+
+\begin{prop}
+  \label{thm:basis:is:homoge}
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$,
+  $(\bbb^{(1)},\ldots,\bbb^{(m)})$,
+  がともに$V$の基底であるとき,
+  $m=n$.
+\end{prop}
+\begin{proof}
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$は$V$の生成系であり,
+  $\bbb^{(j)}$は$V$の元であるので,
+  \begin{align*}
+    \bbb^{(j)}=p_{1,j}\aaa^{(1)}+\cdots+p_{n,j}\aaa^{(n)}
+  \end{align*}
+  を満たす$p_{i,j}\in K$がとれる.
+  \begin{align*}
+    \bbb^{(1)}&=p_{1,1}\aaa^{(1)}+\cdots+p_{n,1}\aaa^{(n)}\\
+    &\vdots
+    \bbb^{(1)}&=p_{1,m}\aaa^{(1)}+\cdots+p_{n,m}\aaa^{(n)}
+  \end{align*}
+  という$m$本の等式が得られるが,
+  これを,
+  $(n,m)$-行列 $P=\begin{pmatrix}p_{i,j}\end{pmatrix}_{\substack{i=1,\ldots,n}\\j=1,\ldots,m}$を使って,
+  \begin{align*}
+   (\bbb^{(1)},\ldots,\bbb^{(m)})= (\aaa^{(1)},\ldots,\aaa^{(n)})P
+  \end{align*}
+  と書くことにする.
+
+  同様に,
+  $(\bbb^{(1)},\ldots,\bbb^{(m)})$,
+  は$V$の生成系であり,
+  $\aaa^{(j)}$は$V$の元であるので,
+  \begin{align*}
+    \aaa^{(j)}=q_{1,j}\bbb^{(1)}+\cdots+q_{m,j}\bbb^{(m)}
+  \end{align*}
+  を満たす$q_{i,j}\in K$がとれる.
+  つまり
+  \begin{align*}
+    (\aaa^{(1)},\ldots,\aaa^{(n)})=
+   (\bbb^{(1)},\ldots,\bbb^{(m)})Q.
+  \end{align*}
+  をみたす
+  $(m,n)$-行列 $Q=\begin{pmatrix}q_{i,j}\end{pmatrix}_{\substack{i=1,\ldots,m}\\j=1,\ldots,n}$がとれる.
+
+  直接計算することで,
+  \begin{align*}
+    (\aaa^{(1)},\ldots,\aaa^{(n)}) (PQ)
+    =((\aaa^{(1)},\ldots,\aaa^{(n)}) P)Q
+  \end{align*}
+  となることがわかるが,
+  \begin{align*}
+    ((\aaa^{(1)},\ldots,\aaa^{(n)}) P)Q
+=(\bbb^{(1)},\ldots,\bbb^{(m)})Q
+    =(\aaa^{(1)},\ldots,\aaa^{(n)})
+  \end{align*}
+  であるので,
+  \begin{align*}
+    (\aaa^{(1)},\ldots,\aaa^{(n)}) (PQ)
+    =(\aaa^{(1)},\ldots,\aaa^{(n)})
+  \end{align*}
+  となることがわかる.
+  一方で,
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$
+  は一次独立系であるので,
+  \begin{align*}
+    \aaa^{(j)}=c_{1,j}\aaa^{(1)}+\cdots+c_{n,j}\aaa^{(n)}
+  \end{align*}
+  を満たすのは,
+  \begin{align*}
+    c_{i,j}=\begin{cases}1 &(i=j)\\0&(i\neq j)\end{cases}
+  \end{align*}
+  しかない.
+  つまり,
+  \begin{align*}
+    (\aaa^{(1)},\ldots,\aaa^{(n)})=
+    (\aaa^{(1)},\ldots,\aaa^{(n)})C
+  \end{align*}
+  を満たすのは$C=E_n$のときのみである.
+  したがって,
+  \begin{align*}
+    (\aaa^{(1)},\ldots,\aaa^{(n)}) (PQ)
+    =(\aaa^{(1)},\ldots,\aaa^{(n)})
+  \end{align*}
+  であることから,
+  $PQ=E_n$であることがわかる.
+  $n=\rank(E_n)=\rank(PQ)\leq rank(P)\leq m$であることから,
+  $n\leq m$であることがわｋる.
+ 
+  同様に,
+  \begin{align*}
+    (\bbb^{(1)},\ldots,\bbb^{(m)}) (QP)
+    =    (\bbb^{(1)},\ldots,\bbb^{(m)}) 
+  \end{align*}
+  となることがわかる.
+  また,
+  $(\bbb^{(1)},\ldots,\bbb^{(m)})$
+  は一次独立系であるので,
+  \begin{align*}
+    (\bbb^{(1)},\ldots,\bbb^{(m)})=
+    (\bbb^{(1)},\ldots,\bbb^{(m)})C
+  \end{align*}
+  を満たすのは$C=E_m$のときのみであることもわかる.
+  したがって,
+  $QP=E_m$であり, $m\leq n$である.
+
+  $n\leq m$かつ
+  $m\leq n$であるので, $m=n$である.
+\end{proof}
+
+\begin{remark}
+  \zcref{thm:basis:is:homoge}
+  の証明にあるように.
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$,
+  $(\bbb^{(1)},\ldots,\bbb^{(n)})$,
+  がともに$V$の基底であるとき,
+  \begin{align*}
+  (\bbb^{(1)},\ldots,\bbb^{(n)})
+  =(\aaa^{(1)},\ldots,\aaa^{(n)})P
+  \end{align*}
+  を満たす$n$次正方行列がとれる.
+  これを,
+  基底$(\aaa^{(1)},\ldots,\aaa^{(n)})$
+  から
+  基底$(\bbb^{(1)},\ldots,\bbb^{(n)})$
+  への変換行列と呼ぶ.
+  基底$(\bbb^{(1)},\ldots,\bbb^{(n)})$
+  から
+  基底$(\aaa^{(1)},\ldots,\aaa^{(n)})$
+  への変換行列を考えると,
+  互いに逆行列になっており,
+  これらは正則行列である.
+\end{remark}
+\begin{definition}
+$n$個のベクトルからなる列
+$(\aaa^{(1)},\ldots,\aaa^{(n)})$が$V$の基底であるとき,
+$K$ベクトル空間$V$の次元は$n$であるといい,
+$\dim_{K} V=n$で表す.
+$0$個のベクトルからなる列$()$は
+$\Set{\zzero_V}$の基底であるとし,
+$\dim_{K}(\Set{\zzero_V})=0$と約束する.
+$\dim_{K} V=n$となる
+$n\geq 0$が存在するとき,
+$V$は有限次元であるといい,
+そうでないとき,
+$V$は無限次元であるという.
+\end{definition}
+
+\begin{prop}
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$を$V$の生成系とする.
+  このとき,
+  $(\aaa^{(i_1)},\ldots,\aaa^{(i_m)})$が$V$の基底となるような,
+  $1\leq i_1<\cdots<i_m\leq n$が存在する.
+\end{prop}
+\begin{proof}\end{proof}
+\begin{remark}
+基底は, サイズが最も小さい生成系である.
+\end{remark}
+
+\begin{prop}
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$を一次独立系とする.
+  このとき,
+  $(\aaa^{(1)},\ldots,\aaa^{(n)},\bbb^{(1)},\ldots,\bbb^{(m)})$が$V$の基底となるような,
+  $\bbb^{(1)},\ldots,\bbb^{(m)}\in V$が存在する.
+\end{prop}
+\begin{proof}\end{proof}
+\begin{remark}
+基底は, サイズが最も大きい一次独立系である.
+\end{remark}
+
+
+
