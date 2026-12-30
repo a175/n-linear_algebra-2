@@ -2967,6 +2967,7 @@ $\xxx\in\RR^2$ではあるが, $\xxx=\alpha\aaa$となる$\alpha\in\RR$が存在
   \end{enumerate}
 \end{example}
 
+
 \begin{prop}
   $\sigma\in S_n$とする.
   つまり$(\sigma(1),\ldots,\sigma(n))$は
@@ -3146,4 +3147,845 @@ $V$は無限次元であるという.
 \end{remark}
 
 
+\begin{example}
+  $\CC$は$\RR$-ベクトル空間であった.
+  $(1,\sqrt{-1})$は$\CC$の基底である.
+  したがって$\dim_\RR(\CC)=2$である.
+\end{example}
 
+\chapter{線形写像}
+
+\section{復習}
+
+$\alpha\in\RR$とする.
+\begin{align*}
+  \varphi\colon\RR&\to \RR\\
+  x&\mapsto \alpha x
+\end{align*}
+という関数, つまり$\varphi(x)=\alpha x$で定義される関数は,
+比例と呼ばれていた.
+この関数に対して以下が成り立つ:
+\begin{align*}
+  \varphi(x+x')&=\alpha(x+x')=(\alpha x)+ (\alpha x') = \varphi(x)+\varphi(x')\\
+  \varphi(cv) &=\alpha(cx)=\alpha cx=(\alpha c)x =c \varphi(x).
+\end{align*}
+
+\section{線形写像}
+ベクトル空間とは,
+和とスカラー倍を持った集合であった.
+ベクトル空間を考えるなら,
+単なる写像(関数)ではなく,
+和やスカラー倍とコンパチブルな写像を考える方が自然である.
+以下$V, W, U$を$K$ベクトル空間とする.
+
+\begin{definition}[線形写像]
+以下の条件を満たすとき,
+$\varphi$を$V$から$W$への$K$-線形写像と呼ぶ:
+\begin{enumerate}
+\item
+  $\varphi$は$V$から$W$への写像.
+\item
+\label{def:linemap:sum}
+  $\aaa,\aaa'\in V\implies \varphi(\aaa+\aaa')=\varphi(\aaa)+\varphi(\aaa')$.
+\item
+\label{def:linemap:prod}
+  $\alpha\in K$, $\aaa\in V\implies \varphi(\alpha \aaa)=\alpha\varphi(\aaa)$.
+\end{enumerate}
+$V=W$のとき, つまり, $V$から$V$への線形写像$\varphi\colon V\to V$を
+$V$上の線形変換と呼ぶ.
+\end{definition}
+\zcref{def:linemap:sum,def:linemap:prod}
+をまとめて次の条件とすることもある:
+\begin{align*}
+  \alpha,\alpha'\in K,\ \aaa,\aaa'\in V\implies
+  \varphi(\alpha \aaa+\alpha'\aaa')=\alpha\varphi(\aaa)+\alpha'\varphi(\aaa').
+\end{align*}
+\begin{remark}
+\end{remark}
+\begin{example}
+  \begin{align*}
+    \varphi\colon \RR^2&\to\RR\\
+    \begin{pmatrix}a\\b\end{pmatrix}&\mapsto a+b
+  \end{align*}
+  は$\RR$-線形写像.
+\end{example}
+\begin{proof}
+  \begin{align*}
+    \begin{pmatrix}a\\b\end{pmatrix},\begin{pmatrix}a'\\b'\end{pmatrix}\in \RR^2
+    \end{align*}
+  \begin{align*}
+    とする. このとき,
+    \varphi(\begin{pmatrix}a\\b\end{pmatrix}+\begin{pmatrix}a'\\b'\end{pmatrix})
+      &=
+      \varphi(\begin{pmatrix}a+a'\\b+b'\end{pmatrix})
+        =(a+a')+(b+b'),\\
+    \varphi(\begin{pmatrix}a\\b\end{pmatrix})+\varphi(\begin{pmatrix}a'\\b'\end{pmatrix})
+      &
+     =(a+b)+(a'+b')
+     =a+a'+b+b'.
+  \end{align*}
+
+
+  \begin{align*}
+    \begin{pmatrix}a\\b\end{pmatrix}\in \RR^2,\alpha\in\RR
+    \end{align*}
+  \begin{align*}
+    とする. このとき,
+    \varphi(\alpha\begin{pmatrix}a\\b\end{pmatrix})
+      &=
+      \varphi(\begin{pmatrix}\alpha a\\\alpha b\end{pmatrix})
+        =(\alpha a)+(\alpha b),\\
+    \alpha \varphi(\begin{pmatrix}a\\b\end{pmatrix})
+      &
+     =\alpha (a+b)
+     =\alpha a+\alpha b.
+  \end{align*}
+\end{proof}
+
+\begin{example}
+  \begin{align*}
+    \varphi\colon \RR^2&\to\RR\\
+    \begin{pmatrix}a\\b\end{pmatrix}&\mapsto 5a
+  \end{align*}
+  は$\RR$-線形写像.
+\end{example}
+\begin{proof}\end{proof}
+
+\begin{example}
+  \begin{align*}
+    \varphi\colon \RR^2&\to\RR\\
+    \begin{pmatrix}a\\b\end{pmatrix}&\mapsto a+5
+  \end{align*}
+  は$\RR$-線形写像ではない.
+\end{example}
+\begin{proof}
+  \begin{align*}
+    \varphi(2\begin{pmatrix}0\\0\end{pmatrix})
+    &=\varphi(\begin{pmatrix}0\\0\end{pmatrix})
+      =0+5=5,\\
+    2\varphi(\begin{pmatrix}0\\0\end{pmatrix})
+    &=2(0+5)=10.
+  \end{align*}
+\end{proof}
+
+\begin{example}
+  \begin{align*}
+    \varphi\colon \RR^2&\to\RR\\
+    \begin{pmatrix}a\\b\end{pmatrix}&\mapsto a^2
+  \end{align*}
+  は$\RR$-線形写像ではない.
+\end{example}
+\begin{proof}
+  \begin{align*}
+    \varphi(\begin{pmatrix}1\\0\end{pmatrix}+\begin{pmatrix}1\\0\end{pmatrix})
+    &=\varphi(\begin{pmatrix}2\\0\end{pmatrix})
+      =2^2=4,\\
+    \varphi(\begin{pmatrix}1\\0\end{pmatrix})
+    +\varphi(\begin{pmatrix}1\\0\end{pmatrix})
+    &=1^2+1^2=2.
+  \end{align*}
+\end{proof}
+
+\begin{example}
+  \begin{align*}
+    \varphi\colon \RR^3&\to\RR^2\\
+    \begin{pmatrix}a\\b\\c\end{pmatrix}&\mapsto \begin{pmatrix}a+b\\5c\end{pmatrix}
+  \end{align*}
+  は$\RR$-線形写像.
+\end{example}
+\begin{proof}\end{proof}
+
+\begin{example}
+  $A$を$(m,n)$行列とする.
+  \begin{align*}
+    \varphi\colon \RR^m&\to\RR^n\\
+    \aaa&\mapsto A\aaa
+  \end{align*}
+  は$\RR$-線形写像.
+\end{example}
+\begin{proof}\end{proof}
+
+\begin{example}
+  $\CC$は2次元の$\RR$-ベクトル空間である.
+  \begin{align*}
+    \psi\colon \CC&\to\RR^2\\
+    a+b\sqrt{-1}&\mapsto \begin{pmatrix}a\\b\end{pmatrix}\\
+      \varphi\colon \RR^2&\to\CC\\
+      \begin{pmatrix}a\\b\end{pmatrix}&\mapsto 
+    a+b\sqrt{-1}
+  \end{align*}
+  とすると, $\varphi$も$\psi$もどちらも$\RR$-線形写像であり,
+  互いに逆写像である.
+\end{example}
+\begin{proof}\end{proof}
+
+\begin{example}
+  $\CC$は2次元の$\RR$-ベクトル空間である.
+  \begin{align*}
+    \varphi\colon \CC&\to\CC\\
+    a+b\sqrt{-1}&\mapsto a-b\sqrt{-1}
+  \end{align*}
+  は$\RR$-線形写像である.
+  $\varphi(z)$は, $z\in\CC$の複素共軛と呼ばれる.
+\end{example}
+\begin{proof}\end{proof}
+
+\begin{example}
+  $\CC$は2次元の$\RR$-ベクトル空間である.
+  \begin{align*}
+    \psi\colon \CC&\to\CC\\
+    a+b\sqrt{-1}&\mapsto a\\
+    \varphi\colon \CC&\to\CC\\
+    a+b\sqrt{-1}&\mapsto b\sqrt{-1}
+  \end{align*}
+  は$\RR$-線形写像である.
+  $\psi(z)$は$z\in\CC$の実部と呼ばれる.
+  $\varphi(z)$は$z\in\CC$の虚部と呼ばれる.
+\end{example}
+\begin{proof}\end{proof}
+
+\begin{example}
+  $\CC$は2次元の$\RR$-ベクトル空間である.
+  \begin{align*}
+    \varphi\colon \CC&\to\RR\\
+    a+b\sqrt{-1}&\mapsto \sqrt{a^2+b^2}
+  \end{align*}
+  は$\RR$-線形写像ではない.
+  $\varphi(z)$は$z\in\CC$の絶対値と呼ばれる.
+\end{example}
+\begin{proof}\end{proof}
+
+
+\begin{example}
+  \begin{align*}
+    V=\Set{f\colon \RR\to\RR: \text{多項式関数}}
+  \end{align*}
+  とすると, $V$は$\RR$-ベクトル空間である.
+  $f$に対しその導関数を対応させる写像
+  \begin{align*}
+    \varphi\colon V&\to V\\
+    f&\mapsto \frac{df}{dx}
+  \end{align*}
+  は$\RR$-線形写像である.
+\end{example}
+\begin{proof}\end{proof}
+
+
+\begin{prop}
+  $V$を$K$-ベクトル空間とし,
+  $W$を$\zzero_W$を零ベクトルとする$K$-ベクトル空間とする.
+  \begin{align*}
+    \underline{\zzero_W}\colon V&\to W\\
+    \aaa&\mapsto \zzero_W
+  \end{align*}
+  は$K$-線形写像である.
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{prop}
+  $\varphi\colon V\to W$,
+  $\psi\colon V\to W$を$K$-線形写像とし,
+  $c\in K$とする.
+  \begin{align*}
+    \varphi+\psi\colon V&\to W\\
+    \aaa&\mapsto \varphi(\aaa)+\psi(\aaa),
+  \end{align*}
+  つまり $(\varphi+\psi)(\aaa)=\varphi(\aaa)+\psi(\aaa)$
+  で定義される$V$から$W$への写像は$K$-線形写像である.
+  また,
+  \begin{align*}
+    c\varphi\colon V&\to W\\
+    \aaa&\mapsto c(\varphi(\aaa)),
+  \end{align*}
+  つまり $(c\varphi)(\aaa)=c\varphi(\aaa)$
+  で定義される$V$から$W$への写像は$K$-線形写像である.
+\end{prop}
+\begin{proof}\end{proof}
+\begin{remark}
+  $\varphi+\psi$は$\varphi$と$\psi$の和と呼ばれる.
+  また,
+  $c\varphi$は$c$による$\varphi$のスカラー倍と呼ばれる.
+\end{remark}
+
+
+
+\begin{prop}
+  $V$を$K$-ベクトル空間とする.
+  \begin{align*}
+    \id_V\colon V&\to V\\
+    \aaa&\mapsto \aaa
+  \end{align*}
+  は$K$-線形写像である.
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{prop}
+  $\varphi\colon V\to W$, $\psi\colon W\to U$を$K$-線形写像とする.
+  このとき,
+  合成写像
+  \begin{align*}
+    \psi\circ\varphi\colon V&\to U\\
+    \aaa&\mapsto \psi(\varphi(\aaa)),
+  \end{align*}
+  つまり, $(\psi\circ\varphi)(\aaa)=\psi(\varphi(\aaa))$で定義される
+  $V$から$U$への写像は,
+  $K$-線形写像である.
+\end{prop}
+\begin{proof}\end{proof}
+
+
+\begin{prop}
+  $\varphi\colon V\to W$を$K$-線形写像とする.
+  $\varphi$が全単射であるとき,
+  逆写像
+  $\varphi^{-1}\colon W \to V$
+  は
+  $K$-線形写像である.
+\end{prop}
+\begin{proof}
+  $\aaa,\aaa'\in W$とする.
+  このとき,
+  \begin{align*}
+    \varphi^{-1}(\aaa)+\varphi^{-1}(\aaa')
+    =
+    \varphi^{-1}(\aaa+\aaa')
+  \end{align*}
+  を示す.
+  $\varphi^{-1}\circ\varphi=\id_V$であるので,
+  \begin{align*}
+    (\varphi^{-1}\circ\varphi)(\varphi^{-1}(\aaa)+\varphi^{-1}(\aaa'))
+    &=
+    \varphi^{-1}(\aaa)+\varphi^{-1}(\aaa')\\
+    (\varphi^{-1}\circ\varphi)(\varphi^{-1}(\aaa+\aaa'))
+    &=
+    \varphi^{-1}(\aaa+\aaa')
+  \end{align*}
+  である. そこで,
+  \begin{align*}
+    (\varphi^{-1}\circ\varphi)(\varphi^{-1}(\aaa)+\varphi^{-1}(\aaa'))
+    =(\varphi^{-1}\circ\varphi)(\varphi^{-1}(\aaa+\aaa'))
+  \end{align*}
+  を示す.
+  \begin{align*}
+    (\varphi^{-1}\circ\varphi)(\varphi^{-1}(\aaa)+\varphi^{-1}(\aaa'))
+&=
+  \varphi^{-1}(\varphi(\varphi^{-1}(\aaa)+\varphi^{-1}(\aaa')))\\
+&=
+  \varphi^{-1}(\varphi(\varphi^{-1}(\aaa))+\varphi(\varphi^{-1}(\aaa')))\\
+&=
+  \varphi^{-1}((\varphi\circ\varphi^{-1})(\aaa))+(\varphi\circ\varphi^{-1})(\aaa')))\\
+&=
+  \varphi^{-1}(\id_W(\aaa))+\id_W(\aaa')))\\
+&=
+  \varphi^{-1}(\aaa+\aaa'),\\
+  (\varphi^{-1}\circ\varphi)(\varphi^{-1}(\aaa+\aaa'))
+  &=
+  \varphi^{-1}(\varphi(\varphi^{-1}(\aaa+\aaa')))\\
+  &=
+  \varphi^{-1}((\varphi\circ\varphi^{-1})(\aaa+\aaa')))\\
+  &=
+  \varphi^{-1}(\id_W(\aaa+\aaa'))\\
+  &=
+  \varphi^{-1}(\aaa+\aaa').
+  \end{align*}
+
+  
+  $\aaa\in W$, $\alpha\in K$とする.
+  このとき,
+  \begin{align*}
+    \varphi^{-1}(\alpha \aaa)=\alpha \varphi^{-1}(\aaa)
+  \end{align*}
+  を示す.
+  \begin{align*}
+    (\varphi^{-1}\circ\varphi)(\varphi^{-1}(\alpha \aaa))&=\varphi^{-1}(\alpha \aaa),\\
+    (\varphi^{-1}\circ\varphi)(\alpha \varphi^{-1}(\aaa))&=\alpha \varphi^{-1}(\aaa)
+  \end{align*}
+  であるので,
+  \begin{align*}
+    (\varphi^{-1}\circ\varphi)(\varphi^{-1}(\alpha \aaa))
+    =(\varphi^{-1}\circ\varphi)(\alpha \varphi^{-1}(\aaa))
+  \end{align*}
+  を示す.
+  \begin{align*}
+    (\varphi^{-1}\circ\varphi)(\varphi^{-1}(\alpha \aaa))
+&=  \varphi^{-1}(\varphi(\varphi^{-1}(\alpha \aaa)))\\
+&=  \varphi^{-1}((\varphi\circ\varphi^{-1})(\alpha \aaa))\\
+&=  \varphi^{-1}(\id_W(\alpha \aaa))\\
+    &=  \varphi^{-1}(\alpha \aaa),\\
+    (\varphi^{-1}\circ\varphi)(\alpha \varphi^{-1}(\aaa))
+&=  \varphi^{-1}(\varphi(\alpha \varphi^{-1}(\aaa)))\\
+&=  \varphi^{-1}(\alpha \varphi(\varphi^{-1}(\aaa)))\\
+&=  \varphi^{-1}(\alpha (\varphi\circ\varphi^{-1})(\aaa))\\
+&=  \varphi^{-1}(\alpha \id_W(\aaa))\\
+    &=  \varphi^{-1}(\alpha\aaa).
+  \end{align*}
+\end{proof}
+
+
+
+\begin{definition}
+  以下を満たすとき,
+  $\varphi$を$V$から$W$への同型写像と呼ぶ:
+  \begin{enumerate}
+    \item $\varphi$は$V$から$W$への$K$-線形写像.
+    \item 次を満たす$\psi$が存在する:
+      \begin{enumerate}
+      \item $\psi$は$W$から$V$への$K$-線形写像.
+      \item $\varphi\circ \psi=\id_W$.
+      \item $\psi\circ \varphi=\id_V$.
+      \end{enumerate}
+  \end{enumerate}
+  $V$から$W$への同型写像が存在するとき,
+  $V$と$W$は同型であるという.
+\end{definition}
+
+\begin{prop}
+  以下は同値である:
+  \begin{enumerate}
+  \item $\varphi\colon V\to W$が$V$から$W$への同型写像である.
+  \item $\varphi\colon V\to W$は全単射な$K$線形写像である.
+  \end{enumerate}
+\end{prop}
+\begin{proof}\end{proof}
+
+
+\begin{remark}
+$V$と$W$が同型であることを$V\sim W$で表す.
+\end{remark}
+
+\begin{prop}
+  $K$ベクトル空間$V$, $W$, $U$に対し, 以下が成り立つ:
+  \begin{enumerate}
+  \item $V\simeq V$.
+  \item $V\simeq W\implies W\simeq V$.
+  \item $V\simeq W$, $W\simeq U \implies V\simeq U$.
+   \end{enumerate}
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{remark}
+  $\varphi$が$V$から$W$への同型であるとする.
+  このとき,
+  $V$のベクトル空間としての性質は
+  (つまり, 和とスカラー倍に対して成り立つ公式など は)
+  $\varphi$で$W$の性質に`翻訳'できる.
+  逆に
+  $W$の性質は
+  $\varphi$の逆写像$\varphi^{-1}$で$V$の性質に`翻訳'できる.
+  したがって$V$と$W$はベクトル空間として同じものだと思える.
+\end{remark}
+
+
+\begin{example}
+  $E=(\eee^{(1)},\ldots,\eee^{(n)})$を$V$の基底とする.
+  このとき,
+  \begin{align*}
+    \varphi\colon K^n&\to V\\
+    \begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix}&\mapsto
+      a_1\eee^{(1)}+\cdots+a_1\eee^{(n)}
+  \end{align*}
+  は同型写像である.
+  したがって,
+  $K^n$と$V$は同型であり,
+  $K$-ベクトル空間として同じものと思える.
+\end{example}
+\begin{proof}
+  \paragraph{$\varphi_E$が線形写像であること.}
+  \begin{align*}
+    \begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix},
+    \begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix}\in K^n
+  \end{align*}
+  とする.
+  このとき,
+  \begin{align*}
+    \varphi_E(\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix}
+      +\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix})
+      &=
+    \varphi_E(\begin{pmatrix}a_1+b_1\\\vdots\\a_n+a_n\end{pmatrix}
+      =(a_1+b_1)\eee^{(1)}+\cdots+(a_n+b_n)\eee^{(n)}.\\
+          \varphi_E(\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix})
+      +\varphi(\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix})
+      &
+        =(a_1\eee^{(1)}+\cdots+a_n\eee^{(n)})+
+        (b_1\eee^{(1)}+\cdots+b_n\eee^{(n)})
+      =(a_1+b_1)\eee^{(1)}+\cdots+(a_n+b_n)\eee^{(n)}.
+  \end{align*}
+  
+  \begin{align*}
+    \alpha\in K,
+    \begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix}\in K^n
+  \end{align*}
+  とする.
+  このとき,
+  \begin{align*}
+    \varphi_E(\alpha\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix})
+      &=
+    \varphi_E(\begin{pmatrix}\alpha a_1\\\vdots\\\alpha a_n\end{pmatrix}
+      =(\alpha a_1)\eee^{(1)}+\cdots+(\alpha a_n)\eee^{(n)},\\
+          \alpha\varphi_E(\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix})
+      &
+        =\alpha (a_1\eee^{(1)}+\cdots+a_n\eee^{(n)})
+      =(\alpha a_1)\eee^{(1)}+\cdots+(\alpha a_n)\eee^{(n)}.
+  \end{align*}
+
+  \paragraph{$\varphi$が全射であること.}
+  $\yy\in V$とする.
+  $E$は生成系であるので,
+  $\yy=a_1\eee^{(1)}+\cdots+a_n\eee^{(n)}$をみたす
+  $a_1,\ldots,a_n\in K$が存在する.
+  \begin{align*}
+    \aaa=\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix}
+  \end{align*}
+  とおくと,
+  \begin{align*}
+    \varphi_E(\aaa)=a_1\eee^{(1)}+\cdots+a_n\eee^{(n)}=\yy.
+  \end{align*}
+
+  \paragraph{$\varphi$が単射であること.}
+  \begin{align*}
+    \aaa=\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix},
+    \bbb=\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix}\in K^n
+  \end{align*}
+  とし, $\varphi_E(\aaa)=\varphi_E(\bbb)$であるとする.
+  このとき,
+  \begin{align*}
+    \varphi_E(\aaa)&=\varphi_E(\bbb)\\
+    \varphi_E(\aaa)-\varphi_E(\bbb)&=\zzero_V\\
+    \varphi_E(\aaa-\bbb)&=\zzero_V\\
+    \varphi_E(\begin{pmatrix}a_1-b_1\\\vdots\\a_n-b_n\end{pmatrix})&=\zzero_V\\
+    (a_1-b_1)\eee^{(1)}+\cdots+(a_n-b_n)\eee^{(n)}&=\zzero_V.
+  \end{align*}
+  $E$は一次独立系なので,
+  \begin{align*}
+    a_1-b_1=\cdots=a_n-b_n=0.
+  \end{align*}
+  よって, 
+  \begin{align*}
+    a_1=b_1,\ldots,a_n=b_n.
+  \end{align*}
+  したがって, $\aaa=\bbb$.
+\end{proof}
+
+
+\begin{prop}
+  $\varphi\colon V\to W$を$K$-線形写像とする.
+  このとき, $\varphi(\zzero_V)=\zzero_W$.
+\end{prop}
+\begin{proof}
+  $\aaa\in V$とする. このとき, $\varphi(0\aaa)$を計算する.
+  \begin{align*}
+    \varphi(0\aaa)&=\varphi(\zzero_V),\\
+    \varphi(0\aaa)&=0\varphi(\aaa)=\zzero_W.
+  \end{align*}
+\end{proof}
+
+
+\begin{prop}
+  $\varphi\colon V\to W$, $\psi\colon V\to W$を$K$線形写像とする.
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$を$V$の生成系とする.
+  \begin{align*}
+    \varphi(\aaa^{(1)})=\psi(\aaa^{(1)}),\ldots,\varphi(\aaa^{(n)})=\psi(\aaa^{(n)})
+    \implies
+    \varphi=\psi.
+  \end{align*}
+\end{prop}
+\begin{proof}
+  $\xxx\in V$とする.
+  このとき, $\varphi(\xxx)=\psi(\xxx)$を示す.
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$は$V$の生成系であるので,
+  \begin{align*}
+    \xxx=\alpha_1\aaa_1+\cdots+\alpha_n\aaa_n
+  \end{align*}
+  を満たす$\alpha_1,\ldots,\alpha_n\in K$が存在する.
+  \begin{align*}
+    \varphi(\xxx)
+    &=\varphi(\alpha_1\aaa_1+\cdots+\alpha_n\aaa_n)\\
+    &=\alpha_1\varphi(\aaa_1)+\cdots+\alpha_n\varphi(\aaa_n)\\
+    &=\alpha_1\psi(\aaa_1)+\cdots+\alpha_n\psi(\aaa_n)\\
+    \psi(\xxx)
+    &=\psi(\alpha_1\aaa_1+\cdots+\alpha_n\aaa_n)\\
+    &=\alpha_1\psi(\aaa_1)+\cdots+\alpha_n\psi(\aaa_n).
+  \end{align*}
+\end{proof}
+
+
+
+\chapter{表現行列}
+\section{線形写像の表現行列}
+$(m,n)$-行列$A$に対し,
+\begin{align*}
+  \varphi_A\colon K^n&\to K^m\\
+  \aaa&\mapsto A\aaa
+\end{align*}
+は線形写像であった.
+
+
+\begin{definition}
+  $\varphi\colon V\to W$を$K$-線形写像とする.
+  また,
+  $E=(\eee^{(1)},\ldots,\eee^{(n)})$を$V$の基底,
+  $F=(\fff^{(1)},\ldots,\fff^{(n)})$を$W$の基底
+  とする.
+  このとき,
+  $\varphi(\eee^{(j)})\in W$であり,
+  $F$は$W$の基底であるので,
+  $\varphi(\eee^{(j)})=a_{1,j}\fff^{(1)}+\cdots+a_{m,j}\fff^{(m)}$
+  をみたす$a_{i,j}\in K$がとれる.
+  これらを並べた$(m,n)$行列
+  \begin{align*}
+    A=\begin{pmatrix}a_{i,j}\end{pmatrix}_{\substack{i=1,\ldots,m\\j=1,\ldots,n}}
+  \end{align*}
+  を$\varphi$の基底$E$, $F$に関する表現行列と呼ぶ.
+\end{definition}
+\begin{remark}
+  $\varphi$の基底
+  $(\eee^{(1)},\ldots,\eee^{(n)})$,
+  $(\fff^{(1)},\ldots,\fff^{(n)})$
+  に関する表現行列の
+  $j$列目は,
+  $\varphi(\eee^{(j)})$を
+  基底$(\fff^{(1)},\ldots,\fff^{(n)})$の線型結合として表したときの
+  係数を並べた列ベクトルである.
+\end{remark}
+\begin{example}
+係数が実数である
+次数が3以下の多項式を全て集めた集合を$V$とおくと$\RR$-ベクトル空間である.
+$(1,x,x^2,x^3)$は$V$の基底である.
+また,
+次数が2以下の多項式を全て集めた集合を$W$とおくと$\RR$-ベクトル空間であり,
+$(1,x,x^2)$は$W$の基底である.
+このとき, 多項式に対してその導関数を対応させる写像
+\begin{align*}
+  \varphi\colon V &\to W\\
+  f\mapsto \frac{df}{dx}
+\end{align*}
+は線形写像である.
+$\varphi$の
+$(1,x,x^2,x^3)$,
+$(1,x,x^2)$に関する表現行列を求める.
+\begin{align*}
+  \varphi(1)&=0=0\cdot 1 + 0\cdot x + 0 \cdot x^2
+  &\leadsto& \begin{pmatrix}0\\0\\0\end{pmatrix}\\
+  \varphi(x)&=1=2\cdot 1 + 0\cdot x + 0 \cdot x^2
+  &\leadsto& \begin{pmatrix}1\\0\\0\end{pmatrix}\\
+  \varphi(x^2)&=2x=0\cdot 1 + 2\cdot x + 0 \cdot x^2
+  &\leadsto& \begin{pmatrix}0\\2\\0\end{pmatrix}\\
+  \varphi(x^3)&=3x^2=0\cdot 1 + 0\cdot x + 3 \cdot x^2
+  &\leadsto& \begin{pmatrix}0\\0\\3\end{pmatrix}
+\end{align*}
+であるので,
+$\varphi$の
+$(1,x,x^2,x^3)$,
+$(1,x,x^2)$に関する表現行列は,
+\begin{align*}
+  \begin{pmatrix}
+    0&1&0&0\\
+    0&0&2&0\\
+    0&0&0&3
+  \end{pmatrix}
+\end{align*}
+である.
+\end{example}
+
+$(m,n)$-行列$A=\begin{pmatrix}a_{i,j}\end{pmatrix}_{\substack{i=1,\ldots,m\\j=1,\ldots,n}}$が,
+$K$-線形写像$\varphi\colon V\to W$の
+基底
+  $(\eee^{(1)},\ldots,\eee^{(n)})$,
+  $(\fff^{(1)},\ldots,\fff^{(m)})$
+に関する表現行列であるとする.
+このとき,
+\begin{align*}
+  \xxx=\alpha_1\eee^{(1)}+\cdots+\alpha_n\eee^{(n)}
+\end{align*}
+に対して, $\varphi(\xxx)$を計算する.
+定義から,
+\begin{align*}
+  \varphi(\eee^{(j)})=a_{1,j}\fff^{(1)}+\cdots+a_{m,j}\fff^{(m)}
+\end{align*}
+である.
+したがって,
+\begin{align*}
+  \varphi(\xxx)
+  &=\varphi(\alpha_1\eee^{(1)}+\cdots+\alpha_n\eee^{(n)})\\
+  &=\alpha_1\varphi(\eee^{(1)})+\cdots+\alpha_n\varphi(\eee^{(n)})\\
+  &=\sum_{j=1}^{n}\alpha_j\varphi(\eee^{(j)})\\
+  &=\sum_{j=1}^{n}\alpha_j(a_{1,j}\fff^{(1)}+\cdots+a_{m,j}\fff^{(m)})\\
+  &=\sum_{j=1}^{n}\sum_{i=1}^{m}\alpha_ja_{i,j}\fff^{(i)}\\
+  &=\sum_{i=1}^{m}\sum_{j=1}^{n}\alpha_ja_{i,j}\fff^{(i)}\\
+  &=\sum_{i=1}^{m}(\alpha_1a_{i,1}+\cdots+\alpha_na_{i,n})\fff^{(i)}\\
+\end{align*}
+となる. つまり,
+\begin{align*}
+  (\alpha_1a_{i,1}+\cdots+\alpha_na_{i,n})\fff^{(i)}
+\end{align*}
+を$i$を動かして和を取ったものであるが,
+この係数は,
+\begin{align*}
+A\begin{pmatrix}\alpha_1\\\vdots\\\alpha_n\end{pmatrix}
+\end{align*}
+の第$i$成分である.
+
+したがって,
+$K$-線形写像$\varphi\colon V\to W$の
+基底
+  $(\eee^{(1)},\ldots,\eee^{(n)})$,
+  $(\fff^{(1)},\ldots,\fff^{(m)})$
+に関する表現行列$A$が与えられたとき,
+$\xxx=\alpha_1\eee^{(1)}+\cdots+\alpha_n\eee^{(n)}$
+に対して
+$\varphi(\xxx)$を計算するには,
+\begin{align*}
+A\begin{pmatrix}\alpha_1\\\vdots\\\alpha_n\end{pmatrix}
+\end{align*}
+を計算し, 第$i$成分を$\fff^{(i)}$にかけて足せばよい.
+つまり,
+\begin{align*}
+\varphi(\xxx)=(\fff^{(1)},\ldots,\fff^{(m)})A\begin{pmatrix}\alpha_1\\\vdots\\\alpha_n\end{pmatrix}
+\end{align*}
+である.
+
+\begin{prop}
+$\varphi\colon V\to W$, 
+$\varphi'\colon V\to W$, 
+  $\psi\colon W\to U$を$K$-線形写像とし,
+  $E$を$V$の基底,
+  $F$を$W$の基底,
+  $G$を$U$の基底とする.
+  $A$を$\varphi$の$E$, $F$に関する表現行列,
+  $A'$を$\varphi'$の$E$, $F$に関する表現行列,
+  $B$を$\psi$の$F$, $G$に関する表現行列
+  とする.
+  また, $c\in K$とする.
+  このとき以下が成り立つ:
+  \begin{enumerate}
+  \item $BA$は$\psi\circ\varphi$の$E$, $G$に関する表現行列.
+  \item $A+A'$は$\varphi+\varphi'$の$E$, $F$に関する表現行列.
+  \item $cA$は$c\varphi$の$E$, $F$に関する表現行列.
+  \end{enumerate}
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{prop}
+  $\varphi\colon V\to W$を$K$-線形写像とし,
+  $E=(\eee^{(1)},\ldots,\eee^{(n)})$を$V$の基底,
+  $F=(\fff^{(1)},\ldots,\fff^{(m)})$を$W$の基底
+  とする.
+  $A$を$\varphi$の$E$, $F$に関する表現行列とする.
+  このとき以下が成り立つ:
+  \begin{enumerate}
+  \item 以下は同値:
+    \begin{enumerate}
+    \item $\varphi$が全射.
+    \item $\rank(A)=m$.
+    \end{enumerate}
+  \item 以下は同値:
+    \begin{enumerate}
+    \item $\varphi$が単射.
+    \item $\rank(A)=n$.
+    \end{enumerate}
+  \item 以下は同値:
+    \begin{enumerate}
+    \item $\varphi$は全単射.
+    \item $A$は正則.
+    \end{enumerate}
+  \item $\varphi$が全単射であるとする.
+    ことのき, 逆写像$\varphi^{-1}\colon W\to V$の
+    $F$, $E$に関する表現行列は$A^{-1}$.
+  \end{enumerate}
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{remark}
+  基底を固定しているとき,
+  表現行列の和, スカラー倍, 積は,
+  線形写像の和, スカラー倍, 合成の表現行列である.
+
+  線形変換$\varphi \colon V\to V$を考える場合には,
+  原則として, 定義域と終域とで同じ基底を考える.
+  つまり,
+  線形写像$\varphi \colon V\to V$の
+  基底$E$, $E$に関する表現行列を,
+  線形変換$\varphi \colon V\to V$の
+  基底$E$に関する表現行列と呼ぶ.
+  線形変換の表現行列は正方行列になるが,
+  写像の合成$\varphi\circ\varphi$の表現行列は,
+  $\varphi$の表現行列$A$の冪$A^2$となる.
+\end{remark}
+
+\section{基底の変換と表現行列}
+表現行列は基底のとり方に依存する.
+基底を取り替えたら表現行列はどうなるか考える.
+
+\begin{definition}
+$E=(\eee^{(1)},\ldots, \eee^{(n)})$
+と
+$F=(\fff^{(1)},\ldots, \fff^{(n)})$
+を$V$の基底とする.
+\begin{align*}
+ (\fff^{(1)},\ldots, \fff^{(n)})= (\eee^{(1)},\ldots, \eee^{(n)})P
+\end{align*}
+を満たす正則行列$P$を
+$E$から$F$への変換行列と呼ぶ.
+\end{definition}
+
+\begin{prop}
+$E=(\eee^{(1)},\ldots, \eee^{(n)})$
+と
+$F=(\fff^{(1)},\ldots, \fff^{(n)})$
+を$V$の基底とし,
+$E$から$F$への変換行列を$P$とする.
+$\xxx\in V$が
+\begin{align*}
+  \xxx&=\alpha_1\eee^{(1)}+\cdots+\alpha_n\eee^{(n)}\\
+  \xxx&=\beta_1\fff^{(1)}+\cdots+\beta_n\fff^{(n)}
+\end{align*}
+を満たしているとする.
+このとき,
+\begin{align*}
+  \begin{pmatrix}\alpha_1\\\vdots\\\alpha_n\end{pmatrix}
+  =P\begin{pmatrix}\beta_1\\\vdots\\\beta_n\end{pmatrix}
+\end{align*}
+をみたす.
+つまり,
+\begin{align*}
+\begin{pmatrix}\beta_1\\\vdots\\\beta_n\end{pmatrix}
+  =P^{-1}
+  \begin{pmatrix}\alpha_1\\\vdots\\\alpha_n\end{pmatrix}
+\end{align*}
+である.
+\end{prop}
+
+\begin{prop}
+  $E$, $E'$を$V$の基底とし,
+  $E$から$E'$への変換行列を$P$とする.
+  $F$, $F'$を$W$の基底とし,
+  $F$から$F'$への変換行列を$Q$とする.
+  $\varphi\colon V\to W$を
+  $K$-線形写像とする.
+  $\varphi$の$E$, $F$に関する表現行列を$A$,
+  $\varphi$の$E'$, $F'$に関する表現行列を$A'$とする.
+  このとき,
+  \begin{align*}
+    A'=Q^{-1}AP.
+  \end{align*}
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{cor}
+  $E$, $E'$を$V$の基底とし,
+  $E$から$E'$への変換行列を$P$とする.
+  $K$-線形変換$\varphi\colon V\to V$を考える.
+  $\varphi$の$E$に関する表現行列を$A$,
+  $\varphi$の$E'$に関する表現行列を$A'$とする.
+  このとき,
+  $A'=P^{-1}AP$.
+\end{cor}
+
+
+\begin{remark}
+  正方行列$A$が与えられたとき,
+  正則行列$P$を使って$P^{-1}AP$を
+  きれいな形にするということは,
+  よい基底を考えることによって,
+  表現行列をきれいな形にするということ.
+\end{remark}
