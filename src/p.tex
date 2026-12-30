@@ -3569,6 +3569,9 @@ $V$と$W$が同型であることを$V\sim W$で表す.
   $V$のベクトル空間としての性質は
   (つまり, 和とスカラー倍に対して成り立つ公式など は)
   $\varphi$で$W$の性質に`翻訳'できる.
+  例えば,
+  $(\eee_1,\ldots,\eee_n)$が$V$の基底であれば,
+  $(\varphi(\eee_1),\ldots,\varphi(\eee_n))$は$W$の基底である.
   逆に
   $W$の性質は
   $\varphi$の逆写像$\varphi^{-1}$で$V$の性質に`翻訳'できる.
@@ -3667,17 +3670,17 @@ $V$と$W$が同型であることを$V\sim W$で表す.
 \end{proof}
 
 
-\begin{prop}
-  $\varphi\colon V\to W$を$K$-線形写像とする.
-  このとき, $\varphi(\zzero_V)=\zzero_W$.
-\end{prop}
-\begin{proof}
-  $\aaa\in V$とする. このとき, $\varphi(0\aaa)$を計算する.
-  \begin{align*}
-    \varphi(0\aaa)&=\varphi(\zzero_V),\\
-    \varphi(0\aaa)&=0\varphi(\aaa)=\zzero_W.
-  \end{align*}
-\end{proof}
+%% \begin{prop}
+%%   $\varphi\colon V\to W$を$K$-線形写像とする.
+%%   このとき, $\varphi(\zzero_V)=\zzero_W$.
+%% \end{prop}
+%% \begin{proof}
+%%   $\aaa\in V$とする. このとき, $\varphi(0\aaa)$を計算する.
+%%   \begin{align*}
+%%     \varphi(0\aaa)&=\varphi(\zzero_V),\\
+%%     \varphi(0\aaa)&=0\varphi(\aaa)=\zzero_W.
+%%   \end{align*}
+%% \end{proof}
 
 
 \begin{prop}
@@ -3989,3 +3992,558 @@ $\xxx\in V$が
   よい基底を考えることによって,
   表現行列をきれいな形にするということ.
 \end{remark}
+
+\chapter{線形写像の像と核}
+\section{定義}
+\begin{definition}
+  $\varphi\colon V\to W$を$K$-線形写像とする.
+  \begin{align*}
+    \Img(\varphi)&=\Set{f(\xx)|\xx\in V}\\
+    &=\Set{\yy\in W|\text{$\varphi(\xx)=\yy$をみたす$\xx\in V$が存在する.}},\\
+    \Ker(\varphi)&=\Set{\xx\in V|\varphi(\xx)=\zzero_W}
+  \end{align*}
+  とおく.
+  $\Img(\varphi)$を$\varphi$の像と呼ぶ,
+  $\Ker(\varphi)$を$\varphi$の核と呼ぶ.
+\end{definition}
+
+\begin{example}
+  $A$を$(m,n)$-行列とし,
+  $A=(\aaa_1|\cdots|\aaa_n)$と列ベクトル分解されているとする.
+  このとき,
+  \begin{align*}
+    \varphi\colon K^n&\to K^m\\
+    \xx&\mapsto A\xx
+  \end{align*}
+  とおくと, これは$K$-線形写像である.
+  このとき,
+  \begin{align*}
+    \Ker(\varphi)=\Set{\xx\in K^n|A\xx=\zzero_m}
+  \end{align*}
+  である. つまり$\xx$に関する斉次連立一次方程式
+  $A\xx=\zzero$の解全体のなす集合である.
+  とくに,
+  $\dim_K(\Ker(\varphi))$は$n-\rank(A)$
+  (解の自由度) である.
+  また,
+  \begin{align*}
+    \Img(\varphi)
+    &=\Set{A\xx|\xx\in K^n}\\
+    &=\Set{A\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}|x_1,\ldots,x_n\in K}\\
+    &=\Set{x_1\aaa_1+\cdots+x_n\aaa_n|x_1,\ldots,x_n\in K}\\
+    &=\Braket{\aaa_1,\ldots,\aaa_n}
+  \end{align*}
+  とくに, $\dim_K(\Img(\varphi))=\rank(A)$である.
+\end{example}
+
+\begin{lemma}
+  $\varphi\colon V\to W$を$K$-線形写像とする.
+  このとき, $\varphi(\zzero_V)=\zzero_W$.
+\end{lemma}
+\begin{proof}
+  $\aaa\in V$とする. このとき, $\varphi(0\aaa)$を計算する.
+  \begin{align*}
+    \varphi(0\aaa)&=\varphi(\zzero_V),\\
+    \varphi(0\aaa)&=0\varphi(\aaa)=\zzero_W.
+  \end{align*}
+\end{proof}
+\begin{cor}
+  $K$-線形写像
+  $\varphi\colon V\to W$とする.
+  このとき,
+  $\zzero_V\in \Ker(\varphi)$,
+  $\zzero_W\in \Img(\varphi)$.
+\end{cor}
+
+\begin{lemma}
+  $\varphi\colon V\to W$
+  を  $K$-線形写像
+  とする.
+  このとき,  以下が成り立つ:
+  \begin{enumerate}
+  \item $\xx,\xx'\in\Ker(\varphi)\implies \xx+\xx'\in Ker(\varphi)$.
+  \item $\alpha\in K$, $\xx\in\Ker(\varphi)\implies \alpha\xx\in\Ker(\varphi)$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  $\xx,\xx'\in \Ker(\varphi)$とする.
+  このとき, $\xx+\xx'\in \Ker(\varphi)$を示す.
+  つまり, $\varphi(\xx+\xx')=\zzero_W$となることを示す.
+  $\xx,\xx'\in\Ker(\varphi)$であるので,
+  $\varphi(xx)=\varphi(\xx')=\zzero_W$.
+  したがって,
+  $\varphi(\xx+\xx')=\varphi(\xx)+\varphi(\xx')=\zzero_W+\zzero_W=\zzero_W$.
+
+  $\alpha\in K$, $\xx\in \Ker(\varphi)$とする.
+  このとき, $\alpha\xx\in \Ker(\varphi)$を示す.
+  つまり, $\varphi(\alpha\xx)=\zzero_W$となることを示す.
+  $\xx\in\Ker(\varphi)$であるので,
+  $\varphi(xx)=\zzero_W$.
+  したがって,
+  $\varphi(\alpha\xx)=\alpha\varphi(\xx)=\alpha\zzero_W=\zzero_W$.
+\end{proof}
+\begin{prop}
+  $K$-線形写像
+  $\varphi\colon V\to W$
+  に対し,
+  $\Ker(\varphi)$は$V$の部分空間.
+\end{prop}
+
+
+\begin{lemma}
+  $\varphi\colon V\to W$
+  を$K$-線形写像
+  とする.
+  このとき,  以下が成り立つ:
+  \begin{enumerate}
+  \item $\yy,\yy'\in\Img(\varphi)\implies \yy+\yy'\in Ker(\varphi)$.
+  \item $\alpha\in K$, $\yy\in\Img(\varphi)\implies \alpha\yy\in\Img(\varphi)$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  $\yy,\yy'\in \Img(\varphi)$とする.
+  このとき, $\yy+\yy'\in \Img(\varphi)$を示す.
+  つまり, $\varphi(\aaa)=\yy+\yy'$となる$\aaa\in V$が存在することを示す.
+  $\yy,\yy'\in\Ker(\varphi)$であるので,
+  $\varphi(\xx)=\yy$, $\varphi(\xx')=\yy'$となる
+  $\xx,\xx'\in V$が存在する.
+  $\aaa=\xx+\xx'$とおく.
+  このとき,
+  $\varphi(\aaa)=\varphi(\xx+\xx')=\varphi(\xx)+\varphi(\xx')=\xx+\xx'$.
+
+  $\alpha\in K$,
+  $\yy\in \Img(\varphi)$とする.
+  このとき, $\alpha\yy\in \Img(\varphi)$を示す.
+  つまり, $\varphi(\aaa)=\alpha\yy$となる$\aaa\in V$が存在することを示す.
+  $\yy\in\Ker(\varphi)$であるので,
+  $\varphi(\xx)=\yy$となる
+  $\xx\in V$が存在する.
+  $\aaa=\alpha\xx$とおく.
+  このとき,
+  $\varphi(\aaa)=\varphi(\alpha\xx)=\alpha\varphi(\xx)=\alpha\xx$.
+
+\end{proof}
+\begin{prop}
+  $K$-線形写像
+  $\varphi\colon V\to W$
+  に対し,
+  $\Img(\varphi)$は$W$の部分空間.
+\end{prop}
+
+\begin{prop}
+  $\varphi\colon V\to W$を$K$-線形写像とする.
+  このとき,
+    以下は同値:
+    \begin{enumerate}
+    \item $\varphi$が全射.
+    \item $\Img(\varphi)=W$.
+    \end{enumerate}
+\end{prop}
+\begin{proof}
+定義から明白.
+\end{proof}
+
+
+\begin{prop}
+  $\varphi\colon V\to W$を$K$-線形写像とする.
+  このとき,
+以下は同値:
+    \begin{enumerate}
+    \item
+      \label{prop:kerinj:item:surj}
+      $\varphi$が単射.
+    \item
+      \label{prop:kerinj:item:ker}
+      $\Ker(\varphi)=\Set{0_V}$.
+    \end{enumerate}
+\end{prop}
+\begin{proof}
+\paragraph{\zcref{prop:kerinj:item:surj}$\implies$\zcref{prop:kerinj:item:ker}}
+$\varphi$が単射であるとする.
+$\zzero_V\in \Ker(\varphi)$であるので, $\Set{\zzero_V}\subset \Ker(\varphi)$である.
+$\Ker(\varphi)\subset \Set{\zzero_V} $を示す.
+$\xx\in \Ker(\varphi)$とする.
+このとき, $\xx=\zzero_V$を示す.
+$\varphi(\zzero_V)=\zzero_W$かつ$\varphi(\xx)=\zzero_W$であるが,
+$\varphi$が単射であるので, $\zzero_V=\xx$である.
+
+\paragraph{\zcref{prop:kerinj:item:ker}$\implies$\zcref{prop:kerinj:item:surj}}
+$\Ker(\varphi)=\Set{\zzero_V}$とする.
+$\varphi(\xx)=\varphi(\xx')$とする.
+このとき, $\xx=\xx'$を示す.
+$\varphi(\xx-\xx')=\varphi(\xx)-\varphi(\xx')=\zzero_W$であるので,
+$\xx-\xx'\in\Ker(\varphi)$である.
+$\Ker(\varphi)=\Set{\zzero_V}$であるので,
+$\xx-\xx'=\zzero_V$.
+したがって, $\xx=\xx'$.
+\end{proof}
+
+\begin{prop}
+  $V$を有限次元$K$-ベクトル空間とする.
+  $K$-線形写像$\varphi\colon V\to W$に対し,
+  \begin{align*}
+    \dim_K(V)=\dim_K(\Img(\varphi))+\dim_K(\Ker(\varphi)).
+  \end{align*}
+\end{prop}
+\begin{proof}
+  $(\yy_1,\ldots,\yy_l)$を$\Img(\varphi)$の基底とする.
+  $(\xx_1,\ldots,\xx_k)$を$\Ker(\varphi)$の基底とする.
+  このとき, $\dim_K(\Img(\varphi))=l$, $\dim_K(\Ker(\varphi))=k$である.
+  $\yy_1,\ldots,\yy_l\in \Img(\varphi)$であるので,
+  \begin{align*}
+    \yy_1=\varphi(\aaa_1),\ldots,\yy_l=\varphi(\aaa_l)
+  \end{align*}
+  をみたす$\aaa_1,\ldots,\yy_l\in V$が存在する.
+  $(\aaa_1,\aaa_1,\ldots,\aaa_l,\xx_1,\ldots,\xx_k)$が
+  $V$の基底となることを示す.
+
+  \paragraph{一次独立系であること}
+  $\alpha_1\aaa_1+\cdots+\alpha_l\aaa_l+\beta_1\xx_1+\cdots+\beta_k\xx_k=\zzero_V$とする.
+  このとき, $\alpha_1=\cdots=\alpha_l=\beta_1=\cdots=\beta_k=0$を示す.
+
+  \begin{align*}
+    \varphi(\alpha_1\aaa_1+\cdots+\alpha_l\aaa_l+\beta_1\xx_1+\cdots+\beta_k\xx_k)&=\varphi(\zzero_V)=\zzero_W
+  \end{align*}
+  である. 一方, $\xx_1,\ldots,\xx_k\in\Ker(\varphi)$であるので,
+  \begin{align*}
+    \varphi(\alpha_1\aaa_1+\cdots+\alpha_l\aaa_l+\beta_1\xx_1+\cdots+\beta_k\xx_k)&=\alpha_1\varphi(\aaa_1)+\cdots+\alpha_l\varphi(\aaa_l)+\beta_1\varphi(\xx_1)+\cdots+\beta_k\varphi(\xx_k)\\
+    &=\alpha_1\varphi(\aaa_1)+\cdots+\alpha_l\varphi(\aaa_l)\\
+    &=\alpha_1\yy_1+\cdots+\alpha_l\yy_l.
+  \end{align*}
+  したがって,
+  \begin{align*}
+    \alpha_1\yy_1+\cdots+\alpha_l\yy_l=\zzero_W
+  \end{align*}
+  であるが, 
+  $(\yy_1,\ldots,\yy_l)$を$\Img(\varphi)$は一次独立系であるので,
+  $\alpha_1=\cdots=\alpha_l=0$である.
+  したがって,
+  \begin{align*}
+    \beta_1\xx_1+\cdots+\beta_k\xx_k
+    =\alpha_1\aaa_1+\cdots+\alpha_l\aaa_l+\beta_1\xx_1+\cdots+\beta_k\xx_k=\zzero_V
+  \end{align*}
+  である.
+  $(\xx_1,\ldots,\xx_k)$は一次独立系であるので,
+  $\alpha_1=\cdots=\alpha_k=0$.
+
+  \paragraph{生成系であること}
+  $\aaa\in V$とする.
+  このとき,
+  $\aaa=\alpha_1\aaa_1+\cdots+\alpha_l\aaa_l+\beta_1\xx_1+\cdots+\beta_k\xx_k$
+  をみたす$\alpha_1,\ldots,\alpha_l$, $\beta_1,\ldots,\beta_k\in K$
+  が存在することを示す.
+
+  $\varphi(\aaa)\in \Img(\varphi)$であり,
+  $(\yy_1,\ldots,\yy_l)$が$\Img(\varphi)$の生成系であることから,
+  $\varphi(\aaa)=\alpha_1\yy_1+\cdots+\alpha_l\yy_l$をみたす
+  $\alpha_1,\ldots,\alpha_l$が存在する.
+  \begin{align*}
+    \aaa'=\alpha_1\aaa_1+\cdots+\alpha_l\aaa_l
+  \end{align*}
+  とする.  その構成から$\varphi(\aaa')=\varphi(\aaa)$である.
+
+  $\xx=\aaa-\aaa'$とおくと,
+  \begin{align*}
+    \varphi(\xx)
+    &=\varphi(\aaa-\aaa')\\
+    &=\varphi(\aaa)-\varphi(\aaa')\\
+    &=\varphi(\aaa)-\varphi(\aaa)\\
+    &=\zzero_W
+  \end{align*}
+  であるから$\xx\in \Ker(\varphi)$である.
+  $(\xx_1,\ldots,\xx_k)$が$\Ker(\varphi)$の生成系であることから,
+  $\xx=\beta_1\xx_1+\cdots+\beta_k\xx_k$をみたす
+  $\xx_1,\ldots,\xx_k\in K$が存在する.
+
+  このとき,
+  $\aaa=\alpha_1\aaa_1+\cdots+\alpha_l\aaa_l+\beta_1\xx_1+\cdots+\beta_k\xx_k$
+  であることを示す.
+  その構成から,
+  \begin{align*}
+    (\alpha_1\aaa_1+\cdots+\alpha_l\aaa_l)+(\beta_1\xx_1+\cdots+\beta_k\xx_k)
+    &=\aaa'+\xx\\
+    &=\aaa'+(\aaa-\aaa')\\
+    &=\aaa
+  \end{align*}
+  である.
+\end{proof}
+
+\chapter{部分空間の和と直和}
+
+\section{外部直和}
+\begin{definition}
+  $V$. $W$を$K$-ベクトル空間とする.
+  \begin{align*}
+    V\boxplus W
+    =\Set{\begin{pmatrix}\aaa\\\bbb\end{pmatrix}|\aaa\in V,\bbb\in W}
+  \end{align*}
+  とおく.
+  $\aaa,\aaa'\in V$,
+  $\bbb,\bbb'\in W$, 
+  に対し,
+  \begin{align*}
+    \begin{pmatrix}\aaa\\\bbb\end{pmatrix}+\begin{pmatrix}\aaa'\\\bbb'\end{pmatrix}
+      =
+      \begin{pmatrix}\aaa+\aaa'\\\bbb+\bbb'\end{pmatrix}
+  \end{align*}
+  と定める.
+  $\alpha\in K$,
+  $\aaa\in V$,
+  $\bbb\in W$
+  に対し,
+  \begin{align*}
+    \alpha\begin{pmatrix}\aaa\\\bbb\end{pmatrix}
+    =
+    \begin{pmatrix}\alpha\aaa\\\alpha\bbb\end{pmatrix}
+  \end{align*}
+  と定める.
+  また,
+  \begin{align*}
+    \zzero_{V\boxplus W}=
+    \begin{pmatrix}\zzero_V\\\zzero_W\end{pmatrix}
+  \end{align*}
+  とおく.
+  このとき,
+  $V\boxplus W$は
+  $\zzero_{V\boxplus W}$を零ベクトルとする
+  $K$-ベクトル空間である.
+  $V\boxplus W$を$V$と$W$の外部直和と呼ぶ.  
+\end{definition}
+
+\begin{prop}
+  $V$, $W$を有限次元$K$ベクトル空間とする.
+  $(\eee_1,\ldots,\eee_n)$を$V$の基底とし,
+  $(\fff_1,\ldots,\fff_m)$を$W$の基底とする.
+  このとき,
+  \begin{align*}
+  (\begin{pmatrix}\eee_1\\\zzero_W\end{pmatrix},\ldots,\begin{pmatrix}\eee_n\\\zzero_W\end{pmatrix},
+\begin{pmatrix}\zzero_V\\\fff_1\end{pmatrix},\ldots,\begin{pmatrix}\zzero_V\\\eee_m\end{pmatrix}
+      )
+\end{align*}
+は, $V\boxplus W$の基底である.
+よって,
+\begin{align*}
+  \dim_K(V\boxplus W)=\dim_K(V)+\dim_K(W).
+\end{align*}
+\end{prop}
+\begin{proof}\end{proof}
+
+
+
+\begin{remark}
+  ここでは外部直和を表すのに$\boxplus$を用いているが,
+  通常は,
+  後述の内部直和分解で用いる$\oplus$を用いることが多い.
+  ここでは,
+  余計な混乱を避けるため記号を使い分ける.
+\end{remark}
+
+
+
+\section{内部直和分解}
+\begin{definition}
+  $U$を$K$-線形空間とし.
+  $V.W$を$U$の部分空間とする.
+  \begin{align*}
+    V+W=\Set{\aaa+\bbb|\aaa\in V,\bbb\in W}
+  \end{align*}
+  とおき, $V$と$W$の和と呼ぶ.
+\end{definition}
+\begin{example}
+  $U=\RR^3$とする.
+  \begin{align*}
+    V&=\Set{\begin{pmatrix}a\\0\\0\end{pmatrix}\in U|a\in \RR}\\
+    W&=\Set{\begin{pmatrix}0\\a\\0\end{pmatrix}\in U|a\in \RR}
+  \end{align*}
+  とすると,
+  \begin{align*}
+    V+W&=\Set{\begin{pmatrix}x\\y\\0\end{pmatrix}\in U|x,y\in \RR}.
+  \end{align*}
+\end{example}
+
+\begin{example}
+  $U=\RR^3$とする.
+  \begin{align*}
+    V&=\Set{\begin{pmatrix}a\\0\\0\end{pmatrix}\in U|a\in \RR}\\
+    W&=\Set{\begin{pmatrix}a\\a\\0\end{pmatrix}\in U|a\in \RR}
+  \end{align*}
+  とすると,
+  \begin{align*}
+    V+W&=\Set{\begin{pmatrix}x\\y\\0\end{pmatrix}\in U|x,y\in \RR}.
+  \end{align*}
+\end{example}
+
+\begin{definition}
+  $U$を$K$-線形空間とし.
+  $V.W$を$U$の部分空間とする.
+  以下の条件をみたすとき,
+  $U$は$V$と$W$の内部直和に分解するという:
+  \begin{enumerate}
+  \item $U=V+W$.
+  \item $V\cap W=\Set{\zzero_U}$.
+  \end{enumerate}
+  $U$が$V$と$W$の内部直和に分解することを
+  \begin{align*}
+    U=V\oplus W
+  \end{align*}
+  で表す.
+\end{definition}
+
+\begin{example}
+  $U=\RR^3$とする.
+  \begin{align*}
+    V&=\Set{\begin{pmatrix}a\\0\\0\end{pmatrix}\in U|a,b\in \RR}\\
+    W&=\Set{\begin{pmatrix}0\\a\\b\end{pmatrix}\in U|a,b\in \RR}
+  \end{align*}
+  とすると,
+  \begin{align*}
+    V+W&=\Set{\begin{pmatrix}a\\b\\c\end{pmatrix}\in U|a,b,c\in \RR}=U.
+  \end{align*}
+  また,
+  \begin{align*}
+    V\cap W&= \Set{\begin{pmatrix}0\\0\\0\end{pmatrix}}
+  \end{align*}
+  であるので,
+    $U$は
+$U=V\oplus W$と内部直和に分解している.
+\end{example}
+
+\begin{example}
+  $U=\RR^3$とする.
+  \begin{align*}
+    V&=\Set{\begin{pmatrix}a\\b\\0\end{pmatrix}\in U|a,b\in \RR}\\
+    W&=\Set{\begin{pmatrix}0\\a\\a\end{pmatrix}\in U|a\in \RR}
+  \end{align*}
+  とすると,
+  \begin{align*}
+    V+W&=\Set{\begin{pmatrix}a\\b\\c\end{pmatrix}\in U|a,b,c\in \RR}=U.
+  \end{align*}
+  また
+  \begin{align*}
+    V\cap W&=\Set{\begin{pmatrix}0\\0\\0\end{pmatrix}}
+  \end{align*}
+  であるので,
+  $U$は
+  $U=V\oplus W$と内部直和に分解している.
+\end{example}
+
+
+\begin{example}
+  $U=\RR^3$とする.
+  \begin{align*}
+    V&=\Set{\begin{pmatrix}a\\b\\0\end{pmatrix}\in U|a,b\in \RR}\\
+    W&=\Set{\begin{pmatrix}0\\a\\b\end{pmatrix}\in U|a,b\in \RR}
+  \end{align*}
+  とすると,
+  \begin{align*}
+    V+W&=\Set{\begin{pmatrix}a\\b\\c\end{pmatrix}\in U|a,b,c\in \RR}=U.
+  \end{align*}
+  しかしながら,
+  \begin{align*}
+    V\cap W&=\Set{\begin{pmatrix}0\\a\\0\end{pmatrix}\in U|a\in \RR}\neq \Set{\begin{pmatrix}0\\0\\0\end{pmatrix}}
+  \end{align*}
+  であるので, $U=V\oplus W$ではない.
+\end{example}
+
+\begin{example}
+  $U=\RR^3$とする.
+  \begin{align*}
+    V&=\Set{\begin{pmatrix}a\\0\\0\end{pmatrix}\in U|a\in \RR}\\
+    W&=\Set{\begin{pmatrix}a\\a\\0\end{pmatrix}\in U|a\in \RR}
+  \end{align*}
+  とすると,
+  \begin{align*}
+    V\cap W&=\Set{\begin{pmatrix}0\\0\\0\end{pmatrix}}.
+  \end{align*}
+  ではあるが,
+  \begin{align*}
+    V+W&=\Set{\begin{pmatrix}x\\y\\0\end{pmatrix}\in U|x,y\in \RR}\neq U.
+  \end{align*}
+  であるので, $U=V\oplus W$ではない.
+  \begin{align*}
+   U'= V+W
+  \end{align*}
+  とおくと,
+  $U'$は
+  $U'=V\oplus W$と内部直和に分解されている.
+\end{example}
+
+\begin{lemma}
+  $U$を$K$-線形空間とし,
+  $V,W$を$U$の部分空間とする.
+  \begin{align*}
+    \varphi\colon V\boxplus W &\to V+W\\
+    \begin{pmatrix}
+      \aaa\\\bbb
+    \end{pmatrix}&\mapsto \aaa+\bbb
+  \end{align*}
+  とおくと, $\varphi$は全射線形写像であり,
+  \begin{align*}
+    \Ker(\varphi)&=\Set{\begin{pmatrix}\xx\\-\xx\end{pmatrix}|\xx\in V\cap W}
+  \end{align*}
+  である.
+\end{lemma}
+\begin{proof}
+  \paragraph{線形写像であること}略
+  \paragraph{全射であること}
+  $\yy\in V+W$とする.
+  このとき, $\yy=\aaa+\bbb$をみたす
+  $\aaa\in V$, $\bbb\in W$がとれる.
+  \begin{align*}
+    \xx=\begin{pmatrix}\aaa\\\bbb\end{pmatrix}
+  \end{align*}
+  とおくと
+  \begin{align*}
+    \varphi(\xx)=\varphi(\begin{pmatrix}\aaa\\\bbb\end{pmatrix})
+      =\aaa+\bbb=\yy.
+  \end{align*}
+
+  \paragraph{$\Ker(\varphi)supset\Set{\begin{pmatrix}\xx\\-\xx\end{pmatrix}|\xx\in V\cap W}$}
+  \begin{align*}
+    \varphi(\begin{pmatrix}\xx\\-\xx\end{pmatrix})
+      =\xx+(-\xx)=\zzero_U
+  \end{align*}
+  であるので,
+  \begin{align*}
+    \varphi(\begin{pmatrix}\xx\\-\xx\end{pmatrix})
+  \in \Ker(\varphi)
+  \end{align*}
+
+  \paragraph{$\Ker(\varphi)subset\Set{\begin{pmatrix}\xx\\-\xx\end{pmatrix}|\xx\in V\cap W}$}
+  \begin{align*}
+    \xx=\begin{pmatrix}\aaa\\\bbb\end{pmatrix}
+  \end{align*}
+  とし, $\xx\in\Ker(\varphi)$とする.
+  このとき,
+  $\aaa+\bbb=\varphi(\xx)=\zzero_U$
+  であるので,
+  $\aaa=-\bbb$
+  である.
+  $\aaa\in V$であり$\aaa=-\bbb\in W$であるから,
+  \begin{align*}
+    \xxx=\begin{pmatrix}\aaa\\\bbb\end{pmatrix}
+    =\begin{pmatrix}\aaa\\-\aaa\end{pmatrix}
+  \end{align*}
+  であり$\aaa\in V\cap W$である.
+\end{proof}
+\begin{cor}
+  $U$を有限次元$K$-ベクトル空間とする.
+  $V$, $W$を$U$の部分空間とする.
+  このとき,
+  $\dim_K(V+W)=\dim_K(V)+\dim_K(W)-\dim_K(V\cap W)$
+\end{cor}
+
+\begin{cor}
+  $U$を有限次元$K$-ベクトル空間とする.
+  $V$, $W$を$U$の部分空間とする.
+  $U=V\oplus W$と内部直和に分解されているとき,
+  \begin{align*}
+    U\simeq V\boxplus W
+  \end{align*}
+  また,
+  $(\eee_1,\ldots,\eee_n)$が$V$の基底で
+  $(\fff_1,\ldots,\fff_m)$が$W$の基底であるなら,
+  $(\eee_1,\ldots,\eee_n,\fff_1,\ldots,\fff_m)$は$U$の基底.
+\end{cor}
+
+\chapter{固有値と固有空間}
