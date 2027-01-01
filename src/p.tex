@@ -2721,6 +2721,48 @@ $\xxx\in\RR^2$ではあるが, $\xxx=\alpha\aaa$となる$\alpha\in\RR$が存在
   よって, $\ccc=P^{-1}\eee_n$と置けば, $A\xxx=\ccc$は解を持たない.)
 \end{example}
 
+
+\begin{lemma}
+  $\aaa\in\Braket{\aaa^{(1)},\ldots,\aaa^{(n)}}_K$ならば,
+  $\Braket{\aaa^{(1)},\ldots,\aaa^{(n)}}_K=\Braket{\aaa^{(1)},\ldots,\aaa^{(n)},\aaa}_K$
+\end{lemma}
+\begin{proof}
+  \paragraph{$\Braket{\aaa^{(1)},\ldots,\aaa^{(n)}}_K\subset\Braket{\aaa^{(1)},\ldots,\aaa^{(n)},\aaa}_K$}
+  $\xxx\in \Braket{\aaa^{(1)},\ldots,\aaa^{(n)}}_K$とする.
+  このとき,
+  \begin{align*}
+    \xxx=\alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)}
+  \end{align*}
+  とかけるが,
+  \begin{align*}
+    \xxx
+    &=\alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)}\\
+    &=\alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)}+0\aaa
+  \end{align*}
+  であるので, $\xxx\in \Braket{\aaa^{(1)},\ldots,\aaa^{(n)},\aaa}_K$.
+  
+  \paragraph{$\Braket{\aaa^{(1)},\ldots,\aaa^{(n)}}\supset\Braket{\aaa^{(1)},\ldots,\aaa^{(n)},\aaa}_K$}
+  $\aaa\in\Braket{\aaa^{(1)},\ldots,\aaa^{(n)}}_K$
+  であるので,
+  \begin{align*}
+    \aaa=c_1\aaa^{(1)}+\dots+c_n\aaa^{(n)}
+  \end{align*}
+  を満たす$c_1,\ldots,c_n\in K$が存在する.
+  $\xxx\in \Braket{\aaa^{(1)},\ldots,\aaa^{(n)},\aaa}_K$
+  とする.
+  このとき,
+  \begin{align*}
+    \xxx=\alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)}+\alpha\aaa
+  \end{align*}
+  をみたす$\alpha_1,\ldots,\alpha_n\in K$が存在する.
+  \begin{align*}
+    \xxx&=\alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)}+\alpha\aaa\\
+    &=\alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)}+\alpha(c_1\aaa^{(1)}+\dots+c_n\aaa^{(n)})\\
+    &=(\alpha_1+\alpha c_1)\aaa^{(1)}+\cdots+(\alpha_n+\alpha c_n)\aaa^{(n)}
+  \end{align*}
+  であるので,
+  $\xxx\in\Braket{\aaa^{(1)},\ldots,\aaa^{(n)}}_K$.
+\end{proof}
 \section{一次独立系}
 \begin{definition}
   $\aaa^{(1)},\ldots,\aaa^{(n)}\in V$とする.
@@ -3124,6 +3166,44 @@ $V$は有限次元であるといい,
 $V$は無限次元であるという.
 \end{definition}
 
+
+\begin{lemma}
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$を$V$の生成系とする.
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$が一次従属であるなら,
+  次の条件をみたす$i$が存在する:
+  \begin{itemize}
+  \item $(\aaa^{(1)},\ldots,\aaa^{(i-1)},\aaa^{(i+1)},\ldots,\aaa^{(n)})$が$V$の生成系である.
+  \end{itemize}
+\end{lemma}
+\begin{proof}
+  一次従属であるので,
+  \begin{align*}
+    \alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)}&=\zzero_V\\
+    \begin{pmatrix}
+      \alpha_1\\\vdots\\\alpha_n
+    \end{pmatrix}&\neq
+    \begin{pmatrix}
+      0\\\vdots\\0
+    \end{pmatrix}
+  \end{align*}
+  をみたす$\alpha_1,\ldots,\alpha_n$がとれる.
+  $\alpha_1,\ldots,\alpha_n$のうち少なくとも1つは$0$ではない.
+  $\alpha_i\neq 0$とする.
+  このとき,
+  \begin{align*}
+    -\alpha_i\aaa^{(i)}=
+    \alpha_1\aaa^{(1)}+\cdots+\alpha_{i-1}\aaa^{(i-1)}
+    +\alpha_{i+1}\aaa^{(i+1)}+\cdots+\alpha_{n}\aaa^{(n)}
+  \end{align*}
+  であるので,
+  \begin{align*}
+    \aaa^{(i)}=
+    -\alpha^{-1}_i\alpha_1\aaa^{(1)}+\cdots+-\alpha^{-1}_i\alpha_{i-1}\aaa^{(i-1)}
+    +-\alpha^{-1}_i\alpha_{i+1}\aaa^{(i+1)}+\cdots+-\alpha^{-1}_i\alpha_{n}\aaa^{(n)}
+  \end{align*}
+  である.  つまり, $\aaa^{(i)}\in \Braket{\aaa^{(1)},\ldots,\aaa^{(i-1)},\aaa^{(i+1)},\ldots,\aaa^{(n)}}_K$である.
+  よって$\Braket{\aaa^{(1)},\ldots,\aaa^{(i-1)},\aaa^{(i+1)},\ldots,\aaa^{(n)}}_K=\Braket{\aaa^{(1)}\ldots,\aaa^{(n)}}_K=V$.
+\end{proof}
 \begin{prop}
   $(\aaa^{(1)},\ldots,\aaa^{(n)})$を$V$の生成系とする.
   このとき,
@@ -3135,7 +3215,40 @@ $V$は無限次元であるという.
 基底は, サイズが最も小さい生成系である.
 \end{remark}
 
+
+
+\begin{lemma}
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$を一次独立系とし,
+  $V\neq \Braket{\aaa^{(1)},\ldots,\aaa^{(n)}}_K$とする.
+  このとき,
+  $\aaa\in V\setminus \Braket{\aaa^{(1)},\ldots,\aaa^{(n)}}_K$で,
+  $(\aaa^{(1)},\ldots,\aaa^{(n)},\aaa)$が一次独立系となるものが存在する.
+\end{lemma}
+\begin{proof}
+  $\alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)}+\alpha\aaa=\zzero_V$
+  とする.
+  
+  もし$\alpha\neq 0$なら, $\alpha^{-1}$をかけることにより,
+  \begin{align*}
+  \alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)}+\alpha\aaa&=\zzero_V\\
+  \alpha^{-1}\alpha_1\aaa^{(1)}+\cdots+\alpha^{-1}\alpha_n\aaa^{(n)}+\aaa&=\zzero_V
+  \end{align*}
+  となり,
+  \begin{align*}
+    \aaa=
+  -(\alpha^{-1}\alpha_1\aaa^{(1)}+\cdots+\alpha^{-1}\alpha_n\aaa^{(n)}+\aaa)
+  \end{align*}
+  を得るがこれは, $\aaa\in\Braket{\aaa^{(1)},\ldots,\aaa^{(n)}}_K$を意味する.
+  したがって, $\alpha=0$である.
+
+  $\alpha=0$であるので,
+  $\alpha_1\aaa^{(1)}+\cdots+\alpha_n\aaa^{(n)}=\zzero_V$
+  であるが,
+  $(\aaa^{(1)},\ldots,\aaa^{(n)})$が一次独立系であるので,
+  $\alpha_1=\cdots=\alpha_n=0$である.
+\end{proof}
 \begin{prop}
+  $V$を有限次元$K$-ベクトル空間とし,
   $(\aaa^{(1)},\ldots,\aaa^{(n)})$を一次独立系とする.
   このとき,
   $(\aaa^{(1)},\ldots,\aaa^{(n)},\bbb^{(1)},\ldots,\bbb^{(m)})$が$V$の基底となるような,
@@ -3145,6 +3258,32 @@ $V$は無限次元であるという.
 \begin{remark}
 基底は, サイズが最も大きい一次独立系である.
 \end{remark}
+
+\begin{cor}
+  $V$を有限次元$K$-ベクトル空間とし,
+  $W$を$V$の部分空間とする.
+  $(\aaa^{(1)},\ldots,\aaa^{(m)})$を
+  $W$の基底とする.
+  このとき,
+  $(\aaa^{(1)},\ldots,\aaa^{(m)},\bbb^{(1)},\ldots,\bbb^{(m)})$
+  が$V$の基底であるような
+  $\bbb^{(1)},\ldots,\bbb^{(n)}\in V$が存在する.
+\end{cor}
+
+\begin{cor}
+  \label{lem:subspace:dimequality_setequality}
+  $V$を有限次元$K$-ベクトル空間とし,
+  $W$を$V$の部分空間とする.
+  このとき, 以下が成り立つ:
+  \begin{enumerate}
+  \item
+    $\dim_K(W)\leq \dim_K(V)$.
+  \item
+    $\dim_K(W)=\dim_K(V)\iff W=V$.
+  \end{enumerate}
+\end{cor}
+
+
 
 
 \begin{example}
@@ -4031,7 +4170,7 @@ $\xxx\in V$が
     &=\Set{A\xx|\xx\in K^n}\\
     &=\Set{A\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}|x_1,\ldots,x_n\in K}\\
     &=\Set{x_1\aaa_1+\cdots+x_n\aaa_n|x_1,\ldots,x_n\in K}\\
-    &=\Braket{\aaa_1,\ldots,\aaa_n}
+    &=\Braket{\aaa_1,\ldots,\aaa_n}_K
   \end{align*}
   とくに, $\dim_K(\Img(\varphi))=\rank(A)$である.
 \end{example}
@@ -4268,7 +4407,7 @@ $\xx-\xx'=\zzero_V$.
   である.
 \end{proof}
 
-\chapter{部分空間の和と直和}
+\chapter{+部分空間の和と直和}
 
 \section{外部直和}
 \begin{definition}
@@ -4546,4 +4685,1612 @@ $U=V\oplus W$と内部直和に分解している.
   $(\eee_1,\ldots,\eee_n,\fff_1,\ldots,\fff_m)$は$U$の基底.
 \end{cor}
 
+\begin{remark}
+  $U$を$K$-ベクトル空間とする.
+  $V_1,\ldots,V_n$を$U$の部分空間とし,
+  \begin{align*}
+    U_l=V_1+\cdots+V_l
+  \end{align*}
+  とおく.
+  $U_2,\ldots,U_n$が
+  \begin{align*}
+    U_2&=V_1\oplus V_2\\
+    U_3&=U_2\oplus V_3\\
+    &\vdots\\
+    U_{n}&=U_{n-1}\oplus V_{n}
+  \end{align*}
+  と内部直積に分解しているとする.
+  つまり,
+  \begin{align*}
+    U_n=(\cdots((V_1\oplus V_2)\oplus V_3)\oplus \cdots \oplus V_n)
+  \end{align*}
+  のように内部直積に分解しているとする.
+  このとき,
+  $U_n$は,
+  $U_n=V_1\oplus\cdots\oplus V_n$と内部直積しているという.
+  
+  $V=V_1\oplus\cdots\oplus V_n$と内部直積していることと以下の2条件を満たすことは同値である:
+  \begin{enumerate}
+  \item
+    $V=V_1+\cdots+ V_n$.
+  \item
+    \label{def:mult:innerdirectprod:cond:2}
+    $i\in\Set{1,\ldots,n-1}\implies(V_1+\cdots+ V_{i})\cap V_{i+1}=\Set{\zzero_V}$.
+  \end{enumerate}
+  \zcref{def:mult:innerdirectprod:cond:2}は,
+  \begin{align*}
+    i\neq j\implies V_i\cap V_j =\Set{\zzero_V} 
+  \end{align*}
+  という条件よりも強い条件なので注意が必要である. 
+  \zcref{def:mult:innerdirectprod:cond:2}は, 次の条件と同値である
+  \begin{enumerate}
+    \item $\aaa_i\in V_i$, $\aaa_1+\cdots+\aaa_n=\zzero_V\implies \aaa_1=\cdots=\aaa_n=\zzero_n$.
+  \end{enumerate}
+\end{remark}
+
+
 \chapter{固有値と固有空間}
+
+\section{線形変換の固有値}
+\begin{definition}
+  $\varphi\colon V\to V$を$K$-線形変換とする.
+  $\lambda\in K$とする
+  \begin{align*}
+    E(\varphi,\lambda)
+    &=\Ker(\lambda\id_V -\varphi)\\
+    &=\Set{\xxx\in V| (\lambda \id_V -\varphi)(\xx)=\zzero_V}\\
+    &=\Set{\xxx\in V| \lambda \xx -\varphi(\xx)=\zzero_V}\\
+    &=\Set{\xxx\in V| \varphi(\xx)=\lambda \xx}
+  \end{align*}
+  とおく. $E(\varphi,\lambda)\neq\Set{\zzero_V}$であるとき,
+  \begin{enumerate}
+  \item $\lambda$を$\varphi$の固有値と呼ぶ.
+  \item $E(\varphi,\lambda)$を$\varphi$の固有値$\lambda$の固有空間と呼ぶ.
+  \item $\xxx\in E(\varphi,\lambda)$を
+    ($\xxx\neq\zzero_V$のとき) 固有値$\lambda$に属する$\varphi$の固有ベクトルと呼ぶ.
+  \end{enumerate}
+\end{definition}
+
+\begin{example}
+  \begin{align*}
+    A=\begin{pmatrix}1&1\\1&1\end{pmatrix}
+  \end{align*}
+  とし,
+  \begin{align*}
+    \varphi\colon \RR^2 &\to \RR^2\\
+    \xxx&\mapsto A\xxx
+  \end{align*}
+  とする. このとき,
+  \begin{align*}
+    \varphi(\begin{pmatrix}1\\1\end{pmatrix})
+      =\begin{pmatrix}1&1\\1&1\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}\\
+        =\begin{pmatrix}2\\2\end{pmatrix}
+        =2\begin{pmatrix}1\\1\end{pmatrix}
+  \end{align*}
+  であるので,
+  $\begin{pmatrix}1\\1\end{pmatrix}$は,
+    固有値$2$に属する固有ベクトル.
+
+  \begin{align*}
+    \varphi(\begin{pmatrix}1\\0\end{pmatrix})
+      =\begin{pmatrix}1&1\\1&1\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}\\
+        =\begin{pmatrix}1\\1\end{pmatrix}
+        \neq \lambda\begin{pmatrix}1\\0\end{pmatrix}
+  \end{align*}
+  であるので,
+  どんな$\lambda$に対しても
+  $\begin{pmatrix}1\\0\end{pmatrix}$は,
+  固有ベクトルにならない.
+\end{example}
+
+
+\begin{lemma}
+  $\varphi$を$V$上の線形変換とする.
+  $\lambda_1,\ldots,\lambda_n\in K$とし,
+  $\lambda_i$は相異なるとする.
+  $\aaa_i\in E(\varphi,\lambda_i)$が,
+  $\aaa_1+\cdots+\aaa_n=\zzero_V$をみたすとき,
+  $\aaa_i=\zzero_V$.
+\end{lemma}
+\begin{proof}
+  $n$に関する帰納法で示す.
+  \paragraph{Base case}
+  $n=1$ならば明らか.
+
+  \paragraph{Induction step}
+  $\aaa_1+\cdots+\aaa_{n-1}+\aaa_n=\zzero_V$
+  とする.
+  このとき,
+  \begin{align*}
+    \aaa_1+\cdots+\aaa_{n-1}=-\aaa_n
+  \end{align*}
+  である.
+  $\aaa_1=\cdots=\aaa_{n-1}=\zzero_V$
+  であれば,
+  $\aaa_n=-(\aaa_1+\cdots+\aaa_{n-1})=\zzero_V$
+  であるので,
+  以下では,
+  $\aaa_1=\cdots=\aaa_{n-1}=\zzero_V$
+  となることを示す.
+  $\aaa_1+\cdots+\aaa_{n-1}=-\aaa_n$の両辺を$\varphi$に代入すると
+  \begin{align*}
+    \varphi(\aaa_1+\cdots+\aaa_{n-1})&=\varphi(-\aaa_n),\\
+    \varphi(\aaa_1)+\cdots+\varphi(\aaa_{n-1})&=-\varphi(\aaa_n),\\
+    \lambda_1\aaa_1+\cdots+\lambda_{n-1}\aaa_{n-1}&=-\lambda_n\aaa_n
+  \end{align*}
+  となる.
+
+  まず$lambda_n= 0$のときについて考える.
+  このとき,
+  \begin{align*}
+    \lambda_1\aaa_1+\cdots+\lambda_{n-1}\aaa_{n-1}&=-\lambda_n\aaa_n=\zzero_V
+  \end{align*}
+  である.
+  したがって,
+  帰納法の仮定から,
+  $\lambda_i\aaa_i=\zzero_V$である.
+  $\lambda_i\neq \lambda_n=0$であるので,
+  両辺に$(\lambda_i)^{-1}$をかけて,
+  $\aaa_i=\zzero_V$となる.
+
+  次に, $lambda_n\neq 0$のときについて考える. このとき,
+  もとの等式$\aaa_1+\cdots+\aaa_{n-1}=-\aaa_n$の両辺に$\lambda_n$をかけると,
+  \begin{align*}
+    \lambda\aaa_1+\cdots+\lambda\aaa_{n-1}=-\lambda\aaa_n
+  \end{align*}
+  となるので,
+  \begin{align*}
+    \lambda_1\aaa_1+\cdots+\lambda_{n-1}\aaa_{n-1}
+    &=\lambda_n\aaa_1+\cdots+\lambda_n\aaa_{n-1}
+  \end{align*}
+  となる.
+  したがって,
+  \begin{align*}
+    (\lambda_1-\lambda_n)\aaa_1+\cdots+(\lambda_{n-1}-\lambda_n)\aaa_{n-1}
+    &=\zzero_V
+  \end{align*}
+  となるが,
+  帰納法の仮定から,
+  $i\in\Set{1,\ldots,n-1}$に対して,
+  $(\lambda_i-\lambda_n)\aaa_i=\zzero_V$である.
+  仮定から$\lambda_i-\lambda_n\neq 0$であるので,
+  $(\lambda_i-\lambda_n)^{-1}$をかけることで,
+  $\aaa_i=\zzero_V$となる.
+\end{proof}
+
+%% \begin{lemma}
+%%   $\varphi$を$V$上の線形変換とし,
+%%   $\lambda,\lambda_1,\ldots,\lambda_n\in K$とし,
+%%   $V'=E(\varphi,\lambda_1)+\cdots+E(\varphi,\lambda_1)$
+%%   とおく.
+%%   すべての$i$に関して$\lambda\neq \lambda_i$とする.
+%%   このとき,
+%%   $E(\varphi,\lambda)\cap V'=\Set{\zzero_V}$.
+%% \end{lemma}
+%% \begin{proof}
+%% \end{proof}
+
+%% \begin{lemma}
+%%   $\varphi$を$V$上の線形変換とし,
+%%   $\lambda,\lambda'\in K$とする.
+%%   $\lambda\neq \lambda'$ならば,
+%%   $E(\varphi,\lambda)\cap E(\varphi,\lambda')=\Set{\zzero_V}$.
+%% \end{lemma}
+%% \begin{proof}
+%%   \paragraph{$E(\varphi,\lambda)\cap E(\varphi,\lambda')\supset\Set{\zzero_V}$.}
+%%   $\varphi$は線形変換であるので,
+%%   $\varphi(\zzero_V)=\zzer_V=\lambda\zzerp_V=\lambda'\zzero_V$.
+
+%%   \paragraph{$E(\varphi,\lambda)\cap E(\varphi,\lambda')\subset\Set{\zzero_V}$.}
+%%   $\xxx\in E(\varphi,\lambda)\cap E(\varphi,\lambda')$とする.
+%%   $\xxx\in E(\varphi,\lambda)$であるので$\varphi(\xx)=\lambda\xx$.
+%%   $\xxx\in E(\varphi,\lambda')$であるので$\varphi(\xx)=\lambda'\xx$.
+%%   よって,
+%%   \begin{align*}
+%%     \lambda\xx&=\lambda'\xx,\\
+%%     \lambda\xx-\lambda'\xx&=\zzero_V,\\
+%%     (\lambda-\lambda')\xx&=\zzero_V.
+%%   \end{align*}
+%%   $\lambda-\lambda'\neq 0$であるので,
+%%   $(\lambda-\lambda')^{-1}$を両辺にかけると,
+%%   \begin{align*}
+%%     \xx&=(\lambda-\lambda')^{-1}\zzero_V=\zzero V.
+%%   \end{align*}
+%% \end{proof}
+
+\begin{cor}
+$\varphi$を$V$上の線形変換とする
+  $\lambda_1,\ldots,\lambda_l$を相異なる$\varphi$の固有値とする.
+  \begin{align*}
+    V'=E(\varphi,\lambda_1)+\cdots+E(\varphi,\lambda_l)\subset V
+  \end{align*}
+  とする. $V'$は
+  \begin{align*}
+    V'=E(\varphi,\lambda_1)\oplus\cdots\oplus E(\varphi,\lambda_l)
+  \end{align*}
+  と内部直和に分解する.
+\end{cor}
+
+\begin{lemma}
+  \label{lem:basis2diagral}
+  $\varphi$を$V$上の$K$-線形変換とする.
+  $(\aaa_1,\ldots,\aaa_n)$の$V$の基底とする.
+  $\aaa_i$は$\varphi$の固有値$\lambda_i$に属する固有ベクトルであるとする.
+  このとき,
+  $\varphi$
+  の$(\aaa_1,\ldots,\aaa_n)$に関する表現行列は
+  \begin{align*}
+    \begin{pmatrix}
+      \lambda_1&&\\
+      &\ddots&\\
+      &&\lambda_n
+    \end{pmatrix}
+  \end{align*}
+  である.
+\end{lemma}
+\begin{proof}
+  $\varphi(\aaa_i)=\lambda_i\aaa_i$であるので,
+  表現行列の定義から明らか.
+\end{proof}
+
+
+\begin{lemma}
+  \label{lem:diagral2basis}
+  $\varphi$を$V$上の$K$-線形変換とする.
+  $(\aaa_1,\ldots,\aaa_n)$の$V$の基底とする.
+  $\varphi$
+  の$(\aaa_1,\ldots,\aaa_n)$に関する表現行列が
+  \begin{align*}
+    \begin{pmatrix}
+      \lambda_1&&\\
+      &\ddots&\\
+      &&\lambda_n
+    \end{pmatrix}
+  \end{align*}
+  であるとする.
+  このとき,
+  $\aaa_i$は$\varphi$の固有値$\lambda_i$に属する固有ベクトルである.
+\end{lemma}
+\begin{proof}
+  表現行列の定義から,
+  $\varphi(\aaa_i)=\lambda_i\aaa_i$である
+\end{proof}
+
+\begin{definition}
+  $\varphi$を$V$上の$K$-線形変換とする.
+  ある基底
+  $(\aaa_1,\ldots,\aaa_n)$に関する
+  $\varphi$の表現行列が対角行列になるとき,
+  $\varphi$は対角化可能であるという.
+\end{definition}
+
+
+\begin{prop}
+  $\varphi$を$V$上の$K$-線形変換とする.
+  $\lambda_1,\ldots,\lambda_l$が
+  $\varphi$の相異なる固有値の全てであるとする.
+  このとき, 以下は同値:
+  \begin{enumerate}
+  \item
+    \label{thm:diagonalizable:cond:1}
+    $\varphi$は対角化可能.
+  \item
+    \label{thm:diagonalizable:cond:2}
+    $\dim_K(V)=\sum_{i=1}^{l}\dim_K(E(\varphi,\lambda_i))$.
+  \item
+    \label{thm:diagonalizable:cond:3}
+    $V=E(\varphi,\lambda_1)+\cdots +E(\varphi,\lambda_l)$.
+  \item
+    \label{thm:diagonalizable:cond:4}
+    $V=E(\varphi,\lambda_1)\oplus \cdots \oplus E(\varphi,\lambda_l)$.
+  \end{enumerate}
+\end{prop}
+\begin{proof}
+  \paragraph{\zcref{thm:diagonalizable:cond:4}$\implies$\zcref{thm:diagonalizable:cond:3}}
+  直和の定義から明白.
+  \paragraph{\zcref{thm:diagonalizable:cond:3}$\implies$\zcref{thm:diagonalizable:cond:4}}
+  $V'=E(\varphi,\lambda_1)+\cdots+E(\varphi,\lambda_l)$
+  とおくと,
+  $V'=E(\varphi,\lambda_1)\oplus\cdots\oplus E(\varphi,\lambda_l)$と内部直積に分解している.
+  仮定より$V=V'$
+  であるので,
+  $V$が
+  $V=E(\varphi,\lambda_1)\oplus\cdots\oplus E(\varphi,\lambda_l)$と内部直積に分解している.
+  
+  \paragraph{\zcref{thm:diagonalizable:cond:2}$\implies$\zcref{thm:diagonalizable:cond:4}}
+  $V'=E(\varphi,\lambda_1)+\cdots+E(\varphi,\lambda_l)$
+  とおくと,
+  $V'=E(\varphi,\lambda_1)\oplus\cdots\oplus E(\varphi,\lambda_l)$と内部直積に分解している.
+  $V'\subset V$であるが, 仮定より$\dim_K(V')=\dim_K(V)$であるので,
+  \zcref{lem:subspace:dimequality_setequality}より,
+  $V'=V$.
+  よって,
+  $V$は
+  $V=E(\varphi,\lambda_1)\oplus\cdots\oplus E(\varphi,\lambda_l)$と内部直積に分解している.
+
+  \paragraph{\zcref{thm:diagonalizable:cond:4}$\implies$\zcref{thm:diagonalizable:cond:1}}
+  $E(\varphi,\lambda_i)$の基底を$(\aaa_{1}^{(i)},\ldots,\aaa_{d_i}^{(i)})$
+  とすると, これらを集めた
+  \begin{align*}
+(\aaa_{1}^{(1)},\ldots,\aaa_{d_1}^{1};\ldots;\aaa_{1}^{(l)},\ldots,\aaa_{d_l}^{(l)})
+  \end{align*}
+  は$V$の基底である.
+  したがって,
+  \zcref{lem:basis2diagral}より$A$は対角化可能.
+  
+  \paragraph{\zcref{thm:diagonalizable:cond:1}$\implies$\zcref{thm:diagonalizable:cond:2}}
+  基底$(\aaa_1,\ldots,\aaa_n)$に関する$\varphi$の表現行列が対角行列であるとする.
+  \zcref{lem:diagral2basis}
+  より,
+  各$\aaa_i$は$A$の固有ベクトルである.
+  したがって,
+  \begin{align*}
+    \sum_{i=1}^{l}\dim_K(E(\varphi,\lambda_i)) \geq n
+  \end{align*}
+  である.
+  一方, $E(\varphi,\lambda_i)$は$V$の部分空間であるから,
+  \begin{align*}
+    \sum_{i=1}^{l}\dim_K(E(\varphi,\lambda_i)) \leq n
+  \end{align*}
+  である.
+  したがって,
+  \begin{align*}
+    \sum_{i=1}^{l}\dim_K(E(\varphi,\lambda_i))= n=\dim_K(V).
+  \end{align*}
+  
+ 
+  
+
+\end{proof}
+
+
+\section{行列の固有値と対角化}
+
+$n$次正方行列$A$に対し,
+\begin{align*}
+  \varphi_A\colon K^n&\to K^n\\
+  \xxx&\mapsto A\xxx
+\end{align*}
+という線形変換を考える.
+$\varphi_A$の固有値を$A$の固有値と呼ぶ.
+$\varphi_A$の固有空間$E(\varphi_A,\lambda)$を$A$の固有空間と呼び,
+$E(A,\lambda)$で表す.
+$\varphi_A$の固有ベクトルを$A$の固有ベクトルと呼ぶ.
+$\varphi_A$が対角化可能であるとき,
+$A$は対角化可能であると呼ぶ.
+
+\begin{remark}
+  $n$次正方行列$A$が対角化可能であることと,
+  $P^{-1}AP$が対角行列となる
+  正則行列$P$が存在することは同値である.
+  対角化可能な行列$A$に対し,
+  正則行列$P$と対角行列$P^{-1}AP$を1組与えることを,
+  $A$を対角化するという.
+\end{remark}
+
+\section{正方行列の対角化の方法}
+
+$n$次正方行列$A$に対し,
+以下は同値である:
+\begin{enumerate}
+\item $\lambda$が$A$の固有値である.
+\item $\Ker(\lambda E_n-A)\supsetneqq \Set{\zzero_n}$.
+\item $\Set{\xxx\in K^n|(\lambda E_n-A)\xxx=\zzero_n}\supsetneqq \Set{\zzero_n}$.
+\item $\lambda$は$\det(\lambda E_n -A)=0$を満たす.
+\end{enumerate}
+与えられた正方行列$A$に対し,
+$A$の固有値を求めるには,
+$x$に関する方程式
+\begin{align*}
+  \det(xE-A)=0
+\end{align*}
+を解けばよい.
+\begin{definition}
+$x$に関する多項式
+\begin{align*}
+  \det(xE_n-A)
+\end{align*}
+を$A$の固有多項式と呼ぶ.
+\end{definition}
+
+\begin{example}
+  \begin{align*}
+    A=\begin{pmatrix}0&1\\0&0\end{pmatrix}
+  \end{align*}
+  とする. $A$の固有多項式は,
+  \begin{align*}
+    \det(xE_2-A)=\det(\begin{pmatrix}x&-1\\0&x\end{pmatrix})=x^2
+  \end{align*}
+  である.
+  したがって,
+  $A$の固有値は$x^2=0$の解.
+  よって固有値は$0$のみ.
+\end{example}
+
+
+\begin{example}
+  \begin{align*}
+    B=\begin{pmatrix}1&1\\1&1\end{pmatrix}
+  \end{align*}
+  とする. $B$の固有多項式は,
+  \begin{align*}
+    \det(xE_2-B)=\det(\begin{pmatrix}x-1&-1\\-1&x-1\end{pmatrix})=(x-1)^2-(-1)^2=x^2-2x=x(x-2)
+  \end{align*}
+  である.
+  したがって,
+  $B$の固有値は$x(x-2)=0$の解.
+  よって固有値は$0$と$2$.
+\end{example}
+
+
+各固有値$\lambda$に対して固有空間は
+\begin{align*}
+  \Set{\xx\in K^n|(\lambda E_n - A)\xxx=\zzero_n}
+\end{align*}
+であるので,
+$\xxx$に関する方程式
+\begin{align*}
+  (\lambda E_n - A)\xxx=\zzero_n
+\end{align*}
+を解けばよい.
+
+\begin{example}
+  \begin{align*}
+    A=\begin{pmatrix}0&1\\0&0\end{pmatrix}
+  \end{align*}
+  とする. $A$の固有値は$0$のみであった.
+  $E(A,0)$を求める.
+  \begin{align*}
+    \begin{pmatrix}0&1\\0&0\end{pmatrix}
+      \begin{pmatrix}x_1\\x_2\end{pmatrix}
+        =
+        \begin{pmatrix}0\\0\end{pmatrix}
+  \end{align*}
+  を解けば良い.
+  この方程式は成分を比較すると
+  \begin{align*}
+    \begin{cases}
+      x_2=0\\
+      0=0
+    \end{cases}
+  \end{align*}
+  となる.
+  したがって,
+  \begin{align*}
+    E(A,0)=\Set{\begin{pmatrix}t\\\end{pmatrix}|t\in K}
+  \end{align*}
+  である. たとえば,
+  \begin{align*}
+    (\begin{pmatrix}1\\0\end{pmatrix})
+  \end{align*}
+  は$E(A,0)$の基底である.
+  よって$\dim_K(E(A,0))=1$である.
+\end{example}
+
+
+\begin{example}
+  \begin{align*}
+    B=\begin{pmatrix}1&1\\1&1\end{pmatrix}
+  \end{align*}
+  とする. $B$の固有値は$0$と$2$であった.
+
+  まずは固有値$\lambda=0$の固有空間を求める.
+  \begin{align*}
+    \lambda E_2-A=0E_2-A=
+    \begin{pmatrix}-1&-1\\-1&-1\end{pmatrix}
+  \end{align*}
+  であるので, 考えるべき方程式は,
+  \begin{align*}
+    \begin{pmatrix}-1&-1\\-1&-1\end{pmatrix}
+      \begin{pmatrix}x_1\\x_2\end{pmatrix}
+        =
+        \begin{pmatrix}0\\0\end{pmatrix}
+  \end{align*}
+  である.
+  行基本変形で,
+  \begin{align*}
+    \begin{pmatrix}1&1\\0&0\end{pmatrix}
+      \begin{pmatrix}x_1\\x_2\end{pmatrix}
+        =
+        \begin{pmatrix}0\\0\end{pmatrix}
+  \end{align*}
+  と変形できるが, これは,
+  \begin{align*}
+    \begin{cases}
+      x_1+x_2=0\\
+      0=0
+    \end{cases}
+  \end{align*}
+  である.
+  $x_2=t$とおくと$x_1=-t$であるので,
+  \begin{align*}
+    E(B,0)=\Set{\begin{pmatrix}-t\\t\end{pmatrix}|t\in K}
+  \end{align*}
+  である. たとえば,
+  \begin{align*}
+    (\begin{pmatrix}-1\\1\end{pmatrix})
+  \end{align*}
+  は$E(B,0)$の基底である.  
+  よって$\dim_K(E(B,0))=1$である. 
+
+  まずは固有値$\lambda=2$の固有空間を求める.
+  \begin{align*}
+    \lambda E_2-A=2E_2-A=
+    \begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+  \end{align*}
+  であるので, 考えるべき方程式は,
+  \begin{align*}
+    \begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+      \begin{pmatrix}x_1\\x_2\end{pmatrix}
+        =
+        \begin{pmatrix}0\\0\end{pmatrix}
+  \end{align*}
+  である.
+  行基本変形で,
+  \begin{align*}
+    \begin{pmatrix}1&-1\\0&0\end{pmatrix}
+      \begin{pmatrix}x_1\\x_2\end{pmatrix}
+        =
+        \begin{pmatrix}0\\0\end{pmatrix}
+  \end{align*}
+  と変形できるが, これは,
+  \begin{align*}
+    \begin{cases}
+      x_1-x_2=0\\
+      0=0
+    \end{cases}
+  \end{align*}
+  である.
+  $x_2=t$とおくと$x_1=t$であるので,
+  \begin{align*}
+    E(B,2)=\Set{\begin{pmatrix}t\\t\end{pmatrix}|t\in K}
+  \end{align*}
+  である. たとえば,
+  \begin{align*}
+    (\begin{pmatrix}1\\1\end{pmatrix})
+  \end{align*}
+  は$E(B,2)$の基底である.  
+  よって$\dim_K(E(B,2))=1$である. 
+\end{example}
+
+対角化可能かどうかは,
+求めた固有空間の次元を足して,
+行列のサイズ(列の総数)に一致するか調べることでわかる.
+\begin{example}
+  \begin{align*}
+    A=\begin{pmatrix}0&1\\0&0\end{pmatrix}
+  \end{align*}
+  とする. $A$の固有値は$0$のみであり,
+  $\dim_K(E(A,0))=1$である.
+  これは, 行列のサイズ$2$よりも小さいので,
+  $A$は対角化できない.
+\end{example}
+
+
+\begin{example}
+  \begin{align*}
+    B=\begin{pmatrix}1&1\\1&1\end{pmatrix}
+  \end{align*}
+  とする. $B$の固有値は$0$と$2$であり,
+  $\dim_K(E(B,0))=1$, $\dim_K(E(B,2))=1$である.
+  $\dim_K(E(B,0))=1+\dim_K(E(B,2))=2$は,
+  $B$のサイズ$2$と一致しているので,
+  $B$は対角化可能である.
+\end{example}
+
+対角化可能な場合は,
+それぞれの固有空間の基底をならべて$P$を作ればよい.
+
+\begin{example}
+\begin{align*}
+  B=\begin{pmatrix}1&1\\1&1\end{pmatrix}
+\end{align*}
+とする. $B$の固有値は$0$と$2$であり,
+  \begin{align*}
+    (\begin{pmatrix}-1\\1\end{pmatrix})
+  \end{align*}
+  は$E(B,0)$の基底,
+  \begin{align*}
+    (\begin{pmatrix}1\\1\end{pmatrix})
+  \end{align*}
+  は$E(B,2)$の基底であった.
+  そこで, これらを並べて
+  \begin{align*}
+    P=\begin{pmatrix}-1&1\\1&1\end{pmatrix}
+  \end{align*}
+  とすると, $P$は正則で,
+  \begin{align*}
+    P^{-1}=-\frac{1}{2}\begin{pmatrix}1&-1\\-1&-1\end{pmatrix}
+  \end{align*}
+  であり,
+  \begin{align*}
+    P^{-1}BP=\begin{pmatrix}0&0\\0&1\end{pmatrix}
+  \end{align*}
+  である.
+\end{example}
+
+
+\chapter{内積空間}
+今後, 体としては, $\RR$のみを考える.
+つまり, 実ベクトル空間($\RR$-ベクトル空間) のみを考える.
+
+$x\in \RR$に対し,
+\begin{align*}
+  |x| =
+  \begin{cases}
+    x &(x\geq 0)\\
+    -x &(x< 0)
+  \end{cases}
+\end{align*}
+とおき, $|x|$を$x$の絶対値と呼んだ.
+次が成り立つ:
+\begin{enumerate}
+  \item $x\implies |x|\geq 0$.
+  \item $|x|=0\iff x=0$.
+  \item $x,y\in\RR\implies |x+y|\leq |x|+|y|$.
+\end{enumerate}
+
+\section{実内積空間の定義と例}
+\begin{definition}
+  $V$を$\RR$-ベクトル空間とする.
+  $\aaa,\bbb\in V$に対して,
+  $\Braket{\aaa,\bbb}$という実数が定まっていて,
+  以下の条件を満たすとき,
+  $V$は内積空間であると言い,
+  $\Braket{\aaa,\bbb}$を
+  $\aaa,\bbb\in V$の内積と呼ぶ.
+  また$\Braket{\bullet,\bullet}$を$V$上の内積と呼ぶ:
+  \begin{enumerate}
+  \item
+    \label{def:inner:item:1}
+    $\aaa,\bbb\in V$, $\alpha\in \RR\implies \Braket{\alpha\aaa,\bbb}=\alpha\Braket{\aaa,\bbb}$.
+  \item
+    \label{def:inner:item:2}
+    $\aaa,\aaa',\bbb\in V$, $\alpha\in \RR\implies \Braket{\aaa+\aaa',\bbb}=\Braket{\aaa,\bbb}+\Braket{\aaa',\bbb}$.
+  \item
+    \label{def:inner:item:3}
+    $\aaa,\bbb\in V\implies \Braket{\aaa,\bbb}=\Braket{\bbb,\aaa}$.
+  \item
+    \label{def:inner:item:4}
+    $\aaa\in V\implies \Braket{\aaa,\aaa}\geq 0$.
+  \item
+    \label{def:inner:item:5}
+    $\Braket{\aaa,\aaa}=0\iff \aaa=\zzero_V$.
+  \end{enumerate}
+\end{definition}
+\begin{example}
+  $\RR^n$を考える.
+  \begin{align*}
+    \aaa=\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix},
+    \bbb=\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix}\in \RR^n
+  \end{align*}
+  に対し,
+  \begin{align*}
+    \Braket{\aaa,\bbb}=a_1b_1+\cdots+a_nb_n
+  \end{align*}
+  とおくと, 内積空間.
+
+  $\RR^n$上のこの内積のことを,
+  標準内積とかユークリッド内積と呼ぶ.
+  ユークリッド内積を考えた内積空間$\RR^n$のことを,
+  ユークリッド空間と呼ぶ
+\end{example}
+\begin{proof}\end{proof}
+
+\begin{example}
+  $\RR^n$を考える.
+  $w_1,\ldots,w_n>0$を固定する.
+  \begin{align*}
+    \aaa=\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix},
+    \bbb=\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix}\in \RR^n
+  \end{align*}
+  に対し,
+  \begin{align*}
+    \Braket{\aaa,\bbb}=w_1a_1b_1+\cdots+w_na_nb_n
+  \end{align*}
+  とおくと, 内積空間.
+\end{example}
+\begin{proof}\end{proof}
+
+\begin{example}
+  $V$を$\RR$から$\RR$への多項式関数を集めた集合とする.
+  $V$は$\RR$-ベクトル空間である.
+  $f,g\in V$に対し,
+  \begin{align*}
+    \Braket{f,g}=\int_{0}^{1}f(x)g(x)\,dx
+  \end{align*}
+  とおくと, $V$上の内積.
+\end{example}
+\begin{proof}\end{proof}
+
+以下$\Braket{\bullet,\bullet}$を$V$上の内積とする.
+条件\zcref{def:inner:item:1,def:inner:item:2,def:inner:item:3,def:inner:item:4,def:inner:item:5}から導ける理論を構築することが目標である.
+
+
+\begin{prop}
+  $\aaa,\bbb,\bbb'\in V$, $\alpha\in \RR$とする.
+  このとき, 以下が成り立つ:
+  \begin{enumerate}
+   \item $\Braket{\aaa,\bbb+\bbb'}=\Braket{\aaa,\bbb}+\Braket{\aaa,\bbb'}$.
+   \item $\Braket{\aaa,\alpha\bbb}=\alpha\Braket{\aaa,\bbb}$.
+  \end{enumerate}
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{prop}
+  $\aaa\in V$に対し, $\Braket{\zzero_V,\aaa}=\Braket{\aaa,\zzero_V}=0$.
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{definition}
+  $\aaa,\bbb\in V$, $\aaa\neq\zzero_V\neq \bbb$とする.
+  \begin{align*}
+    \Braket{\aaa,\bbb}=0
+  \end{align*}
+  をみたすとき,
+  $\aaa$と$\bbb$は直交するという.
+\end{definition}
+
+\begin{prop}
+  \label{lem:orthogonalize:pair}
+  $\aaa,\bbb\in V$とし, $\bbb\neq\zzero_V$とする.
+  このとき,
+  \begin{align*}
+    \alpha=\frac{\Braket{\aaa,\bbb}}{\Braket{\bbb,\bbb}}
+  \end{align*}
+  とし,
+  \begin{align*}
+    \aaa'=\aaa-\alpha\bbb
+  \end{align*}
+  とおくと,
+  \begin{align*}
+    \Braket{\aaa',\bbb}=0.
+  \end{align*}  
+\end{prop}
+\begin{proof}
+  \begin{align*}
+    \Braket{\aaa',\bbb}
+    &=\Braket{\aaa-\alpha\bbb,\bbb}\\
+    &=\Braket{\aaa,\bbb}-\alpha\Braket{\bbb,\bbb}\\
+    &=\Braket{\aaa,\bbb}-\frac{\Braket{\aaa,\bbb}}{\Braket{\bbb,\bbb}}\Braket{\bbb,\bbb}\\
+    &=\Braket{\aaa,\bbb}-\Braket{\aaa,\bbb}\\
+    &=0.
+  \end{align*}
+\end{proof}
+\begin{lemma}[直交化]
+  $\bbb_1,\ldots,\bbb_l\in V$は互いに直交しているとする.
+  $\aaa\in V$とする.
+  \begin{align*}
+    \alpha_i=\frac{\Braket{\aaa,\bbb_i}}{\Braket{\bbb_i,\bbb_i}}
+  \end{align*}
+  とし,
+  \begin{align*}
+    \aaa'=\aaa-(\alpha_1\bbb_1+\cdots+\alpha_l\bbb_l)
+  \end{align*}
+  とする.
+  このとき,
+  \begin{align*}
+    i\in \Set{1,\ldots,n}\implies \Braket{\aaa,\bbb_i}=0.
+  \end{align*}
+\end{lemma}
+\begin{proof}\end{proof}
+
+
+\section{内積から決まるノルム}
+\begin{definition}
+  $\aaa\in V$に対し,
+  \begin{align*}
+    \|\aaa\| = \sqrt{\Braket{\aaa,\aaa}}
+  \end{align*}
+  とおき,
+  $\aaa$のノルム(長さ)と呼ぶ.
+  $\|\bullet\|$を$V$上の内積$\Braket{\bullet,\bullet}$から定まるノルムと呼ぶ.
+\end{definition}
+\begin{prop}[コーシー=シュワルツの不等式]
+  \label{thm:csineq}
+  $\aaa,\bbb\in V\implies |\Braket{\aaa,\bbb}|\leq \|\aaa\|\cdot\|\bbb\|$.
+\end{prop}
+\begin{proof}
+  \paragraph{$\bbb=\zzero_V$のとき.}
+  このとき, $|\Braket{\aaa,\bbb}|=|\Braket{\aaa,\zzero_V}|=0$である.
+  また, $\|\bbb\|=\sqrt{\Braket{\bbb,\bbb}}=\sqrt{\Braket{\zzero,\zzero}}=0$であるので,
+  $\|\aaa\|\cdots \|\bbb\|=0$.
+
+  \paragraph{$\bbb\neq \zzero_V$のとき.}
+  このとき, $\Braket{\bbb,\bbb} > 0$である.
+  \begin{align*}
+    \alpha=\frac{\Braket{\aaa,\bbb}}{\Braket{\bbb,\bbb}}
+  \end{align*}
+  とおき,
+  \begin{align*}
+    \aaa'=\aaa-\alpha\bbb
+  \end{align*}
+  とおく.
+  このとき,
+  \zcref{lem:orthogonalize:pair}より,
+  $\Braket{\aaa',\bbb}=0$
+  である.
+  また,
+  \begin{align*}
+    \Braket{\aaa',\aaa}
+    &=\Braket{\aaa-\alpha\bbb,\aaa}\\
+    &=\Braket{\aaa,\aaa}-\alpha\braket{\bbb,\aaa}\\
+    &=\Braket{\aaa,\aaa}-\frac{\braket{\bbb,\aaa}}{\braket{\bbb,\bbb}}\braket{\bbb,\aaa}\\    
+    &=\|\aaa\|^2-\frac{\braket{\bbb,\aaa}^2}{\|\bbb\|^2}.
+  \end{align*}
+  したがって,
+  \begin{align*}
+    \Braket{\aaa',\aaa'}
+    &=\Braket{\aaa',\aaa-\alpha\bbb}\\
+    &=\Braket{\aaa',\aaa}-\alpha\braket{\aaa',\bbb}\\
+    &=\Braket{\aaa',\aaa}\\
+    &=\Braket{\aaa',\aaa}\\
+    &=\|\aaa\|^2-\frac{\braket{\bbb,\aaa}^2}{\|\bbb\|^2}.
+  \end{align*}
+  一方, $\Braket{\aaa',\aaa'}\geq 0$であるので,
+  \begin{align*}
+    \|\aaa\|^2-\frac{\braket{\bbb,\aaa}^2}{\|\bbb\|^2}&\geq 0\\
+    \|\aaa\|^2\|\bbb\|^2-\braket{\bbb,\aaa}^2&\geq 0\\
+    \|\aaa\|^2\|\bbb\|^2&\geq\braket{\bbb,\aaa}^2.
+  \end{align*}
+  $\|aaa\|,\|\bbb\|\geq 0$であるので,
+  \begin{align*}
+    \|\aaa\|\cdot\|\bbb\|&\geq|\braket{\bbb,\aaa}|.
+  \end{align*}
+\end{proof}
+
+\begin{remark}
+  $\aaa,\bbb\in V$とし, $\aaa\neq\zzero_V\neq\bbb$とする.
+  このとき, \zcref{thm:csineq}より,
+  \begin{align*}
+    -\|\aaa\|\cdot\|\bbb\|\leq\braket{\aaa,\bbb}\leq \|\aaa\|\cdot\|\bbb\|
+  \end{align*}
+  であるので,
+  \begin{align*}
+    -1\leq\frac{\braket{\aaa,\bbb}}{\|\aaa\|\cdot\|\bbb\|}\leq 1
+  \end{align*}
+  である.
+  よって,
+  \begin{align*}
+   \cos(\theta)=\frac{\braket{\aaa,\bbb}}{\|\aaa\|\cdot\|\bbb\|}
+  \end{align*}
+  をみたす$\theta$がある.
+  この$\theta$を$\aaa$と$\bbb$のなす角(の大きさ)と呼ぶ.
+  定義から,
+  \begin{align*}
+    \braket{\aaa,\bbb}=
+   \|\aaa\|\cdot\|\bbb\|\cos(\theta)
+  \end{align*}
+  である.
+  
+  
+\end{remark}
+\begin{prop}
+  $\|\bullet\|$は以下を満たす:
+  \begin{enumerate}
+  \item
+    \label{def:norm:item:posi}
+    $\aaa\in V\implies \|\aaa\|\geq 0$.
+  \item
+    \label{def:norm:item:definit}
+    $\|\aaa\|\iff\aaa=\zzero_V$.
+  \item
+    \label{def:norm:item:scalar}
+    $\alpha\in \RR$, $\aaa\in V\implies \|\alpha \aaa\|=|\alpha|\|\aaa\|$.
+  \item
+    \label{def:norm:item:triangle}
+    $\aaa,\bbb\in V\implies \|\aaa+\bbb\|\leq \|\aaa\|+\|\bbb\|$.
+  \end{enumerate}
+\end{prop}
+\begin{proof}
+  \zcref{def:norm:item:posi,def:norm:item:definit}は
+  内積の定義からすぐわかる.
+
+  \begin{align*}
+    \|\alpha\aaa\|=\sqrt{\Braket{\alpha\aaa,\alpha\aaa}}
+    &=\sqrt{\alpha\Braket{\aaa,\alpha\aaa}}\\
+    &=\sqrt{\alpha^2\Braket{\aaa,\aaa}}\\
+    &=\sqrt{\alpha^2}\sqrt{\Braket{\aaa,\aaa}}\\
+    &=|\alpha|\sqrt{\Braket{\aaa,\aaa}}\\
+    &=|\alpha|\|\aaa\|
+  \end{align*}
+  であるので,
+  \zcref{def:norm:item:scalar}が成り立つ.
+
+  \zcref{def:norm:item:triangle}を,
+  \zcref{thm:csineq}を使って示す.
+  \begin{align*}
+    \|\aaa+\bbb\|^2\leq (\|\aaa\|+\|\bbb\|)^2
+  \end{align*}
+  を示す.
+  そのために,
+  \begin{align*}
+    D=(\|\aaa\|+\|\bbb\|)^2-\|\aaa+\bbb\|^2
+  \end{align*}
+  とおき, $D\geq 0$を示す.
+  \begin{align*}
+    (\|\aaa\|+\|\bbb\|)^2&=\|\aaa\|^2+\|\bbb\|^2+2\|\aaa\|\cdot\|\bbb\|\\
+    \|\aaa+\bbb\|^2&=\Braket{\aaa+\bbb,\aaa+\bbb}=\Braket{\aaa,\aaa}+\Braket{\bbb,\bbb}+2\Braket{\aaa,\bbb}
+  \end{align*}
+  であるので,
+  \begin{align*}
+    D=2(\|\aaa\|\cdot\|\bbb\|-\Braket{\aaa,\bbb}).
+  \end{align*}
+  \zcref{thm:csineq}より,
+  $D\leq 0$.  
+\end{proof}
+
+\begin{remark}
+  \zcref{def:norm:item:triangle}
+  は三角不等式と呼ばれる.
+\end{remark}
+
+\begin{definition}
+  $\|\aaa\|=1$である$\aaa\in V$を単位ベクトルと呼ぶ>
+\end{definition}
+
+\begin{example}
+$\RR^3$上の標準内積を考える.
+  \begin{align*}
+    \aaa&=
+    \begin{pmatrix}
+      1\\0\\0
+    \end{pmatrix},&
+    \bbb&=
+    \begin{pmatrix}
+      0\\1\\1
+    \end{pmatrix},&
+    \bar\bbb&=
+    \frac{1}{\sqrt{2}}
+    \begin{pmatrix}
+      0\\1\\1
+    \end{pmatrix}
+  \end{align*}
+  とおく.
+  このとき,
+  $\|\aaa\|=1$, $\|\bbb\|=\sqrt{2}$, $\|\bar\bbb\|=1$
+  であるので,
+  $\aaa$, $\bar\bbb$は単位ベクトルであるが,
+  $\bbb$は単位ベクトルでない.  
+\end{example}
+
+\begin{prop}[正規化]
+  $\aaa\in V$とし,
+  $\zzero_V\neq \aaa$とする.
+  このとき,
+  \begin{align*}
+    \bar\aaa=
+    \frac{1}{\|\aaa\|}\aaa
+  \end{align*}
+  とおくと,
+  $\bar\aaa$は単位ベクトル.
+\end{prop}
+\begin{proof}\end{proof}
+
+
+\section{正規直交基底}
+\begin{definition}
+  $\eee_1,\ldots,\eee_n\in V$
+  とする.
+  以下の条件をみたすとき,
+  $(\eee_1,\ldots,\eee_n)$は$V$の正規直交基底であるという:
+  \begin{enumerate}
+    \item $(\eee_1,\ldots,\eee_n)$は$V$の基底である.
+    \item
+      \label{def:orthonormal:item:ortho}
+      $i\neq j\implies \Braket{\eee_i,\eee_j}=0$.
+    \item
+      \label{def:orthonormal:item:normal}
+      $i\in\Set{1,\ldots,n}\implies \|\eee_i\|=1$.
+  \end{enumerate}
+\end{definition}
+\begin{remark}
+  \zcref{def:orthonormal:item:ortho,def:orthonormal:item:normal}
+  をまとめて, クロネッカーデルタを用い,
+  \begin{align*}
+    \Braket{\eee_i,\eee_j}
+    =\delta_{i,j}
+    =\begin{cases}1&(i=j)\\0&(i\neq j)\end{cases}
+  \end{align*}
+  とすることもある.
+\end{remark}
+
+\begin{prop}[グラム=シュミットの直交化法]
+  \label{thm:gsorthogonal}
+  $(\aaa_1,\ldots,\aaa_n)$を$V$の基底とする.
+  \begin{align*}
+    \aaa_1'&=\aaa_1&
+    \bar\aaa_1&=\frac{1}{\|\aaa'_1\|}\aaa'_1    
+  \end{align*}
+  とおく.
+  また,
+  $k\in \Set{2,3,\ldots,n}$に対し,
+  \begin{align*}
+    \aaa'_k&=\aaa_k-\sum_{i=1}^{k-1}\Braket{\aaa_k,\bar\aaa_i}\bar\aaa_i&
+    \bar\aaa_k&=\frac{1}{\|\aaa'_k\|}\aaa'_k    
+  \end{align*}
+  とおく.
+  このとき,
+  $(\bar\aaa_1,\ldots,\bar\aaa_n)$は$V$の正規直交基底とする.
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{lemma}
+  $(\eee_1,\ldots,\eee_n)$を$V$の正規直交基底とする.
+  $\aaa=\alpha_1\eee_1+\cdots+\alpha_n\eee_n$とすると,
+  $\Braket{\aaa,\eee_i}=\alpha_i$
+\end{lemma}
+\begin{proof}\end{proof}
+
+\begin{cor}
+  $(\eee_1,\ldots,\eee_n)$を$V$の正規直交基底とする.
+  $\aaa,\bbb\in V$が,
+  すべての$i$に対し, $\Braket{\aaa,\eee_i}=\Braket{\bbb,\eee_i}$を満たしているとする.
+  このとき, $\aaa=\bbb$.
+\end{cor}
+\begin{proof}\end{proof}
+
+\begin{cor}
+  $(\eee_1,\ldots,\eee_n)$を$V$の正規直交基底とする.
+  $\aaa\in V$に対し,
+  $\aaa=\sum_{i=1}^{n}\braket{\aaa,\eee_i}\eee_i$.
+\end{cor}
+\begin{proof}\end{proof}
+
+
+
+\begin{example}[グラムシュミットの直交化法の標準内積での計算例]
+  $\Braket{\bullet,\bullet}$を
+  $\RR^3$上の標準内積とする.
+  \begin{align*}
+    \aaa_1&=\begin{pmatrix}1\\1\\0\end{pmatrix} &
+    \aaa_2&=\begin{pmatrix}0\\1\\1\end{pmatrix} &
+    \aaa_3&=\begin{pmatrix}1\\0\\1\end{pmatrix} 
+  \end{align*}
+  とすると$(\aaa_1,\aaa_2,\aaa_3,\aaa_4)$は$\RR^4$の基底である.
+  $\aaa_1\|=\sqrt{2}$であるので,
+  \begin{align*}
+    \overline{\aaa_1}&=\frac{1}{\sqrt{2}}\aaa=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\1\\0\end{pmatrix}
+  \end{align*}
+  とおく.
+  \begin{align*}
+    \Braket{\overline{\aaa_1},\aaa_2}&=\frac{1}{\sqrt{2}}
+  \end{align*}
+  であるので,
+  \begin{align*}
+    \aaa'_2
+    &=\aaa_2-\frac{1}{\sqrt{2}}\overline{\aaa_1}\\
+    &=\begin{pmatrix}0\\1\\1\end{pmatrix}-\frac{1}{\sqrt{2}}\frac{1}{\sqrt{2}}\begin{pmatrix}1\\1\\0\end{pmatrix}\\
+    &=\frac{1}{2}\begin{pmatrix}-1\\1\\2\end{pmatrix}
+  \end{align*}
+  とおく.
+  \begin{align*}
+    \|\aaa'_2\|
+        &=\frac{1}{2}\sqrt{6}
+        =\frac{\sqrt{6}}{2}
+  \end{align*}
+  であるので,
+  \begin{align*}
+    \overline{\aaa_2}&=\frac{1}{\|\aaa'_2\|}\aaa'_2
+    =\frac{2}{\sqrt{6}}
+    \frac{1}{2}\begin{pmatrix}-1\\1\\2\end{pmatrix}    
+=\frac{1}{\sqrt{6}}\begin{pmatrix}-1\\1\\2\end{pmatrix}    
+  \end{align*}
+  とおく.
+  \begin{align*}
+    \Braket{\aaa_3,\overline{\aaa_1}}
+    &=\frac{1}{\sqrt{2}}\\
+    \Braket{\aaa_3,\overline{\aaa_2}}
+    &=\frac{1}{\sqrt{6}}
+  \end{align*}
+  であるので,
+  \begin{align*}
+    \aaa'_3
+    &=\aaa_3-\frac{1}{\sqrt{2}}\overline{\aaa_1}-\frac{1}{\sqrt{6}}\overline{\aaa_2}\\
+    &=\begin{pmatrix}1\\0\\1\end{pmatrix}
+    -\frac{1}{\sqrt{2}}\frac{1}{\sqrt{2}}\begin{pmatrix}1\\1\\0\end{pmatrix}
+      -\frac{1}{\sqrt{6}}\frac{1}{\sqrt{6}}\begin{pmatrix}-1\\1\\2\end{pmatrix}    \\
+    &=\frac{1}{6}(\begin{pmatrix}6\\0\\6\end{pmatrix}
+    -\begin{pmatrix}3\\3\\0\end{pmatrix}
+      -\begin{pmatrix}-1\\1\\2\end{pmatrix})    \\
+    &=\frac{1}{6}\begin{pmatrix}4\\-4\\4\end{pmatrix}\\
+    &=\frac{2}{3}\begin{pmatrix}1\\-1\\1\end{pmatrix}
+  \end{align*}
+  とおく.
+  \begin{align*}
+    \|\aaa'_3\|=\frac{2}{3}\sqrt{3}=\frac{2}{\sqrt{3}}
+  \end{align*}
+  であるので,
+  \begin{align*}
+    \overline{\aaa_3}=\frac{1}{\|\aaa'_3\|}\aaa'_3=\frac{\sqrt{3}}{2}\frac{2}{3}\begin{pmatrix}1\\-1\\1\end{pmatrix}
+      =\frac{1}{\sqrt{3}}\begin{pmatrix}1\\-1\\1\end{pmatrix}
+  \end{align*}
+  とおく.
+  \begin{align*}
+    (\overline{\aaa_1},\overline{\aaa_2},\overline{\aaa_3})
+    &=(\frac{1}{\sqrt{2}}\begin{pmatrix}1\\1\\0\end{pmatrix},
+      \frac{1}{\sqrt{6}}\begin{pmatrix}-1\\1\\2\end{pmatrix},
+        \frac{1}{\sqrt{3}}\begin{pmatrix}1\\-1\\1\end{pmatrix})
+  \end{align*}
+  は$\RR^3$の正規直交基底である.
+\end{example}
+
+
+\chapter{直交補空間}
+$V$は$\Braket{\bullet,\bullet}$で実内積空間であるとする.
+\section{直交補空間}
+\begin{definition}
+  $W\subset V$に対し,
+  \begin{align*}
+    W^{\perp}=\Set{\aaa\in V|\bbb\in W\implies \Braket{\bbb,\aaa}=0}
+  \end{align*}
+  とおく.
+  $W^\perp$を$W$の直交補空間と呼ぶ.
+\end{definition}
+\begin{lemma}
+  \label{lem:ortho:geneq}
+  $\eee_i\in V$とし,
+  $(\eee_1,\ldots,\eee_n)$を$W$の生成系とする.
+  このとき,
+  \begin{align*}
+    W^\perp=\Set{\aaa\in V|\Braket{\eee_1,\aaa}=\cdots=\Braket{\eee_n,\aaa}=0}.
+  \end{align*}
+\end{lemma}
+\begin{proof}\end{proof}
+
+\begin{prop}
+  $W\subset V$に対し, $W^\perp$は$V$の部分空間.
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{prop}
+  $W$を$V$の部分空間とする.
+  このとき, $W^\perp\cap W=\Set{\zzero_V}$.
+\end{prop}
+\begin{proof}
+  $\aaa\in W^\perp\cap W$とする.
+  このとき,
+  $\aaa\in W^\perp$かつ$\aaa\in W$であるので,
+  $\Braket{\aaa,\aaa}=0$.
+  よって, $\aaa=\zzero_V$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:orthocomplement:directsum}
+  $V$を有限次元内積空間とし,
+  $W$を$V$の部分空間とする.
+  このとき, 以下が成り立つ:
+  \begin{enumerate}
+  \item $V=W\oplus W^\perp$.
+  \item $\dim_K(V)=\dim_K(W)+\dim_K(W^\perp)$.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  $V$の基底$(\fff_1,\ldots,\fff_m;\eee_1,\ldots,\eee_n)$を,
+  $(\fff_1,\ldots,\fff_m)$が$W$の基底となるようにとる.
+  この基底に対して,
+  \zcref{thm:gsorthogonal} (グラムシュミットの直交化法)
+  を用い正規直交基底
+  $(\bar\fff_1,\ldots,\bar\fff_m;\bar\eee_1,\ldots,\bar\eee_n)$を作る.
+  このとき, 以下が成り立つ:
+  \begin{enumerate}
+    \item $(\bar\fff_1,\ldots,\bar\fff_m;\bar\eee_1,\ldots,\bar\eee_n)$は$V$の基底.
+    \item $(\bar\fff_1,\ldots,\bar\fff_m)$は$W$の基底.
+  \end{enumerate}
+  $(\bar\eee_1,\ldots,\bar\eee_n)$を生成系とする$V$の部分空間を,
+  $U$とおく.
+  このとき,
+  $V$は
+  $V=U\oplus W$と内部直積に分解する.
+
+  $U=W^\perp$を示す.
+  $(\bar\fff_1,\ldots,\bar\fff_m;\bar\eee_1,\ldots,\bar\eee_n)$が正規直交基底であることから,
+  $\bar\eee_i\in W^\perp$である.
+  したがって,
+  \begin{align}
+    U\subset W^\perp
+    \label{eq:orthocompl:1}
+  \end{align}
+  である.
+  また,
+  \begin{align}
+    \dim_K(U)=\dim_K(V)-\dim_K(W)
+    \label{eq:orthocompl:2}
+  \end{align}
+  である.
+  一方,
+  \begin{align*}
+    \dim_K(W^\perp \cap W)=\dim_K(\Set{\zzero_V})=0
+  \end{align*}
+  であるので,
+  \begin{align*}
+    \dim_K(W^\perp)+\dim_K(W)
+    &=\dim_K(W^\perp)+\dim_K(W)-\dim_K(W^\perp\cap W)\\
+    &=\dim_K(W^\perp+W)
+    &\leq\dim_K(V)
+    \label{eq:orthocompl:3}
+  \end{align*}
+  である. したがって
+  \begin{align}
+    \dim_K(W)\leq \dim_K(V)-\dim_K(W)
+  \end{align}
+  また, \zcref{eq:orthocompl:1} より,
+  $\dim_K(U)\leq \dim_K (W^\perp)$であるので,
+  \zcref{eq:orthocompl:2,eq:orthocompl:3}と合わせて,
+  $\dim_K(U)=\dim_K(W^\perp)$.
+  したがって, \zcref{eq:orthocompl:1} より, $U=W^\perp$.
+\end{proof}
+
+\begin{remark}
+  $V$の部分空間$W$の生成系$(\eee_1,\ldots,\eee_m)$
+  が与えられたとする.
+  $W^\perp$を求めるには,
+  \zcref{lem:ortho:geneq}から
+  \begin{align*}
+    W^\perp=\Set{\xx\in V|\Braket{\eee_1,\xx}=\cdots=\Braket{\eee_n,\xx}=0}.
+  \end{align*}
+  であるので, $\xx$に関する斉次連立一次方程式
+  \begin{align*}
+    \begin{cases}
+    \Braket{\eee_1,\xx}=0\\
+    \vdots\\
+    \Braket{\eee_n,\xx}=0
+    \end{cases}
+  \end{align*}
+  を解けばよい.
+  また,
+  \zcref{thm:orthocomplement:directsum}にある様に,
+  $W$の基底を求め,
+  それを含む$V$の基底を作り,
+  \zcref{thm:gsorthogonal} (グラムシュミットの直交化法)
+  を用い正規直交基底を作ることで,
+  $W^\perp$の基底を求めるという方法もある.   
+\end{remark}
+
+\chapter{+対称行列と直交行列}
+ここでは, $\Braket{\bullet,\bullet}$は$\RR^n$上の標準内積を表すとする.
+つまり,
+\begin{align*}
+  \Braket{\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix},\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix}}
+  =a_1b_1+\cdots+a_nb_n
+\end{align*}
+とする.
+行列の積と標準内積に関して以下が成り立つ:
+\begin{lemma}
+  $A$, $B$を$n$次正方行列とし,
+  \begin{align*}
+    A&=(\aaa^{(1)}|\cdots|\aaa^{(n)})&
+    B&=(\bbb^{(1)}|\cdots|\bbb^{(n)})
+  \end{align*}
+  と列ベクトル分解されているとする.
+  このとき,
+  $\transposed{A}B$の$(i,j)$-成分は,
+  $\Braket{\aaa^{(i)},\bbb^{(j)}}$.
+\end{lemma}
+\begin{proof}\end{proof}
+\begin{lemma}
+  $\aaa,\bbb\in \RR^n$とする.
+  つまり, $\aaa$, $\bbb$は$(n,1)$行列である.
+  このとき,
+  $\Braket{\aaa,\bbb}$
+  は,
+  $\transposed{\aaa}\bbb$
+  (の$(1,1)$成分)
+  と等しい.
+\end{lemma}
+\begin{proof}\end{proof}
+
+\begin{lemma}
+  $A$を$n$次正方行列とし,,
+  $\aaa,\bbb\in \RR^n$とする.
+  このとき,
+  $\Braket{A\aaa,\bbb}=\Braket{\aaa,\transposed{A}\bbb}$.
+\end{lemma}
+\begin{proof}
+  $\Braket{A\aaa,\bbb}=\transposed{(A\aaa)}\bbb=\transposed{\aaa}\transposed{A}\bbb=\Braket{\aaa,\transposed{A}\bbb}$.
+\end{proof}
+
+\section{対称行列と直交行列}
+
+\begin{definition}
+  $A$を$n$次正方行列とする.
+  次を満たすとき, $A$を直交行列と呼ぶ:
+  \begin{align*}
+    \transposed{A} A =E_n.
+  \end{align*}
+\end{definition}
+\begin{lemma}
+  $A$が直交行列ならば, $\det(A)\in\Set{1,-1}$.
+\end{lemma}
+\begin{proof}
+  \begin{align*}
+    \det(A)^2=\det(A)\det(A)
+    =\det(\transposed{A})\det(A)
+    =\det(\transposed{A}A)
+    =\det(E_n)
+    =1.
+  \end{align*}
+\end{proof}
+
+\begin{lemma}
+  以下は同値:
+  \begin{enumerate}
+  \item
+    \label{lem:orthoanotherdef:item:ortho}
+    $A$は直交行列.
+  \item
+    \label{lem:orthoanotherdef:item:invtrans}
+    $A^{-1}=\transposed{A}$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \paragraph{\zcref{lem:orthoanotherdef:item:ortho}$\implies$\zcref{lem:orthoanotherdef:item:invtrans}}
+  $A$が直交行列とする. このとき, $\det(A)\neq 0$であるので, $A$は正則.
+  したがって, $\transposed{A}A=E_n$の両辺に右から$A^{-1}$をかけると,
+  $\transposed{A}=A^{-1}$.
+  \paragraph{\zcref{lem:orthoanotherdef:item:invtrans}$\implies$\zcref{lem:orthoanotherdef:item:ortho}}
+  $A^{-1}=\transposed{A}$の両辺に右から$A$をかけると
+  $E_n=\transposed{A}A$.
+\end{proof}
+
+\begin{prop}
+  $A$を$n$次正方行列とし,
+  $A=(\aaa^{(1)}|\cdots|\aaa^{(n)})$と列ベクトル分解されているとする.
+  このとき, 以下は同値:
+  \begin{enumerate}
+  \item $A$は直交行列である.
+  \item $\Braket{\aaa^{(i)},\aaa^{(j)}}=\delta_{i,j}$ ($\delta$はクロネッカーデルタ)
+  \item $(\aaa^{(1)},\ldots,\aaa^{(n)})$は$\RR^n$の正規直交基底.
+  \end{enumerate}
+\end{prop}
+\begin{proof}\end{proof}
+
+\begin{prop}
+  $A$, $B$を直交行列とする.
+  このとき, 以下が成り立つ:
+  \begin{enumerate}
+  \item $AB$は直交行列.
+  \item $A^{-1}$は直交行列.
+  \end{enumerate}
+\end{prop}
+\begin{proof}\end{proof}
+
+\section{対称行列}
+\begin{definition}
+  $A$を実数を成分とする行列とする.
+  次をみたすとき, $A$を対称行列と呼ぶ.
+  \begin{align*}
+    A=\transposed{A}.
+  \end{align*}
+\end{definition}
+\begin{lemma}
+  $A$を対称行列とする.
+  \begin{align*}
+    \aaa,\bbb\in \RR^n \implies \Braket{A\aaa,\bbb}=\Braket{\aaa,A\bbb},
+  \end{align*}
+\end{lemma}
+\begin{proof}
+  $\Braket{A\aaa,\bbb}=\Braket{\aaa,\transposed{A}\bbb}=\Braket{\aaa,A\bbb}$
+\end{proof}
+
+\begin{lemma}
+  \label{lemm:sym:eigen:ortho}
+  $A$を対称行列とする.
+  $\aaa,\bbb\in\RR^n$, $\lambda,\mu\in \RR$とし,
+  $A\aaa=\lambda\aaa$, $A\bbb=\mu\bbb$とする.
+  このとき,
+  \begin{align*}
+    \lambda\neq \mu \implies \Braket{\aaa,\bbb}=0.
+  \end{align*}
+\end{lemma}
+\begin{proof}
+  $A$が対称行列であるので,
+  $\Braket{A\aaa,\bbb}=\Braket{\aaa,A\bbb}$であるが,
+  \begin{align*}
+    \Braket{A\aaa,\bbb}&=\Braket(\lambda\aaa,\bbb)=\lambda\Braket(\aaa,\bbb),\\
+    \Braket{\aaa,A\bbb}&=\Braket(\aaa,\mu\bbb)=\mu\Braket(\aaa,\bbb).
+  \end{align*}
+  である. したがって
+  \begin{align*}
+    \lambda\Braket(\aaa,\bbb)&=\mu\Braket(\aaa,\bbb),\\
+    \lambda\Braket(\aaa,\bbb)-\mu\Braket(\aaa,\bbb)&=0,\\
+    (\lambda-\mu)\Braket(\aaa,\bbb)&=0.
+  \end{align*}
+  $\lambda-\mu\neq 0$であるので,
+  $\Braket(\aaa,\bbb)=0$.
+\end{proof}
+
+\begin{lemma}
+  $A$の対称行列とし,
+  $\lambda$を$A$の固有値とする.
+  このとき, $\lambda$は実数.
+\end{lemma}
+\begin{proof}
+  $a\in \CC$に対し, $\overline{a}$を$a$の複素共軛とする.
+  また,
+  \begin{align*}
+    \aaa=\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix}\in\CC^n
+  \end{align*}
+  に対し,
+  \begin{align*}
+    \overline{\aaa}=\begin{pmatrix}\overline{a_1}\\\vdots\\\overline{a_n}\end{pmatrix}\in\CC^n
+  \end{align*}
+  とおく.
+
+  $\xxx\in\CC^n$, $\lambda\in \CC$が$A\xx=\lambda\xx$を満たすとする.
+  このとき, $A$は成分が実数であるので,
+  \begin{align*}
+    \overline{A\xxx}=A\overline{\xx}
+  \end{align*}
+  である. 一方,
+  \begin{align*}
+    \overline{A\xxx}=\overline{\lambda\xx}=\overline{\lambda}\overline{\xx}
+  \end{align*}
+  である.
+  したがって,
+  \begin{align*}
+    A\overline{\xx}=\overline{\lambda}\overline{\xx}.
+  \end{align*}
+  $\aaa=A\xx,\bbb=\xx\in \CC^n$に対し,
+  $\transposed{\aaa}\overline{\bbb}$を考える.
+  \begin{align*}
+    \transposed{\aaa}\overline{\bbb}
+    &=\transposed{A\xx}\overline{\xx}\\
+    &=\transposed{\lambda\xx}\overline{\xx}\\
+    &=\lambda\transposed{\xx}\overline{\xx}
+  \end{align*}
+  であるが, 一方で, $A$が対称行列なので,
+  \begin{align*}
+    \transposed{\aaa}\overline{\bbb}
+    &=\transposed{A\xx}\overline{\xx}\\
+    &=\transposed{\xx}\transposed{A}\overline{\xx}\\
+    &=\transposed{\xx}A\overline{\xx}\\
+    &=\transposed{\xx}(\overline{\lambda}\overline{\xx})\\
+    &=\overline{\lambda}\transposed{\xx}\overline{\xx}
+  \end{align*}
+  でもあるので.
+  \begin{align*}
+    \lambda\transposed{\xx}\overline{\xx}&=\overline{\lambda}\transposed{\xx}\overline{\xx},\\
+    (\lambda-\overline{\lambda})\transposed{\xx}\overline{\xx}&=0
+  \end{align*}
+  となる.
+  \begin{align*}
+    \xx=\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}
+  \end{align*}
+  とすると
+  \begin{align*}
+    \transposed{\xx}\overline{\xx}
+    &=x_1\overline{x_1}+\cdots+x_n\overline{x_n}\\
+    &=|x_1|^2+\cdots+|x_n|^2
+  \end{align*}
+  である.
+  $\xxx\neq\zzero$とすると,
+  $0$ではない成分が少なくとも1つはあるので,
+  $\transposed{\xx}\overline{\xx}>0$である.
+  したがって, $\lambda-\overline{\lambda}=0$.
+  つまり$\lambda$は実数である.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:sym:diag}
+  対称行列は直交行列で対角化できる.
+  つまり,
+  $A$が対称行列なら, 以下を満たす$P$, $D$が存在する:
+  \begin{enumerate}
+  \item $P$は直交行列.
+  \item $D$は実数を成分とする対角行列.
+  \item $P^{-1}AP=D$. ($P$が直交行列であるので, $\transposed{P}AP=D$.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  $A$のサイズに関する帰納法で示す.
+  \paragraph{Base case}
+  $A$が$1$次正方行列であれば, すでに対角行列であるので, $P=E_1$, $D=A$とすればよい.
+  \paragraph{Inductioon step}
+  $A$が$(n+1)$次正方行列であるとｓる.
+  $A$の固有値を1つ選び$\lambda$とする.
+  $\lambda$は実数である.
+  さらに,
+  \begin{align*}
+    A\aaa&=\lambda\aaa\\
+    \|\aaa\|&=1
+  \end{align*}
+  を満たす$\aaa\in\RR^{n+1}$をとる,
+  つまり, 固有値$\lambda$に属する固有ベクトルでノルムが1であるものを選び$\aaa$tとおく.
+  \begin{align*}
+    (\aaa,\aaa_1,\ldots,\aaa_n)
+  \end{align*}
+  という$\RR^{n+1}$の正規直交基底をとる.
+  これらを並べて,
+  \begin{align*}
+    P=(\aaa|\aaa_1|\cdots|\aaa_n)
+  \end{align*}
+  と置くと, 以下が成り立つ:
+  \begin{enumerate}
+  \item $P$は直交行列.
+  \item $P^{-1}AP$は$(n-1)$次正方行列$A'$を使って以下の様にかける:
+    \begin{align*}
+      P^{-1}AP=
+      \left(\begin{array}{c|ccc}
+        \lambda&0&\cdots&0\\\hline
+        0&&&\\
+        \vdots&&A'&\\
+        0&&&\\
+      \end{array}\right)
+    \end{align*}
+  \item $A'$は対称行列.
+  \end{enumerate}
+  帰納法の仮定から,
+  \begin{align*}
+    D=Q^{-1}A'Q
+  \end{align*}
+  をみたす, 実数を成分とする対角行列$D$を直交行列$Q$がとれる.
+  \begin{align*}
+    \tilde{Q}&=
+      \left(\begin{array}{c|ccc}
+        1&0&\cdots&0\\\hline
+        0&&&\\
+        \vdots&&Q&\\
+        0&&&\\
+      \end{array}\right)\\
+    \tilde{D}&=
+      \left(\begin{array}{c|ccc}
+        \lambda&0&\cdots&0\\\hline
+        0&&&\\
+        \vdots&&D&\\
+        0&&&\\
+      \end{array}\right)
+  \end{align*}
+  とおく. $Q$は直交行列なので$\tilde Q$も直交行列である.
+  したがって, $P\tilde{Q}$は直交行列である.
+  また,
+  \begin{align*}
+    (P\tilde{Q})^{-1} A (P\tilde{Q})
+    &=\tilde{Q}^{-1}P^{-1} A P\tilde{Q}\\
+    &=\tilde{Q}^{-1}
+    \left(\begin{array}{c|ccc}
+        \lambda&0&\cdots&0\\\hline
+        0&&&\\
+        \vdots&&A'&\\
+        0&&&\\
+      \end{array}\right)
+    \tilde{Q}\\
+    &=
+    \left(\begin{array}{c|ccc}
+        \lambda&0&\cdots&0\\\hline
+        0&&&\\
+        \vdots&&Q^{-1}A'Q&\\
+        0&&&\\
+      \end{array}\right)
+    \\
+    &=
+    \left(\begin{array}{c|ccc}
+        \lambda&0&\cdots&0\\\hline
+        0&&&\\
+        \vdots&&D&\\
+        0&&&\\
+      \end{array}\right)
+    \\
+    &=\tilde D.
+  \end{align*}
+\end{proof}
+\begin{cor}
+  対称行列$A$は対角化可能である.
+\end{cor}
+\section{対称行列の直交行列による直交化}
+
+対称行列$A$は,
+\zcref{thm:sym:diag}により,
+直交行列で対角化可能である.
+具体的に与えられた対称行列$A$に対し,
+直交行列で対角化する方法を考える.
+
+\zcref{lemm:sym:eigen:ortho}により,
+相異なる固有値に属する直交行列の固有ベクトルは直交するので.
+次の方法で計算することができる:
+\begin{enumerate}
+\item 通常の対角化と同様, 各固有空間の基底を求める.
+\item それらを合わせて, $\RR^n$の基底を作る.
+\item グラムシュミットの直交化法で, 正規直交基底にする.
+\item それらを並べて$P$とおく.
+\end{enumerate}
